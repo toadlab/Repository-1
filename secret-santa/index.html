@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa Draw</title>
+<meta name="theme-color" content="#9b1b30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Secret Santa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #14261d; --bg2: #1c3528; --card: #f7f2e8; --ink: #2a1d16; --muted: #7d6f63;
+    --red: #b3233a; --red-dk: #8a1729; --green: #1f7a4d; --gold: #e8b64c; --line: #e2d8c6;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed; color: var(--card);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    overscroll-behavior: none;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 32px; margin: 8px 0 4px; text-align: center; }
+  h1 span { color: var(--gold); }
+  .sub { text-align: center; opacity: .75; margin: 0 0 22px; font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 26px 0 10px; }
+  .card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 14px; }
+  .btn { display: block; width: 100%; padding: 16px; font-size: 18px; font-weight: 650; background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dk); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dk); }
+  .btn:disabled { opacity: .45; }
+  .btn.green { background: var(--green); box-shadow: 0 4px 0 #145535; }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: none; border: 2px solid currentColor; opacity: .85; }
+  .btn + .btn { margin-top: 12px; }
+  .link { background: none; color: inherit; text-decoration: underline; opacity: .8; padding: 8px; font-size: 15px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] {
+    font: inherit; font-size: 17px; width: 100%; padding: 13px 14px; border-radius: 12px;
+    border: 2px solid var(--line); background: #fff; color: var(--ink); outline: none;
+  }
+  input[type=text]:focus { border-color: var(--green); }
+  .add { flex: none; width: 56px; font-size: 26px; background: var(--green); color: #fff; }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #efe6d4; padding: 8px 6px 8px 13px; border-radius: 99px; font-weight: 600; }
+  .chip button { background: rgba(0,0,0,.08); width: 26px; height: 26px; border-radius: 50%; font-size: 15px; line-height: 1; color: var(--ink); }
+  .hint { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+  .err { color: var(--red); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .name {
+    background: var(--card); color: var(--ink); padding: 20px 12px; font-size: 19px; font-weight: 700;
+    border-radius: 16px; box-shadow: 0 4px 0 #cfc3ac; min-height: 76px; word-break: break-word; position: relative;
+  }
+  .name:active { transform: translateY(2px); box-shadow: 0 2px 0 #cfc3ac; }
+  .name.done { background: #3a4a41; color: #9aa79f; box-shadow: 0 4px 0 #2a3830; }
+  .name.done::after { content: "✓ drawn · tap to peek"; display: block; font-size: 12px; font-weight: 500; margin-top: 4px; }
+  .progress { text-align: center; margin: 0 0 16px; opacity: .85; }
+  .bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--gold); transition: width .5s; }
+
+  .sess { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 12px 12px 16px; margin-bottom: 10px; }
+  .sess .info { flex: 1; min-width: 0; text-align: left; background: none; color: inherit; padding: 0; }
+  .sess .t { font-weight: 700; font-size: 17px; }
+  .sess .m { font-size: 13px; opacity: .7; margin-top: 2px; }
+  .sess .del { background: rgba(255,255,255,.1); color: #f3b5bf; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .tag.live { background: var(--gold); color: var(--ink); }
+  .tag.saved { background: var(--green); color: #fff; }
+  .empty { opacity: .6; font-size: 15px; text-align: center; padding: 10px; }
+
+  .finish { margin-top: 24px; text-align: center; }
+  .finish .card { text-align: center; }
+  .finish h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 24px; }
+
+  /* Full-screen overlay for confirm / spin / reveal */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+    background: rgba(10,20,15,.96); padding: 24px 16px; text-align: center;
+  }
+  .overlay.show { display: flex; }
+  .panel { width: 100%; max-width: 420px; }
+  .panel .who { font-size: 18px; opacity: .8; margin-bottom: 6px; }
+  .panel .big { font-family: Georgia, serif; font-size: 40px; font-weight: 700; margin: 4px 0 26px; word-break: break-word; }
+  .gift { font-size: 96px; display: inline-block; animation: shake .5s infinite; margin-bottom: 10px; }
+  @keyframes shake { 0%,100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); } }
+  .slot {
+    height: 64px; overflow: hidden; background: var(--card); color: var(--ink); border-radius: 16px; margin: 18px 0;
+    font-family: Georgia, serif; font-size: 32px; font-weight: 700; line-height: 64px; box-shadow: inset 0 0 0 4px var(--gold);
+  }
+  .status { font-size: 18px; letter-spacing: .03em; min-height: 26px; color: var(--gold); }
+  .reveal .label { font-size: 18px; opacity: .85; }
+  .reveal .target {
+    font-family: Georgia, serif; font-size: 48px; font-weight: 700; color: var(--gold); margin: 10px 0 30px;
+    word-break: break-word; animation: pop .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .confetti { position: fixed; top: -10px; width: 10px; height: 14px; z-index: 11; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  [hidden] { display: none !important; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main id="app"></main>
+
+<div class="overlay" id="overlay"><div class="panel" id="panel"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "secretSanta.sessions.v1";
+  const app = document.getElementById("app");
+  const overlay = document.getElementById("overlay");
+  const panel = document.getElementById("panel");
+
+  // ---------- storage ----------
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+  }
+  function store(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
+  }
+  function getSession(id) { return load().find(s => s.id === id); }
+  function putSession(s) {
+    const list = load().filter(x => x.id !== s.id);
+    list.unshift(s);
+    store(list);
+  }
+  function deleteSession(id) { store(load().filter(s => s.id !== id)); }
+
+  // ---------- the draw ----------
+  // Secure random integer in [0, n)
+  function rand(n) {
+    const a = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / n) * n;
+    do crypto.getRandomValues(a); while (a[0] >= limit);
+    return a[0] % n;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  // Everyone gets someone else, and nobody is picked twice. The whole draw is
+  // done up front, so the last person can never be stuck with only themselves.
+  function draw(n) {
+    for (;;) {
+      const p = shuffle([...Array(n).keys()]);
+      if (p.every((t, i) => t !== i)) return p;
+    }
+  }
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+  // ---------- screens ----------
+  let route = { name: "home" };
+  function go(r) { route = r; render(); window.scrollTo(0, 0); }
+
+  function render() {
+    if (route.name === "home") return renderHome();
+    if (route.name === "setup") return renderSetup();
+    if (route.name === "board") return renderBoard();
+  }
+
+  function renderHome() {
+    const list = load();
+    app.innerHTML = `
+      <h1>🎅 Secret <span>Santa</span></h1>
+      <p class="sub">Enter names, then pass the phone around.</p>
+      <button class="btn" id="new">Start a new draw</button>
+      <h2>Your draws</h2>
+      <div id="list">${list.length ? list.map(s => {
+        const done = s.revealed.filter(Boolean).length;
+        const tag = s.saved ? `<span class="tag saved">SAVED</span>` : `<span class="tag live">IN PROGRESS</span>`;
+        return `<div class="sess">
+          <button class="info" data-open="${s.id}">
+            <div class="t">${esc(s.title)}${tag}</div>
+            <div class="m">${s.names.length} people · ${done}/${s.names.length} drawn · ${fmtDate(s.created)}</div>
+          </button>
+          <button class="del" data-del="${s.id}">Delete</button>
+        </div>`;
+      }).join("") : `<div class="empty">No draws yet.</div>`}</div>
+      <p class="hint" style="color:inherit;opacity:.55;text-align:center;margin-top:28px">
+        Tip: add this page to your Home Screen so it works like an app and keeps your saved draws.
+      </p>`;
+    app.querySelector("#new").onclick = () => go({ name: "setup", names: [], title: "" });
+    app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go({ name: "board", id: b.dataset.open }));
+    app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const s = getSession(b.dataset.del);
+      if (s && confirm(`Delete "${s.title}" for good? Nobody will be able to look up their name again.`)) { deleteSession(s.id); render(); }
+    });
+  }
+
+  function renderSetup() {
+    const r = route;
+    const year = new Date().getFullYear();
+    app.innerHTML = `
+      <h1>Who's <span>playing?</span></h1>
+      <p class="sub">Add everyone taking part.</p>
+      <div class="card">
+        <label for="title">Name this draw (optional)</label>
+        <input type="text" id="title" placeholder="Family Christmas ${year}" value="${esc(r.title)}" autocomplete="off">
+        <div style="height:16px"></div>
+        <label for="nm">Add a person</label>
+        <form class="row" id="f">
+          <input type="text" id="nm" placeholder="Type a name" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+          <button class="add" aria-label="Add">+</button>
+        </form>
+        <div class="chips">${r.names.map((n, i) => `<span class="chip">${esc(n)}<button data-rm="${i}" aria-label="Remove ${esc(n)}">✕</button></span>`).join("")}</div>
+        <p class="hint" id="msg">${r.names.length < 3 ? `Add at least 3 people (${r.names.length} so far).` : `${r.names.length} people ready.`}</p>
+      </div>
+      <div style="height:20px"></div>
+      <button class="btn green" id="start" ${r.names.length < 3 ? "disabled" : ""}>🎁 Start the draw</button>
+      <div style="text-align:center;margin-top:10px"><button class="link" id="back">Cancel</button></div>`;
+    const nm = app.querySelector("#nm"), title = app.querySelector("#title"), msg = app.querySelector("#msg");
+    title.oninput = () => r.title = title.value;
+    app.querySelector("#f").onsubmit = e => {
+      e.preventDefault();
+      const v = nm.value.trim().replace(/\s+/g, " ");
+      if (!v) return;
+      if (r.names.some(n => n.toLowerCase() === v.toLowerCase())) {
+        msg.innerHTML = `<span class="err">${esc(v)} is already on the list. Add a last initial to tell them apart.</span>`;
+        return;
+      }
+      r.names.push(v); renderSetup(); app.querySelector("#nm").focus();
+    };
+    app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { r.names.splice(+b.dataset.rm, 1); renderSetup(); });
+    app.querySelector("#back").onclick = () => go({ name: "home" });
+    app.querySelector("#start").onclick = () => {
+      const s = {
+        id: Date.now().toString(36) + rand(1e6).toString(36),
+        title: r.title.trim() || `Secret Santa ${year}`,
+        names: r.names.slice(),
+        assign: draw(r.names.length),
+        revealed: r.names.map(() => false),
+        created: Date.now(),
+        saved: false
+      };
+      putSession(s);
+      go({ name: "board", id: s.id });
+    };
+    if (!r.names.length) setTimeout(() => nm.focus(), 50);
+  }
+
+  function renderBoard() {
+    const s = getSession(route.id);
+    if (!s) return go({ name: "home" });
+    const done = s.revealed.filter(Boolean).length, n = s.names.length, all = done === n;
+    app.innerHTML = `
+      <h1>${esc(s.title)}</h1>
+      <div class="progress">${all ? "Everyone has drawn! 🎉" : "Pass the phone. Tap <b>your own</b> name."}
+        <div class="bar"><i style="width:${(done / n) * 100}%"></i></div>
+        <div style="font-size:13px;margin-top:6px;opacity:.7">${done} of ${n} drawn</div>
+      </div>
+      <div class="grid">${s.names.map((nm, i) => `<button class="name ${s.revealed[i] ? "done" : ""}" data-i="${i}">${esc(nm)}</button>`).join("")}</div>
+      ${all && !s.saved ? `
+        <div class="finish"><div class="card">
+          <h3>All done!</h3>
+          <p class="hint" style="margin:0 0 16px">Save this draw so anyone can look up their name later, or delete it completely.</p>
+          <button class="btn green" id="save">💾 Save for later</button>
+          <button class="btn ghost" id="trash" style="color:var(--red)">🗑️ Delete this draw</button>
+        </div></div>` : ""}
+      <div style="text-align:center;margin-top:26px">
+        <button class="link" id="home">← All draws</button>
+        ${all && !s.saved ? "" : `<button class="link" id="trash2">Delete this draw</button>`}
+      </div>
+      ${s.saved ? `<p class="hint" style="color:inherit;opacity:.6;text-align:center">Saved. Anyone can tap their name to see who they got.</p>` : ""}`;
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => askWho(s, +b.dataset.i));
+    app.querySelector("#home").onclick = () => go({ name: "home" });
+    const del = () => {
+      if (confirm(`Delete "${s.title}" completely? This can't be undone.`)) { deleteSession(s.id); go({ name: "home" }); }
+    };
+    const t1 = app.querySelector("#trash"), t2 = app.querySelector("#trash2"), sv = app.querySelector("#save");
+    if (t1) t1.onclick = del;
+    if (t2) t2.onclick = del;
+    if (sv) sv.onclick = () => {
+      const t = prompt("Name for this saved draw:", s.title);
+      if (t === null) return;
+      s.title = t.trim() || s.title; s.saved = true; putSession(s); render();
+    };
+  }
+
+  // ---------- pass-the-phone flow ----------
+  function openOverlay(html) { panel.innerHTML = html; overlay.classList.add("show"); }
+  function closeOverlay() { overlay.classList.remove("show"); panel.innerHTML = ""; }
+
+  function askWho(s, i) {
+    const again = s.revealed[i];
+    openOverlay(`
+      <div class="who">${again ? "Already drawn. Peek again?" : "Is this you?"}</div>
+      <div class="big">${esc(s.names[i])}</div>
+      <p style="opacity:.7;margin:-12px 0 26px">Make sure nobody else is looking at the screen.</p>
+      <button class="btn green" id="yes">Yes, I'm ${esc(s.names[i])}</button>
+      <button class="btn ghost" id="no">Not me, go back</button>`);
+    panel.querySelector("#no").onclick = closeOverlay;
+    panel.querySelector("#yes").onclick = () => again ? showResult(s, i, false) : spin(s, i);
+  }
+
+  async function spin(s, i) {
+    const others = s.names.filter((_, k) => k !== i);
+    openOverlay(`
+      <div class="gift">🎁</div>
+      <div class="status" id="st">Shaking the hat…</div>
+      <div class="slot"><div id="sl">?</div></div>
+      <div style="opacity:.6;font-size:14px">${esc(s.names[i])} is drawing</div>`);
+    const sl = panel.querySelector("#sl"), st = panel.querySelector("#st");
+    const msgs = ["Shaking the hat…", "Checking the naughty list…", "Consulting the elves…", "Randomizing…", "Wrapping it up…"];
+    let delay = 55, last = -1, step = 0;
+    const total = 2600 + rand(700), t0 = Date.now();
+    while (Date.now() - t0 < total) {
+      let k; do k = rand(others.length); while (others.length > 1 && k === last);
+      last = k; sl.textContent = others[k];
+      if (step++ % 9 === 0) st.textContent = msgs[Math.min(msgs.length - 1, Math.floor((Date.now() - t0) / total * msgs.length))];
+      buzz(5);
+      await sleep(delay);
+      delay = Math.min(delay * 1.06, 260);
+    }
+    s.revealed[i] = true; putSession(s);
+    buzz([40, 60, 120]);
+    showResult(s, i, true);
+  }
+
+  function showResult(s, i, fresh) {
+    const target = s.names[s.assign[i]];
+    openOverlay(`
+      <div class="reveal">
+        <div class="label">${esc(s.names[i])}, you're Secret Santa for…</div>
+        <div class="target">${esc(target)}</div>
+        <p style="opacity:.7;margin:-10px 0 26px">Remember it, then hide it before passing the phone on.</p>
+        <button class="btn" id="ok">Got it, hide it 🤫</button>
+      </div>`);
+    if (fresh) confetti();
+    panel.querySelector("#ok").onclick = () => { closeOverlay(); render(); };
+  }
+
+  function confetti() {
+    const colors = ["#e8b64c", "#b3233a", "#1f7a4d", "#ffffff"];
+    for (let k = 0; k < 60; k++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[k % colors.length];
+      c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
+      c.style.animationDelay = Math.random() * .4 + "s";
+      c.style.borderRadius = k % 3 ? "2px" : "50%";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+  }
+
+  // ---------- snow ----------
+  (function snow() {
+    const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let W, H, flakes;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    size(); addEventListener("resize", size);
+    flakes = Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.5, v: .3 + Math.random() * .8, d: Math.random() * 6 }));
+    (function tick() {
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.7)";
+      for (const f of flakes) {
+        f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .3;
+        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Resume an in-progress draw if the page was reloaded mid-game.
+  const live = load().find(s => !s.saved && s.revealed.some(v => !v));
+  route = live ? { name: "board", id: live.id } : { name: "home" };
+  render();
+
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();
+</script>
+</body>
+</html>

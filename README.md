@@ -87,3 +87,7 @@ These are from the goals doc's later phases and open questions:
 - Manual override to mark a story important even when it fails the durability test. Flags cover "dig into later" only.
 - Delivery as a message or doc. For now the digest is the web page.
 - The built-in lines (seasonal verses, Beatitudes, commandments) are stored in the public-domain KJV. Whole-verse lines switch to the ESV when a key is set; partial-verse lines, like the Fruit of the Spirit list, stay in the KJV.
+
+## Secret Santa draw (`secret-santa/`)
+
+A separate, self-contained pass-the-phone Secret Santa app, published with the site at `/secret-santa/`. Enter names, tap **Start the draw**, then each person taps their own name to see who they're buying for. The whole draw is made up front, so nobody gets themselves and nobody is picked twice. Draws are kept only on that phone (browser storage), and can be saved for later lookups or deleted completely. Add it to the Home Screen so it works offline and the phone keeps the saved draws.
