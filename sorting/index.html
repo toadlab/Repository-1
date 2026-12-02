@@ -11,10 +11,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #16131f; --bg2: #241d33; --card: #f4ecdb; --ink: #2b2118; --muted: #7a6a58; --line: #e0d3bb;
-    --gold: #d9b45a; --accent: #6b4fa0;
+    --bg: #0d0b1a; --bg2: #2b2350; --card: #f1e4c3; --ink: #3b2a1a; --muted: #7a6248; --line: #cdb68a;
+    --gold: #d4af37; --gold2: #f3d98b; --accent: #7b1e22; --wax2: #4e1013;
+    --display: "Cinzel Decorative", "Cinzel", Georgia, serif; --caps: "Cinzel", Georgia, serif;
+    --fell: "IM Fell English", Georgia, serif; --body: "EB Garamond", Georgia, serif;
     --G: #a4262c; --G2: #e3a83b;
     --R: #1f4e8c; --R2: #b07a45;
     --H: #e0b52b; --H2: #2a2a2a;
@@ -24,94 +29,155 @@
   html { background: var(--bg); }
   html, body { margin: 0; min-height: 100%; }
   body {
-    background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed; color: var(--card);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.45;
+    background: radial-gradient(ellipse at 50% -10%, var(--bg2), var(--bg) 65%) fixed; color: var(--card);
+    font-family: var(--body); font-size: 17px; line-height: 1.45;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    transition: background .8s;
   }
-  main { max-width: 600px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 8px 0 4px; text-align: center; }
-  h1 span { color: var(--gold); }
-  .sub { text-align: center; opacity: .75; margin: 0 0 22px; font-size: 15px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 26px 0 10px; }
-  h3 { font-family: Georgia, serif; margin: 0 0 6px; font-size: 20px; }
-  .card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-  .card + .card { margin-top: 14px; }
-  .card h2 { color: var(--muted); opacity: 1; margin-top: 18px; }
+  body.tinted { background: radial-gradient(ellipse at 50% -10%, var(--tint), var(--bg) 65%) fixed; }
+
+  /* Enchanted night ceiling: stars + floating candles */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  #candles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .candle { position: absolute; width: 7px; border-radius: 2px; background: linear-gradient(90deg, #d9ccae, #fffaf0 40%, #e3d6b8); animation: drift 7s ease-in-out infinite; }
+  .candle::before { content: ""; position: absolute; left: 50%; top: -15px; width: 8px; height: 14px; margin-left: -4px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(ellipse at 50% 75%, #fff 0 18%, #ffd77a 40%, #ff9a2e 75%, transparent 80%);
+    box-shadow: 0 0 14px 6px rgba(255,190,90,.45), 0 0 40px 14px rgba(255,170,60,.15); animation: flicker .18s infinite alternate; }
+  .candle::after { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 4px; background: #222; }
+  @keyframes drift { 50% { transform: translateY(-14px); } }
+  @keyframes flicker { from { transform: scale(1, 1) rotate(-2deg); opacity: .95; } to { transform: scale(.92, 1.08) rotate(2deg); opacity: 1; } }
+
+  main { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 8px 0 6px; text-align: center; color: var(--gold2);
+       text-shadow: 0 0 18px rgba(212,175,55,.45), 0 2px 0 #5a4310; letter-spacing: .02em; }
+  h1 span { display: block; font-size: 15px; font-family: var(--caps); letter-spacing: .35em; color: var(--gold); text-shadow: none; margin-bottom: 4px; }
+  .sub { text-align: center; font-family: var(--fell); font-style: italic; opacity: .8; margin: 0 0 18px; font-size: 17px; }
+  h2 { font-family: var(--caps); font-size: 13px; text-transform: uppercase; letter-spacing: .16em; opacity: .8; margin: 26px 0 10px; }
+  h3 { font-family: var(--caps); margin: 0 0 6px; font-size: 20px; }
+
+  /* Parchment */
+  .card { position: relative; color: var(--ink); border-radius: 4px; padding: 22px 20px;
+    background: radial-gradient(ellipse at 50% 40%, #f8eed6 0%, #efdfb8 60%, #d8bd85 100%);
+    box-shadow: inset 0 0 50px rgba(120,80,20,.35), inset 0 0 6px rgba(90,60,20,.5), 0 14px 40px rgba(0,0,0,.55); }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .card > * { position: relative; }
+  .card + .card { margin-top: 16px; }
+  .card h2 { color: var(--muted); opacity: 1; margin-top: 20px; }
   .card h2:first-child { margin-top: 0; }
-  button { font: inherit; border: 0; cursor: pointer; border-radius: 12px; }
-  .btn { display: block; width: 100%; padding: 15px; font-size: 17px; font-weight: 650; background: var(--accent); color: #fff; box-shadow: 0 4px 0 #46336b; }
-  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #46336b; }
+  .card h2::after { content: ""; display: block; height: 1px; margin-top: 6px; background: linear-gradient(90deg, var(--line), transparent); }
+
+  /* Wax-seal buttons */
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 10px; }
+  .btn { display: block; width: 100%; padding: 14px; font-family: var(--caps); font-size: 16px; font-weight: 700; letter-spacing: .08em;
+    background: radial-gradient(ellipse at 50% 30%, #a32b31, var(--accent) 70%); color: var(--gold2);
+    border: 1px solid rgba(212,175,55,.7); box-shadow: 0 4px 0 var(--wax2), 0 0 0 3px rgba(212,175,55,.15); text-shadow: 0 1px 0 #3a0c0e; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--wax2); }
   .btn:disabled { opacity: .45; }
-  .btn.ghost { background: transparent; color: inherit; box-shadow: none; border: 2px solid currentColor; opacity: .85; }
-  .btn.small { display: inline-block; width: auto; padding: 9px 14px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--ink); text-shadow: none; box-shadow: none; border: 1.5px solid var(--muted); }
+  .btn.small { display: inline-block; width: auto; padding: 10px 16px; font-size: 13px; }
   .row { display: flex; gap: 10px; }
   .row > * { flex: 1; }
   .stack > * + * { margin-top: 10px; }
-  input[type=text] { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+  input[type=text] { width: 100%; font-family: var(--fell); font-style: italic; font-size: 20px; padding: 10px 4px; border: 0; border-bottom: 2px solid var(--muted);
+    border-radius: 0; background: transparent; color: var(--ink); }
+  input[type=text]::placeholder { color: #a08a68; }
   input[type=text]:focus { outline: none; border-color: var(--accent); }
-  .muted { color: var(--muted); font-size: 14px; }
-  .linkish { background: none; color: var(--accent); padding: 0; font-weight: 600; text-decoration: underline; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .linkish { background: none; color: var(--accent); padding: 0; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(123,30,34,.4); }
+
+  /* House pennants */
+  .pennants { display: flex; justify-content: center; gap: 14px; margin: 0 0 22px; }
+  .pennant { width: 54px; height: 84px; position: relative; transform-origin: top center; animation: sway 5s ease-in-out infinite; }
+  .pennant:nth-child(2) { animation-delay: -1.2s; } .pennant:nth-child(3) { animation-delay: -2.4s; } .pennant:nth-child(4) { animation-delay: -3.6s; }
+  .pennant::before { content: ""; position: absolute; left: -5px; right: -5px; top: -4px; height: 5px; border-radius: 3px; background: linear-gradient(#f3d98b, #8a6a1c); }
+  .pennant div { height: 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 16px; font-family: var(--display); font-size: 22px; color: var(--gold2); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  @keyframes sway { 50% { transform: rotate(2.5deg); } }
+
+  /* The reveal */
+  #reveal { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+    background: radial-gradient(ellipse at center, rgba(30,24,55,.97), rgba(8,6,16,.99)); text-align: center; cursor: pointer; }
+  #reveal .line { font-family: var(--fell); font-style: italic; font-size: 24px; color: var(--card); opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; margin: 6px 0; max-width: 460px; }
+  #reveal .line.on { opacity: .9; transform: none; }
+  #reveal .final { font-family: var(--display); font-size: 44px; margin-top: 20px; opacity: 0; transform: scale(.6); transition: opacity .6s, transform .9s cubic-bezier(.2,1.6,.4,1); }
+  #reveal .final.on { opacity: 1; transform: none; }
+  #reveal .skip { position: absolute; bottom: 24px; font-size: 13px; opacity: .45; font-family: var(--caps); letter-spacing: .1em; }
+  .spark { position: fixed; width: 6px; height: 6px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 8px 2px rgba(243,217,139,.8); z-index: 11; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .candle, .candle::before, .pennant { animation: none; } }
   .danger { color: #a4262c; }
   .hidden { display: none !important; }
 
   /* people list */
-  .person { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); width: 100%; text-align: left; color: var(--ink); }
+  .person { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; background: rgba(255,250,235,.45); border: 1px solid var(--line); width: 100%; text-align: left; color: var(--ink); }
   .person + .person { margin-top: 8px; }
-  .person .name { font-weight: 650; font-size: 17px; }
+  .person .name { font-family: var(--fell); font-size: 21px; }
   .person .meta { font-size: 13px; color: var(--muted); }
   .person .grow { flex: 1; min-width: 0; }
   .badge { width: 40px; height: 46px; flex: none; }
 
   /* quiz */
-  .progress { height: 8px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; margin: 6px 0 8px; }
-  .progress > div { height: 100%; background: var(--gold); width: 0; transition: width .25s; }
-  .qmeta { display: flex; justify-content: space-between; font-size: 13px; opacity: .75; }
-  .qtext { font-family: Georgia, serif; font-size: 22px; line-height: 1.35; margin: 4px 0 20px; min-height: 90px; }
-  .qkind { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .progress { height: 6px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, #8a6a1c, var(--gold2)); box-shadow: 0 0 10px var(--gold); width: 0; transition: width .25s; }
+  .qmeta { display: flex; justify-content: space-between; font-family: var(--caps); font-size: 13px; letter-spacing: .08em; opacity: .8; }
+  .qtext { font-family: var(--fell); font-size: 24px; line-height: 1.35; margin: 4px 0 22px; min-height: 96px; }
+  .qkind { font-family: var(--caps); font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 8px; }
   .likert { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-  .likert button { flex: none; border-radius: 50%; background: #fff; border: 3px solid; transition: transform .1s, background .1s; }
+  .likert button { flex: none; border-radius: 50%; background: rgba(255,250,235,.5); border: 3px solid; transition: transform .1s, background .1s; }
   .likert button:active { transform: scale(.92); }
-  .likert button.sel { background: currentColor; }
-  .likert-ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
-  .likert-ends .d { color: #8a5a9e; } .likert-ends .a { color: #2f7d6a; }
-  .likert-label { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; margin-top: 6px; }
-  .choice { display: block; width: 100%; text-align: left; padding: 14px; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 14px; font-size: 16px; }
+  .likert button.sel { background: currentColor; box-shadow: 0 0 0 3px rgba(212,175,55,.5); }
+  .likert-ends { display: flex; justify-content: space-between; font-family: var(--caps); font-size: 13px; font-weight: 700; margin-top: 10px; }
+  .likert-ends .d { color: #6e2a2e; } .likert-ends .a { color: #2b5a3c; }
+  .likert-label { text-align: center; font-family: var(--fell); font-style: italic; font-size: 17px; color: var(--muted); min-height: 24px; margin-top: 6px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; background: rgba(255,250,235,.45); color: var(--ink); border: 1.5px solid var(--line); border-radius: 6px; font-size: 17px; }
   .choice + .choice { margin-top: 10px; }
-  .choice.sel { border-color: var(--accent); background: #efe8fb; }
+  .choice.sel { border-color: var(--gold); background: rgba(212,175,55,.25); box-shadow: 0 0 0 2px rgba(212,175,55,.35); }
   .navrow { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
 
   /* results */
   .crest-wrap { text-align: center; padding: 10px 0 4px; }
-  .crest { width: 110px; height: 128px; }
-  .house-name { font-family: Georgia, serif; font-size: 34px; margin: 6px 0 0; text-align: center; }
-  .tagline { text-align: center; font-style: italic; color: var(--muted); margin: 2px 0 10px; }
+  .crest { width: 120px; height: 140px; filter: drop-shadow(0 6px 10px rgba(60,30,0,.4)); }
+  .house-name { font-family: var(--display); font-size: 36px; margin: 4px 0 0; text-align: center; }
+  .tagline { text-align: center; font-family: var(--fell); font-style: italic; font-size: 18px; color: var(--muted); margin: 2px 0 12px; }
   .bar { margin: 10px 0; }
-  .bar .lbl { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
-  .bar .track { height: 12px; background: #e9dfcb; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .bar .lbl { display: flex; justify-content: space-between; font-family: var(--caps); font-size: 14px; font-weight: 700; }
+  .bar .track { height: 10px; background: rgba(120,90,40,.18); border-radius: 99px; overflow: hidden; margin-top: 4px; box-shadow: inset 0 1px 2px rgba(0,0,0,.2); }
   .bar .fill { height: 100%; border-radius: 99px; }
-  .facet { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .facet { display: flex; justify-content: space-between; font-size: 15px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
   .facet:last-child { border: 0; }
-  .note { background: #fbf6ea; border-left: 4px solid var(--gold); padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-top: 12px; }
+  .note { background: rgba(255,250,235,.5); border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 4px; font-size: 15px; margin-top: 12px; }
+  .seal { width: 34px; height: 34px; margin: -6px auto 8px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #b4363c, var(--accent) 60%, var(--wax2));
+    box-shadow: 0 2px 4px rgba(0,0,0,.4); display: grid; place-items: center; color: var(--gold2); font-family: var(--display); font-size: 15px; }
   .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
   .hist td, .hist th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
   .hist th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
   ul.tight { margin: 6px 0; padding-left: 20px; }
   ul.tight li { margin: 4px 0; }
-  footer { text-align: center; font-size: 12px; opacity: .5; margin-top: 30px; }
+  .hist { font-size: 15px; }
+  footer { text-align: center; font-size: 13px; opacity: .5; margin-top: 30px; }
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="candles" aria-hidden="true"></div>
 <main>
-  <h1>The <span>Sorting</span> Questionnaire</h1>
-  <p class="sub">A personality inventory for the four houses</p>
+  <h1><span>The Sorting</span>Questionnaire</h1>
+  <p class="sub">Step forward, and let us see what you are made of</p>
 
   <!-- HOME -->
   <section id="home">
+    <div class="pennants" aria-hidden="true">
+      <div class="pennant"><div style="background:linear-gradient(#b52e33,#7d1a1e)">G</div></div>
+      <div class="pennant"><div style="background:linear-gradient(#2a5fa3,#183a69)">R</div></div>
+      <div class="pennant"><div style="background:linear-gradient(#e6bd3a,#b48f12);color:#2a2a2a;text-shadow:none">H</div></div>
+      <div class="pennant"><div style="background:linear-gradient(#26804f,#164a31)">S</div></div>
+    </div>
     <div class="card stack">
-      <h2>Who's being sorted?</h2>
+      <div class="seal">✦</div>
+      <h2>Who comes forward to be sorted?</h2>
       <div id="people"></div>
       <form id="addForm" class="row" autocomplete="off">
-        <input type="text" id="newName" placeholder="Enter a name" maxlength="40" aria-label="Name">
+        <input type="text" id="newName" placeholder="Sign your name here…" maxlength="40" aria-label="Name">
         <button class="btn small" type="submit" style="flex:none">Begin</button>
       </form>
       <p class="muted">40 questions, about 8 minutes. Answer as you <em>usually</em> are, not as you'd like to be. There are no wrong houses.</p>
@@ -292,7 +358,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const fmtDate = ts => new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function show(id) { for (const s of ['home', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id); window.scrollTo(0, 0); }
+function show(id) {
+  for (const s of ['home', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id);
+  if (id !== 'results') document.body.classList.remove('tinted');
+  window.scrollTo(0, 0);
+}
 
 function crest(h, cls = 'crest') {
   if (!h) return `<svg class="${cls}" viewBox="0 0 100 116"><path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z" fill="#cfc4ae" stroke="#9b8f79" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="44" fill="#7a6a58">?</text></svg>`;
@@ -301,7 +371,7 @@ function crest(h, cls = 'crest') {
     <defs><clipPath id="c${h}${cls}"><path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z"/></clipPath></defs>
     <g clip-path="url(#c${h}${cls})"><rect width="100" height="116" style="fill:${H.color}"/><path d="M0 0 L100 116 V80 L30 0 Z" style="fill:${H.color2}" opacity=".9"/></g>
     <path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z" fill="none" style="stroke:${H.color2}" stroke-width="5"/>
-    <text x="50" y="74" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="1.5">${H.name[0]}</text></svg>`;
+    <text x="50" y="74" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="46" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="1.5">${H.name[0]}</text></svg>`;
 }
 
 /* ------------------------------------------------------------------
@@ -377,7 +447,7 @@ function renderQ() {
   const a = ip.answers[id];
   if (it.k) {
     $('#qKind').textContent = 'How well does this describe you?';
-    const sizes = [44, 38, 32, 28, 32, 38, 44], cols = ['#8a5a9e', '#8a5a9e', '#8a5a9e', '#9b8f79', '#2f7d6a', '#2f7d6a', '#2f7d6a'];
+    const sizes = [44, 38, 32, 28, 32, 38, 44], cols = ['#6e2a2e', '#6e2a2e', '#6e2a2e', '#8a7656', '#2b5a3c', '#2b5a3c', '#2b5a3c'];
     $('#qAnswers').innerHTML = `<div class="likert">${sizes.map((s, i) =>
       `<button data-v="${i + 1}" aria-label="${LIKERT_LABELS[i]}" class="${a === i + 1 ? 'sel' : ''}" style="width:${s}px;height:${s}px;color:${cols[i]}"></button>`).join('')}</div>
       <div class="likert-ends"><span class="d">Disagree</span><span class="a">Agree</span></div>
@@ -446,8 +516,65 @@ function finish() {
   const r = score(ip.answers);
   p.attempts.push({ date: Date.now(), answers: ip.answers, ...r });
   delete p.inProgress; p.updated = Date.now(); save();
-  renderResults(p, p.attempts.length - 1, true);
+  reveal(p, r, () => renderResults(p, p.attempts.length - 1, true));
 }
+
+/* The dramatic pause. The lines are written from the person's own top two houses. */
+const MUSING = { G: 'nerve, and plenty of it', R: 'a restless, curious mind', H: 'a loyal and steady heart', S: 'ambition, and a plan to go with it' };
+function reveal(p, r, done) {
+  const H = HOUSES[r.house], second = r.ranked.find(h => h !== r.house);
+  const lines = ['Hmm…', `So, ${p.name}. Let\'s have a look inside…`, `I see ${MUSING[r.house]}…`,
+    r.closeCall ? `…and ${MUSING[second]}. A tricky one, this. Very tricky.` : `…and a good measure of ${MUSING[second]}, too.`,
+    r.chosen ? 'You\'d prefer otherwise? Well, the choice counts for a great deal…' : 'Yes… I know just where you belong.'];
+  const el = document.createElement('div'); el.id = 'reveal';
+  el.innerHTML = lines.map(l => `<div class="line">${esc(l)}</div>`).join('') +
+    `<div class="final" style="color:${H.hex};text-shadow:0 0 24px ${H.hex},0 0 2px #fff">${H.name.toUpperCase()}!</div><div class="skip">TAP TO CONTINUE</div>`;
+  document.body.appendChild(el);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, step = reduce ? 300 : 1300;
+  const timers = [...el.querySelectorAll('.line')].map((l, i) => setTimeout(() => l.classList.add('on'), 300 + i * step));
+  const tFinal = 300 + lines.length * step + 400;
+  timers.push(setTimeout(() => { el.querySelector('.final').classList.add('on'); if (!reduce) sparkle(); }, tFinal));
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; timers.forEach(clearTimeout); el.remove(); done(); };
+  timers.push(setTimeout(close, tFinal + 3200));
+  el.onclick = close;
+}
+function sparkle() {
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement('div'); s.className = 'spark';
+    s.style.left = cx + 'px'; s.style.top = cy + 'px'; document.body.appendChild(s);
+    const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 220;
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) scale(.2)`, opacity: 0 }],
+      { duration: 1200 + Math.random() * 900, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+/* Night-sky ceiling with twinkling stars, and a few floating candles. */
+(function ambience() {
+  const c = $('#sky'), ctx = c.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stars = [];
+  function size() {
+    const dpr = devicePixelRatio || 1; c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 5000) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight * .8,
+      r: Math.random() * 1.2 + .2, p: Math.random() * 6.28, s: .5 + Math.random() * 1.5 }));
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const s of stars) { ctx.globalAlpha = .35 + .45 * (reduce ? .5 : (Math.sin(t / 1000 * s.s + s.p) + 1) / 2) * (1 - s.y / innerHeight);
+      ctx.fillStyle = '#fff6dc'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size); requestAnimationFrame(draw);
+  const n = innerWidth < 500 ? 8 : 16, box = $('#candles');
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div'); d.className = 'candle';
+    const depth = .5 + Math.random() * .7;
+    Object.assign(d.style, { left: (3 + Math.random() * 94) + '%', top: (4 + Math.random() * 38) + '%', height: (26 * depth + 10) + 'px',
+      opacity: .35 + depth * .4, transform: `scale(${depth})`, animationDelay: (-Math.random() * 7) + 's', animationDuration: (6 + Math.random() * 4) + 's' });
+    box.appendChild(d);
+  }
+})();
 
 /* ------------------------------------------------------------------
    RESULTS
@@ -478,7 +605,7 @@ function renderResults(p, idx, fresh) {
   $('#results').innerHTML = `
     <div class="card">
       <div class="crest-wrap">${crest(r.house)}</div>
-      <p class="muted" style="text-align:center;margin:6px 0 0">${esc(p.name)}${fresh ? ', you belong in' : `, sorted ${fmtDate(r.date)}`}</p>
+      <p style="text-align:center;margin:6px 0 0;font-family:var(--fell);font-style:italic;font-size:19px;color:var(--muted)">${esc(p.name)}${fresh ? ', you belong in' : `, sorted ${fmtDate(r.date)}`}</p>
       <div class="house-name" style="color:${H.hex}">${H.name}</div>
       <p class="tagline">${H.tagline}</p>
       <p style="margin:0">${H.about}</p>
@@ -503,6 +630,7 @@ function renderResults(p, idx, fresh) {
       <p style="text-align:center;margin:14px 0 0"><button class="linkish danger" id="delAttempt">Delete this attempt</button> · <button class="linkish danger" id="delPerson">Delete ${esc(p.name)}</button></p>
     </div>`;
   show('results');
+  document.body.style.setProperty('--tint', H.hex + '88'); document.body.classList.add('tinted');
   $('#retakeBtn').onclick = () => startQuiz(p);
   $('#homeBtn').onclick = renderHome;
   $('#results .hist').onclick = e => { const b = e.target.closest('[data-view]'); if (b) renderResults(p, +b.dataset.view); };
