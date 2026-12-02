@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House Sorting Questionnaire</title>
+<meta name="theme-color" content="#16131f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sorting">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #16131f; --bg2: #241d33; --card: #f4ecdb; --ink: #2b2118; --muted: #7a6a58; --line: #e0d3bb;
+    --gold: #d9b45a; --accent: #6b4fa0;
+    --G: #a4262c; --G2: #e3a83b;
+    --R: #1f4e8c; --R2: #b07a45;
+    --H: #e0b52b; --H2: #2a2a2a;
+    --S: #1f6b45; --S2: #a9b3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed; color: var(--card);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.45;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  main { max-width: 600px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 8px 0 4px; text-align: center; }
+  h1 span { color: var(--gold); }
+  .sub { text-align: center; opacity: .75; margin: 0 0 22px; font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 26px 0 10px; }
+  h3 { font-family: Georgia, serif; margin: 0 0 6px; font-size: 20px; }
+  .card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .card + .card { margin-top: 14px; }
+  .card h2 { color: var(--muted); opacity: 1; margin-top: 18px; }
+  .card h2:first-child { margin-top: 0; }
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 12px; }
+  .btn { display: block; width: 100%; padding: 15px; font-size: 17px; font-weight: 650; background: var(--accent); color: #fff; box-shadow: 0 4px 0 #46336b; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #46336b; }
+  .btn:disabled { opacity: .45; }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: none; border: 2px solid currentColor; opacity: .85; }
+  .btn.small { display: inline-block; width: auto; padding: 9px 14px; font-size: 14px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .stack > * + * { margin-top: 10px; }
+  input[type=text] { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .linkish { background: none; color: var(--accent); padding: 0; font-weight: 600; text-decoration: underline; }
+  .danger { color: #a4262c; }
+  .hidden { display: none !important; }
+
+  /* people list */
+  .person { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); width: 100%; text-align: left; color: var(--ink); }
+  .person + .person { margin-top: 8px; }
+  .person .name { font-weight: 650; font-size: 17px; }
+  .person .meta { font-size: 13px; color: var(--muted); }
+  .person .grow { flex: 1; min-width: 0; }
+  .badge { width: 40px; height: 46px; flex: none; }
+
+  /* quiz */
+  .progress { height: 8px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; margin: 6px 0 8px; }
+  .progress > div { height: 100%; background: var(--gold); width: 0; transition: width .25s; }
+  .qmeta { display: flex; justify-content: space-between; font-size: 13px; opacity: .75; }
+  .qtext { font-family: Georgia, serif; font-size: 22px; line-height: 1.35; margin: 4px 0 20px; min-height: 90px; }
+  .qkind { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .likert { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .likert button { flex: none; border-radius: 50%; background: #fff; border: 3px solid; transition: transform .1s, background .1s; }
+  .likert button:active { transform: scale(.92); }
+  .likert button.sel { background: currentColor; }
+  .likert-ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .likert-ends .d { color: #8a5a9e; } .likert-ends .a { color: #2f7d6a; }
+  .likert-label { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; margin-top: 6px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 14px; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 14px; font-size: 16px; }
+  .choice + .choice { margin-top: 10px; }
+  .choice.sel { border-color: var(--accent); background: #efe8fb; }
+  .navrow { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+
+  /* results */
+  .crest-wrap { text-align: center; padding: 10px 0 4px; }
+  .crest { width: 110px; height: 128px; }
+  .house-name { font-family: Georgia, serif; font-size: 34px; margin: 6px 0 0; text-align: center; }
+  .tagline { text-align: center; font-style: italic; color: var(--muted); margin: 2px 0 10px; }
+  .bar { margin: 10px 0; }
+  .bar .lbl { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .bar .track { height: 12px; background: #e9dfcb; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .bar .fill { height: 100%; border-radius: 99px; }
+  .facet { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .facet:last-child { border: 0; }
+  .note { background: #fbf6ea; border-left: 4px solid var(--gold); padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-top: 12px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist td, .hist th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  .hist th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  ul.tight { margin: 6px 0; padding-left: 20px; }
+  ul.tight li { margin: 4px 0; }
+  footer { text-align: center; font-size: 12px; opacity: .5; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The <span>Sorting</span> Questionnaire</h1>
+  <p class="sub">A personality inventory for the four houses</p>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="card stack">
+      <h2>Who's being sorted?</h2>
+      <div id="people"></div>
+      <form id="addForm" class="row" autocomplete="off">
+        <input type="text" id="newName" placeholder="Enter a name" maxlength="40" aria-label="Name">
+        <button class="btn small" type="submit" style="flex:none">Begin</button>
+      </form>
+      <p class="muted">40 questions, about 8 minutes. Answer as you <em>usually</em> are, not as you'd like to be. There are no wrong houses.</p>
+    </div>
+    <div class="card">
+      <h2>How it works</h2>
+      <p class="muted" style="margin:0">Each house is measured as two personality facets drawn from mainstream trait research (Big Five / HEXACO). You'll see 32 agree–disagree statements, half of them reverse-worded to cancel out "yes-saying", plus 8 forced-choice scenarios where every option sounds reasonable, which keeps people from just picking the flattering answer. Results are saved for each person on this device, and anyone can retake the quiz as often as they like.</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small ghost" id="exportBtn" style="color:var(--ink)">Export results</button>
+        <button class="btn small ghost" id="importBtn" style="color:var(--ink)">Import</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qmeta"><span id="qWho"></span><span id="qCount"></span></div>
+    <div class="progress"><div id="qBar"></div></div>
+    <div class="card">
+      <div class="qkind" id="qKind"></div>
+      <div class="qtext" id="qText"></div>
+      <div id="qAnswers"></div>
+      <div class="navrow">
+        <button class="linkish" id="backBtn">← Back</button>
+        <button class="linkish" id="quitBtn">Save &amp; exit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden"></section>
+
+  <footer>Unofficial fan-made questionnaire. Not affiliated with or endorsed by the Wizarding World, Warner Bros. or J.K. Rowling. Results are stored only in this browser.</footer>
+</main>
+
+<script>
+'use strict';
+
+/* ------------------------------------------------------------------
+   THE INSTRUMENT
+   Each house = 2 facets x 4 Likert items (2 positively keyed, 2 reverse keyed).
+   Item order within a facet is [+, +, -, -]; pairs (0,2) and (1,3) are used
+   for the response-consistency check.
+------------------------------------------------------------------ */
+const HOUSES = {
+  G: { name: 'Gryffindor', color: 'var(--G)', color2: 'var(--G2)', hex: '#a4262c', tagline: 'Boldness in action, courage in conviction',
+       facets: ['Boldness', 'Moral courage'],
+       about: 'Your profile leans toward <b>low threat sensitivity, assertiveness and sensation seeking</b> (Big Five Extraversion facets, low Neuroticism–fearfulness), combined with <b>principled dissent</b>, the willingness to speak up when it costs you something. You move toward difficulty while others are still weighing it.',
+       strengths: ['Acting decisively under pressure', 'Defending people who can\'t defend themselves', 'Saying the uncomfortable thing a group needs to hear'],
+       growth: ['Impulsivity: the first move isn\'t always the best one', 'Mistaking risk for virtue', 'Listening long enough to understand before you charge in'] },
+  R: { name: 'Ravenclaw', color: 'var(--R)', color2: 'var(--R2)', hex: '#1f4e8c', tagline: 'Curiosity as a way of life',
+       facets: ['Intellectual curiosity', 'Independent thinking'],
+       about: 'Your profile leans toward <b>Openness to Ideas and high Need for Cognition</b>: you seek out effortful thinking for its own sake. You also score high on <b>actively open-minded thinking</b>: you look for flaws in arguments (even ones you like) and prefer working an answer out to inheriting it.',
+       strengths: ['Seeing patterns and problems others miss', 'Learning fast and deeply', 'Changing your mind when evidence demands it'],
+       growth: ['Analysis paralysis: sometimes good enough is good enough', 'Retreating into ideas when people need you present', 'Valuing being right over being kind'] },
+  H: { name: 'Hufflepuff', color: 'var(--H)', color2: 'var(--H2)', hex: '#c99a12', tagline: 'Loyal, fair and unafraid of real work',
+       facets: ['Warmth & loyalty', 'Fairness & diligence'],
+       about: 'Your profile leans toward <b>high Agreeableness</b> (altruism, forgiveness, inclusion) and <b>high Honesty–Humility</b> (fairness when no one is watching), backed by <b>Conscientiousness</b>: dutifulness and steady effort. You are the person a group is quietly built around.',
+       strengths: ['Trustworthiness people can feel', 'Persistence on unglamorous work', 'Making others feel they belong'],
+       growth: ['Over-extending: your needs count too', 'Avoiding conflict that actually needs to happen', 'Underselling your own contributions'] },
+  S: { name: 'Slytherin', color: 'var(--S)', color2: 'var(--S2)', hex: '#1f6b45', tagline: 'Ambition with a plan',
+       facets: ['Ambition', 'Strategic thinking'],
+       about: 'Your profile leans toward <b>achievement striving and status motivation</b>, a clear sense of where you\'re headed and a desire to be excellent. It pairs this with <b>strategic social intelligence</b> (high self-monitoring): reading people, thinking several moves ahead, and adapting the route to reach the goal.',
+       strengths: ['Long-range planning and follow-through', 'Reading rooms and motives accurately', 'Turning setbacks into leverage'],
+       growth: ['Treating relationships as instruments', 'Never letting yourself feel "enough"', 'Trusting people before they\'ve proven themselves'] },
+};
+const ORDER = ['G', 'R', 'H', 'S'];
+
+const LIKERT = [
+  // Gryffindor — Boldness
+  { id: 'g1', h: 'G', f: 0, k: +1, t: 'In a crisis, I act quickly, even before I\'m certain what the right move is.' },
+  { id: 'g2', h: 'G', f: 0, k: +1, t: 'I enjoy situations that make my heart pound.' },
+  { id: 'g3', h: 'G', f: 0, k: -1, t: 'I\'d rather stay safe than find out what I\'m really capable of.' },
+  { id: 'g4', h: 'G', f: 0, k: -1, t: 'I avoid situations where I might fail in front of other people.' },
+  // Gryffindor — Moral courage
+  { id: 'g5', h: 'G', f: 1, k: +1, t: 'If I saw someone being treated unfairly, I would speak up even if it cost me socially.' },
+  { id: 'g6', h: 'G', f: 1, k: +1, t: 'I\'ll voice an unpopular opinion if I believe it\'s true.' },
+  { id: 'g7', h: 'G', f: 1, k: -1, t: 'When someone in charge is clearly wrong, I usually keep quiet.' },
+  { id: 'g8', h: 'G', f: 1, k: -1, t: 'I go along with things I disagree with to avoid a confrontation.' },
+  // Ravenclaw — Intellectual curiosity
+  { id: 'r1', h: 'R', f: 0, k: +1, t: 'I can lose an entire afternoon learning about something I will never need to know.' },
+  { id: 'r2', h: 'R', f: 0, k: +1, t: 'I enjoy problems that take a long time to crack.' },
+  { id: 'r3', h: 'R', f: 0, k: -1, t: 'I find abstract or philosophical discussions tedious.' },
+  { id: 'r4', h: 'R', f: 0, k: -1, t: 'Once I know enough to get by, I stop digging.' },
+  // Ravenclaw — Independent thinking
+  { id: 'r5', h: 'R', f: 1, k: +1, t: 'I\'d rather work out my own answer than accept the standard one.' },
+  { id: 'r6', h: 'R', f: 1, k: +1, t: 'I notice when an argument has a hole in it, even if I agree with its conclusion.' },
+  { id: 'r7', h: 'R', f: 1, k: -1, t: 'I prefer tried-and-true methods to inventing new ones.' },
+  { id: 'r8', h: 'R', f: 1, k: -1, t: 'If an idea sounds odd or unconventional, I\'m usually not very interested in it.' },
+  // Hufflepuff — Warmth & loyalty
+  { id: 'h1', h: 'H', f: 0, k: +1, t: 'I go out of my way to make newcomers feel included.' },
+  { id: 'h2', h: 'H', f: 0, k: +1, t: 'I\'ll stick by a friend through a bad stretch, even when it\'s inconvenient for me.' },
+  { id: 'h3', h: 'H', f: 0, k: -1, t: 'Other people\'s problems are mostly theirs to sort out.' },
+  { id: 'h4', h: 'H', f: 0, k: -1, t: 'I find it hard to forgive people who have let me down.' },
+  // Hufflepuff — Fairness & diligence
+  { id: 'h5', h: 'H', f: 1, k: +1, t: 'I\'d rather do the unglamorous part properly than get credit for the flashy part.' },
+  { id: 'h6', h: 'H', f: 1, k: +1, t: 'I\'d hand back extra change a cashier gave me by mistake, even if no one would ever know.' },
+  { id: 'h7', h: 'H', f: 1, k: -1, t: 'I\'ll cut corners if I\'m sure I won\'t get caught.' },
+  { id: 'h8', h: 'H', f: 1, k: -1, t: 'If a task is boring, I\'ll often leave it for someone else to do.' },
+  // Slytherin — Ambition
+  { id: 's1', h: 'S', f: 0, k: +1, t: 'I have specific goals for where I want to be in five years.' },
+  { id: 's2', h: 'S', f: 0, k: +1, t: 'Being recognized as one of the best at something matters a lot to me.' },
+  { id: 's3', h: 'S', f: 0, k: -1, t: 'I\'m content to be average if it means less pressure.' },
+  { id: 's4', h: 'S', f: 0, k: -1, t: 'I don\'t care much about status or reputation.' },
+  // Slytherin — Strategic thinking
+  { id: 's5', h: 'S', f: 1, k: +1, t: 'In social and work situations, I think several moves ahead.' },
+  { id: 's6', h: 'S', f: 1, k: +1, t: 'I\'m good at working out what people want and using that to get things done.' },
+  { id: 's7', h: 'S', f: 1, k: -1, t: 'I\'d rather be completely transparent than play the politics of a situation.' },
+  { id: 's8', h: 'S', f: 1, k: -1, t: 'I take people at face value rather than wondering what they\'re really after.' },
+];
+
+const SCENARIOS = [
+  { id: 'x1', t: 'Two days before a deadline, your team\'s project is clearly failing. You…', o: {
+    G: 'Rally everyone, name what\'s broken out loud, and push through together.',
+    R: 'Step back and question the whole approach. Maybe you\'re solving the wrong problem.',
+    H: 'Quietly pick up whatever nobody else is covering and stay late to make sure it ships.',
+    S: 'Work out which parts the decision-makers actually care about and make those shine.' } },
+  { id: 'x2', t: 'You get a completely free Saturday. The best use of it is…', o: {
+    G: 'Something you\'ve never tried: a climb, a road trip with no plan.',
+    R: 'Disappearing into a book, a museum or a rabbit-hole project.',
+    H: 'Cooking for friends, or helping someone move. Time with your people.',
+    S: 'Moving a side project forward, or meeting someone who could open a door.' } },
+  { id: 'x3', t: 'Which compliment would mean the most to you?', o: {
+    G: '"You were brave when it counted."',
+    R: '"You see things nobody else sees."',
+    H: '"You\'re someone people can always count on."',
+    S: '"You\'re going to go far. You always find a way."' } },
+  { id: 'x4', t: 'You find out a colleague has been taking credit for your work. You…', o: {
+    G: 'Confront them directly, today.',
+    R: 'Gather the facts and figure out why it happened before deciding anything.',
+    H: 'Talk to them privately and give them a fair chance to make it right.',
+    S: 'Say nothing yet, and make sure the right people learn the truth at the right moment.' } },
+  { id: 'x5', t: 'Which of these would bother you most, looking back?', o: {
+    G: 'Freezing up when someone needed you to act.',
+    R: 'Believing something foolish you should have seen through.',
+    H: 'Letting down someone who trusted you.',
+    S: 'Settling for a smaller life than you could have had.' } },
+  { id: 'x6', t: 'In a group, you\'re most often the one who…', o: {
+    G: 'Says what everyone else is thinking but won\'t say.',
+    R: 'Comes up with the unusual idea.',
+    H: 'Keeps people working together and makes sure no one is left out.',
+    S: 'Quietly steers where things end up.' } },
+  { id: 'x7', t: 'Pick a rule to live by:', o: {
+    G: 'Do what\'s right, not what\'s easy.',
+    R: 'Question everything, including yourself.',
+    H: 'Treat everyone fairly, work hard, show up.',
+    S: 'Know what you want and don\'t apologize for going after it.' } },
+  { id: 'x8', t: 'You\'re offered a prestigious role in a city far from everyone you\'re close to. You…', o: {
+    G: 'Take it. The adventure is half the point.',
+    R: 'Take it only if the work itself fascinates you.',
+    H: 'Probably turn it down. The people in your life matter more.',
+    S: 'Take it. It\'s a step toward where you\'re going.' } },
+];
+
+const PREF = { id: 'pref', t: 'Last one, and it isn\'t scored. If the result were a close call, which house would you ask for?', o: {
+  G: 'Gryffindor', R: 'Ravenclaw', H: 'Hufflepuff', S: 'Slytherin', N: 'No preference. Let the answers decide.' } };
+
+const LIKERT_LABELS = ['Strongly disagree', 'Disagree', 'Slightly disagree', 'Neutral', 'Slightly agree', 'Agree', 'Strongly agree'];
+const LIKERT_W = 0.75, SCEN_W = 0.25, CLOSE_CALL = 3;
+
+/* ------------------------------------------------------------------
+   STORAGE (per-device, per-person)
+------------------------------------------------------------------ */
+const KEY = 'sortingQuestionnaire.v1';
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.people) return d; } catch (e) {}
+  return { people: {} };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { alert('Could not save. Browser storage may be disabled.'); } }
+let db = load();
+
+/* ------------------------------------------------------------------
+   HELPERS
+------------------------------------------------------------------ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const fmtDate = ts => new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function show(id) { for (const s of ['home', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id); window.scrollTo(0, 0); }
+
+function crest(h, cls = 'crest') {
+  if (!h) return `<svg class="${cls}" viewBox="0 0 100 116"><path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z" fill="#cfc4ae" stroke="#9b8f79" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="44" fill="#7a6a58">?</text></svg>`;
+  const H = HOUSES[h];
+  return `<svg class="${cls}" viewBox="0 0 100 116" aria-label="${H.name}">
+    <defs><clipPath id="c${h}${cls}"><path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z"/></clipPath></defs>
+    <g clip-path="url(#c${h}${cls})"><rect width="100" height="116" style="fill:${H.color}"/><path d="M0 0 L100 116 V80 L30 0 Z" style="fill:${H.color2}" opacity=".9"/></g>
+    <path d="M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z" fill="none" style="stroke:${H.color2}" stroke-width="5"/>
+    <text x="50" y="74" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="1.5">${H.name[0]}</text></svg>`;
+}
+
+/* ------------------------------------------------------------------
+   HOME
+------------------------------------------------------------------ */
+function renderHome() {
+  const list = Object.values(db.people).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  $('#people').innerHTML = list.length ? list.map(p => {
+    const last = p.attempts[p.attempts.length - 1];
+    const meta = p.inProgress ? `In progress · ${Object.keys(p.inProgress.answers).length} of ${p.inProgress.order.length + 1} answered`
+      : last ? `${HOUSES[last.house].name} · ${p.attempts.length} attempt${p.attempts.length > 1 ? 's' : ''} · last ${fmtDate(last.date)}` : 'Not yet sorted';
+    return `<button class="person" data-id="${p.id}">${crest(last && last.house, 'badge')}<div class="grow"><div class="name">${esc(p.name)}</div><div class="meta">${meta}</div></div><span aria-hidden="true">›</span></button>`;
+  }).join('') : '<p class="muted" style="margin:0">No one has been sorted on this device yet.</p>';
+  show('home');
+}
+$('#people').addEventListener('click', e => {
+  const b = e.target.closest('.person'); if (!b) return;
+  const p = db.people[b.dataset.id];
+  if (p.inProgress) startQuiz(p, true);
+  else if (p.attempts.length) renderResults(p, p.attempts.length - 1);
+  else startQuiz(p);
+});
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#newName').value.trim(); if (!name) return $('#newName').focus();
+  const existing = Object.values(db.people).find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (existing) {
+    if (!confirm(`${existing.name} already has a profile here. Open it?`)) return;
+    $('#newName').value = '';
+    return existing.inProgress ? startQuiz(existing, true) : existing.attempts.length ? renderResults(existing, existing.attempts.length - 1) : startQuiz(existing);
+  }
+  const p = { id: uid(), name, attempts: [], created: Date.now(), updated: Date.now() };
+  db.people[p.id] = p; save(); $('#newName').value = '';
+  startQuiz(p);
+});
+
+/* ------------------------------------------------------------------
+   QUIZ
+------------------------------------------------------------------ */
+let cur = null; // { person, pos }
+
+function buildOrder() {
+  // Shuffle Likert items so no two adjacent items share a facet, then place a scenario after every 4th item.
+  let lk;
+  for (let tries = 0; tries < 200; tries++) {
+    lk = shuffle(LIKERT);
+    if (lk.every((it, i) => i === 0 || !(it.h === lk[i - 1].h && it.f === lk[i - 1].f))) break;
+  }
+  const sc = shuffle(SCENARIOS), out = [];
+  lk.forEach((it, i) => { out.push(it.id); if (i % 4 === 3) out.push(sc[(i - 3) / 4].id); });
+  return out; // 40 ids; preference question is appended at the end
+}
+const ITEM = Object.fromEntries([...LIKERT, ...SCENARIOS, PREF].map(i => [i.id, i]));
+
+function startQuiz(person, resume) {
+  if (!resume || !person.inProgress) {
+    person.inProgress = { order: buildOrder(), answers: {}, optOrder: {}, started: Date.now() };
+  }
+  person.updated = Date.now(); save();
+  const ip = person.inProgress, all = [...ip.order, 'pref'];
+  const firstUnanswered = all.findIndex(id => !(id in ip.answers));
+  cur = { person, pos: firstUnanswered < 0 ? all.length - 1 : firstUnanswered };
+  show('quiz'); renderQ();
+}
+
+function renderQ() {
+  const ip = cur.person.inProgress, all = [...ip.order, 'pref'], id = all[cur.pos], it = ITEM[id], total = all.length;
+  $('#qWho').textContent = cur.person.name;
+  $('#qCount').textContent = `${cur.pos + 1} / ${total}`;
+  $('#qBar').style.width = (Object.keys(ip.answers).length / total * 100) + '%';
+  $('#qText').textContent = it.t;
+  $('#backBtn').style.visibility = cur.pos ? 'visible' : 'hidden';
+  const a = ip.answers[id];
+  if (it.k) {
+    $('#qKind').textContent = 'How well does this describe you?';
+    const sizes = [44, 38, 32, 28, 32, 38, 44], cols = ['#8a5a9e', '#8a5a9e', '#8a5a9e', '#9b8f79', '#2f7d6a', '#2f7d6a', '#2f7d6a'];
+    $('#qAnswers').innerHTML = `<div class="likert">${sizes.map((s, i) =>
+      `<button data-v="${i + 1}" aria-label="${LIKERT_LABELS[i]}" class="${a === i + 1 ? 'sel' : ''}" style="width:${s}px;height:${s}px;color:${cols[i]}"></button>`).join('')}</div>
+      <div class="likert-ends"><span class="d">Disagree</span><span class="a">Agree</span></div>
+      <div class="likert-label" id="lkLabel">${a ? LIKERT_LABELS[a - 1] : ''}</div>`;
+  } else {
+    $('#qKind').textContent = id === 'pref' ? 'Your choice' : 'Pick the one that fits best';
+    // Shuffle option order once per item per attempt and remember it.
+    if (!ip.optOrder[id]) { ip.optOrder[id] = id === 'pref' ? ['G', 'R', 'H', 'S', 'N'] : shuffle(ORDER); save(); }
+    $('#qAnswers').innerHTML = ip.optOrder[id].map(h => `<button class="choice ${a === h ? 'sel' : ''}" data-v="${h}">${esc(it.o[h])}</button>`).join('');
+  }
+}
+
+$('#qAnswers').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  const ip = cur.person.inProgress, all = [...ip.order, 'pref'], id = all[cur.pos];
+  ip.answers[id] = ITEM[id].k ? +b.dataset.v : b.dataset.v;
+  cur.person.updated = Date.now(); save();
+  renderQ();
+  setTimeout(() => {
+    if (cur.pos < all.length - 1) { cur.pos++; renderQ(); }
+    else finish();
+  }, 220);
+});
+$('#backBtn').addEventListener('click', () => { if (cur.pos > 0) { cur.pos--; renderQ(); } });
+$('#quitBtn').addEventListener('click', () => { renderHome(); });
+
+/* ------------------------------------------------------------------
+   SCORING
+------------------------------------------------------------------ */
+function score(answers) {
+  const facets = {}, likert = {}, scen = { G: 0, R: 0, H: 0, S: 0 };
+  for (const h of ORDER) {
+    facets[h] = [0, 1].map(f => {
+      const items = LIKERT.filter(i => i.h === h && i.f === f);
+      const m = items.reduce((s, i) => s + (i.k > 0 ? answers[i.id] : 8 - answers[i.id]), 0) / items.length;
+      return Math.round((m - 1) / 6 * 100);
+    });
+    likert[h] = (facets[h][0] + facets[h][1]) / 2;
+  }
+  for (const s of SCENARIOS) scen[answers[s.id]]++;
+  const comp = {};
+  for (const h of ORDER) comp[h] = Math.round(LIKERT_W * likert[h] + SCEN_W * (scen[h] / SCENARIOS.length * 100));
+
+  // Response quality: agreeing (or disagreeing) strongly with an item AND its reverse-keyed partner.
+  let incons = 0;
+  for (const h of ORDER) for (const f of [0, 1]) {
+    const it = LIKERT.filter(i => i.h === h && i.f === f);
+    for (const [p, n] of [[0, 2], [1, 3]]) {
+      const a = answers[it[p].id], b = answers[it[n].id];
+      if ((a >= 6 && b >= 6) || (a <= 2 && b <= 2)) incons++;
+    }
+  }
+  const raw = LIKERT.map(i => answers[i.id]);
+  const straight = raw.every(v => v === raw[0]);
+  const quality = straight ? 'low' : incons <= 1 ? 'high' : incons <= 3 ? 'moderate' : 'low';
+
+  const ranked = ORDER.slice().sort((a, b) => comp[b] - comp[a]);
+  let house = ranked[0], closeCall = comp[ranked[0]] - comp[ranked[1]] < CLOSE_CALL, chosen = false;
+  const pref = answers.pref;
+  if (closeCall && pref && pref !== 'N' && comp[ranked[0]] - comp[pref] < CLOSE_CALL) { chosen = pref !== house; house = pref; }
+  return { house, comp, facets, scen, ranked, closeCall, chosen, quality, incons, straight };
+}
+
+function finish() {
+  const p = cur.person, ip = p.inProgress;
+  const r = score(ip.answers);
+  p.attempts.push({ date: Date.now(), answers: ip.answers, ...r });
+  delete p.inProgress; p.updated = Date.now(); save();
+  renderResults(p, p.attempts.length - 1, true);
+}
+
+/* ------------------------------------------------------------------
+   RESULTS
+------------------------------------------------------------------ */
+function renderResults(p, idx, fresh) {
+  const r = p.attempts[idx], H = HOUSES[r.house], prev = idx > 0 ? p.attempts[idx - 1] : null;
+  const second = r.ranked.find(h => h !== r.house);
+  const bars = r.ranked.map(h => `<div class="bar"><div class="lbl"><span>${HOUSES[h].name}</span><span>${r.comp[h]}</span></div>
+      <div class="track"><div class="fill" style="width:${r.comp[h]}%;background:${HOUSES[h].hex}"></div></div></div>`).join('');
+  const facets = ORDER.map(h => HOUSES[h].facets.map((f, i) =>
+      `<div class="facet"><span>${f} <span class="muted">(${HOUSES[h].name})</span></span><b>${r.facets[h][i]}</b></div>`).join('')).join('');
+
+  let notes = '';
+  if (r.closeCall) notes += `<div class="note"><b>A close call.</b> ${HOUSES[r.ranked[0]].name} and ${HOUSES[r.ranked[1]].name} finished within ${CLOSE_CALL} points of each other. ${
+    r.chosen ? `You asked for ${H.name}, so your choice decided it.` : r.ranked[0] === r.house && r.answers.pref === r.house ? 'Your own preference agreed with the result.' : 'With no preference given between the two, the higher score decided it.'}</div>`;
+  if (r.quality !== 'high') notes += `<div class="note"><b>Response consistency: ${r.quality}.</b> ${r.straight
+    ? 'Every statement got the same answer, so the scores can\'t separate the houses.'
+    : `On ${r.incons} pair${r.incons > 1 ? 's' : ''} of opposite-worded statements you gave the same strong answer. That can mean a hurried reading, or a trait that really does depend on the situation.`} Consider retaking it slowly.</div>`;
+  if (prev) {
+    const same = prev.house === r.house;
+    notes += `<div class="note"><b>Compared with your previous attempt (${fmtDate(prev.date)}):</b> ${same ? `still ${H.name}. A stable result.` : `${HOUSES[prev.house].name} → ${H.name}.`} ` +
+      ORDER.map(h => { const d = r.comp[h] - prev.comp[h]; return `${HOUSES[h].name} ${d > 0 ? '+' : ''}${d}`; }).join(' · ') + '</div>';
+  }
+
+  const hist = p.attempts.map((a, i) => `<tr><td>${fmtDate(a.date)}</td><td>${HOUSES[a.house].name}</td><td>${ORDER.map(h => a.comp[h]).join(' / ')}</td>
+      <td>${i === idx ? '<b>viewing</b>' : `<button class="linkish" data-view="${i}">view</button>`}</td></tr>`).reverse().join('');
+
+  $('#results').innerHTML = `
+    <div class="card">
+      <div class="crest-wrap">${crest(r.house)}</div>
+      <p class="muted" style="text-align:center;margin:6px 0 0">${esc(p.name)}${fresh ? ', you belong in' : `, sorted ${fmtDate(r.date)}`}</p>
+      <div class="house-name" style="color:${H.hex}">${H.name}</div>
+      <p class="tagline">${H.tagline}</p>
+      <p style="margin:0">${H.about}</p>
+      <h2>Strengths</h2><ul class="tight">${H.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+      <h2>Growth edges</h2><ul class="tight">${H.growth.map(s => `<li>${s}</li>`).join('')}</ul>
+      <h2>Your secondary house</h2>
+      <p style="margin:0"><b style="color:${HOUSES[second].hex}">${HOUSES[second].name}</b> (${r.comp[second]}): ${HOUSES[second].tagline.toLowerCase()}. Most people are a blend; your second house often shows up under stress or in particular roles.</p>
+      ${notes}
+    </div>
+    <div class="card">
+      <h2>House fit (0–100)</h2>${bars}
+      <p class="muted">75% from the 32 trait statements and 25% from the 8 scenarios. Scenario picks: ${ORDER.map(h => `${HOUSES[h].name[0]} ${r.scen[h]}`).join(' · ')}</p>
+      <h2>Facet scores (0–100)</h2>${facets}
+    </div>
+    <div class="card">
+      <h2>${esc(p.name)}'s history</h2>
+      <table class="hist"><tr><th>Date</th><th>House</th><th>G / R / H / S</th><th></th></tr>${hist}</table>
+      <div class="stack" style="margin-top:16px">
+        <button class="btn" id="retakeBtn">Retake the questionnaire</button>
+        <button class="btn ghost" id="homeBtn" style="color:var(--ink)">Back to everyone</button>
+      </div>
+      <p style="text-align:center;margin:14px 0 0"><button class="linkish danger" id="delAttempt">Delete this attempt</button> · <button class="linkish danger" id="delPerson">Delete ${esc(p.name)}</button></p>
+    </div>`;
+  show('results');
+  $('#retakeBtn').onclick = () => startQuiz(p);
+  $('#homeBtn').onclick = renderHome;
+  $('#results .hist').onclick = e => { const b = e.target.closest('[data-view]'); if (b) renderResults(p, +b.dataset.view); };
+  $('#delAttempt').onclick = () => {
+    if (!confirm(`Delete the attempt from ${fmtDate(r.date)}?`)) return;
+    p.attempts.splice(idx, 1); save();
+    p.attempts.length ? renderResults(p, p.attempts.length - 1) : renderHome();
+  };
+  $('#delPerson').onclick = () => {
+    if (!confirm(`Delete ${p.name} and all of their results?`)) return;
+    delete db.people[p.id]; save(); renderHome();
+  };
+}
+
+/* ------------------------------------------------------------------
+   EXPORT / IMPORT (move results between devices)
+------------------------------------------------------------------ */
+$('#exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `sorting-results-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()); if (!d.people) throw 0;
+    let added = 0;
+    for (const p of Object.values(d.people)) {
+      if (!p || !p.id || !p.name || !Array.isArray(p.attempts)) continue;
+      const mine = db.people[p.id];
+      if (!mine) { db.people[p.id] = p; added++; continue; }
+      const seen = new Set(mine.attempts.map(a => a.date));
+      for (const a of p.attempts) if (!seen.has(a.date)) mine.attempts.push(a);
+      mine.attempts.sort((a, b) => a.date - b.date);
+    }
+    save(); renderHome(); alert(`Imported. ${added} new ${added === 1 ? 'person' : 'people'}; existing histories merged.`);
+  } catch (err) { alert('That file doesn\'t look like a sorting results export.'); }
+  e.target.value = '';
+};
+
+renderHome();
+</script>
+</body>
+</html>

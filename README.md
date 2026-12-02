@@ -91,3 +91,17 @@ These are from the goals doc's later phases and open questions:
 ## Secret Santa draw (`secret-santa/`)
 
 A separate, self-contained pass-the-phone Secret Santa app, published with the site at `/secret-santa/`. Enter names, tap **Start the draw**, then each person taps their own name to see who they're buying for. The whole draw is made up front, so nobody gets themselves and nobody is picked twice. Draws are kept only on that phone (browser storage), and can be saved for later lookups or deleted completely. Add it to the Home Screen so it works offline and the phone keeps the saved draws.
+
+## Sorting questionnaire (`sorting/`)
+
+A self-contained personality questionnaire that sorts people into the four Hogwarts houses, published with the site at `/sorting/`. It is unofficial and fan-made.
+
+- **The instrument.** It has 40 scored items plus 1 optional preference question. Each house is measured as two facets drawn from Big Five and HEXACO trait research, with 4 agree–disagree items per facet (7-point scale). Two of each facet's four items are reverse-keyed to cancel acquiescence bias:
+  - Gryffindor: Boldness and Moral courage
+  - Ravenclaw: Intellectual curiosity and Independent thinking
+  - Hufflepuff: Warmth & loyalty and Fairness & diligence
+  - Slytherin: Ambition and Strategic thinking
+  
+  Eight forced-choice scenarios, each with one equally appealing option per house, reduce the pull of socially desirable answers. Item order and option order are shuffled on every attempt, and no two items from the same facet appear back to back.
+- **Scoring.** House fit = 75% trait items + 25% scenarios, on a 0–100 scale. If the top two houses are within 3 points, the result is a close call, and the person's stated preference decides it. A consistency check flags straight-lining, and strong agreement or disagreement with both an item and its reverse-keyed partner.
+- **Results.** These are stored per person in browser storage on the device. Anyone can retake the questionnaire. Each person's history shows every attempt and the change from the previous one. Attempts or people can be deleted, and **Export / Import** moves results to another device as JSON.
