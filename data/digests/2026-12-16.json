@@ -1,0 +1,2895 @@
+{
+ "date": "2026-12-16",
+ "type": "pulse",
+ "circle": "state",
+ "generated": "2026-12-16T07:26:27.148088-05:00",
+ "emergencies": [],
+ "pulse": [
+  {
+   "id": "11cb9947be53",
+   "title": "Nvidia’s stock has officially shed 50% in less than 50 trading days: ‘We think it will be hard for a while’",
+   "link": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "published": "2026-12-15T23:07:00+00:00",
+   "summary": "",
+   "circle": "national",
+   "category": "finance",
+   "story_key": "nvidia-s-stock-has-officially",
+   "composite": 10.5,
+   "bar": 8.0,
+   "decision": "include",
+   "reason": "Keyword estimate (no Claude API key configured).",
+   "flourishing": 0,
+   "domain": 10,
+   "durability": 7,
+   "review_status": "unreviewed",
+   "review_reason": "",
+   "author": null,
+   "label": "headline only, not reviewed",
+   "why_it_matters": "",
+   "talk_to": ""
+  }
+ ],
+ "spotlight": {
+  "circle": "state",
+  "items": [
+   {
+    "id": "e6995afdbe9a",
+    "title": "Indiana governor readies plans for third round of economic development funding",
+    "link": "https://indianacapitalchronicle.com/2026/12/16/indiana-governor-readies-plans-for-third-round-of-economic-development-funding/",
+    "source": "Indiana Capital Chronicle",
+    "published": "2026-12-16T10:00:30+00:00",
+    "summary": "",
+    "circle": "state",
+    "category": "other",
+    "story_key": "indiana-governor-readies-plans-third",
+    "composite": 7.0,
+    "bar": 6.0,
+    "decision": "include",
+    "reason": "Keyword estimate (no Claude API key configured).",
+    "flourishing": 0,
+    "domain": 0,
+    "durability": 7,
+    "review_status": "unreviewed",
+    "review_reason": "",
+    "author": null,
+    "label": "headline only, not reviewed",
+    "why_it_matters": "",
+    "talk_to": ""
+   },
+   {
+    "id": "3843bf7c45b5",
+    "title": "Supreme Court declines to hear Ten Commandments cases from Louisiana, Texas",
+    "link": "https://indianacapitalchronicle.com/2026/12/15/repub/supreme-court-declines-to-hear-ten-commandments-cases-from-louisiana-texas/",
+    "source": "Indiana Capital Chronicle",
+    "published": "2026-12-15T09:00:16+00:00",
+    "summary": "",
+    "circle": "state",
+    "category": "other",
+    "story_key": "supreme-court-declines-hear-ten",
+    "composite": 7.0,
+    "bar": 6.0,
+    "decision": "include",
+    "reason": "Keyword estimate (no Claude API key configured).",
+    "flourishing": 0,
+    "domain": 0,
+    "durability": 7,
+    "review_status": "unreviewed",
+    "review_reason": "",
+    "author": null,
+    "label": "headline only, not reviewed",
+    "why_it_matters": "",
+    "talk_to": ""
+   },
+   {
+    "id": "ba20049de6d8",
+    "title": "Nearly half of Indiana’s recently elected school board candidates ran without party affiliations",
+    "link": "https://indianacapitalchronicle.com/2026/12/11/nearly-half-of-indianas-recently-elected-school-board-candidates-ran-without-party-affiliations/",
+    "source": "Indiana Capital Chronicle",
+    "published": "2026-12-11T10:00:46+00:00",
+    "summary": "",
+    "circle": "state",
+    "category": "other",
+    "story_key": "nearly-half-indiana-s-recently",
+    "composite": 7.0,
+    "bar": 6.0,
+    "decision": "include",
+    "reason": "Keyword estimate (no Claude API key configured).",
+    "flourishing": 0,
+    "domain": 0,
+    "durability": 7,
+    "review_status": "unreviewed",
+    "review_reason": "",
+    "author": null,
+    "label": "headline only, not reviewed",
+    "why_it_matters": "",
+    "talk_to": ""
+   }
+  ]
+ },
+ "methodology": {
+  "considered": 459,
+  "included": 1,
+  "notes": [
+   "3 finance stories were skipped: the daily finance limit is 1.",
+   "The reserved good-in-the-world slot was left open: no candidates this daily.",
+   "168 international stories were filtered out from today's pulse: did not clear the international bar.",
+   "121 national stories were filtered out from today's pulse: did not clear the national bar.",
+   "40 international stories were filtered out from today's pulse: low durability.",
+   "35 national stories were filtered out from today's pulse: low durability.",
+   "20 state stories were filtered out from today's pulse: below the inclusion bar.",
+   "9 stories: cleared the bar but didn't fit this digest's scope.",
+   "3 state stories were filtered out from today's pulse: low durability."
+  ],
+  "borderline": [
+   {
+    "title": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+    "link": "https://www.theguardian.com/business/2026/dec/16/woolworths-says-online-shopping-wont-return-until-2027-after-cyber-attacks",
+    "source": "The Guardian World",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 8.05,
+    "bar": 9.0
+   },
+   {
+    "title": "The ‘godfather’ of technical analysis expected a stock-market correction. What he sees now is worse.",
+    "link": "https://www.marketwatch.com/story/the-godfather-of-technical-analysis-expected-a-stock-market-correction-what-he-sees-now-is-worse-acbc285c?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 7.5,
+    "bar": 8.0
+   },
+   {
+    "title": "Today in Supreme Court History: December 16, 1936",
+    "link": "https://reason.com/volokh/2026/12/16/today-in-supreme-court-history-december-16-1936-8/",
+    "source": "Reason",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 7.5,
+    "bar": 8.0
+   },
+   {
+    "title": "The 2027 market surprises that could catch investors off guard: $50 oil, surging silver and a Japanese bond boom",
+    "link": "https://www.marketwatch.com/story/the-2027-market-surprises-that-could-catch-investors-off-guard-50-oil-surging-silver-and-a-japanese-bond-boom-685d7084?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 7.5,
+    "bar": 8.0
+   },
+   {
+    "title": "Did New York Fed President John Williams just tip the central bank’s hand? Goldman Sachs thinks so.",
+    "link": "https://www.marketwatch.com/story/did-new-york-fed-president-john-williams-just-tip-the-central-banks-hand-goldman-sachs-thinks-so-865311a8?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 7.5,
+    "bar": 8.0
+   },
+   {
+    "title": "Principal Financial’s 401(k) plans are back online following cybersecurity outage",
+    "link": "https://www.marketwatch.com/story/principal-financials-401-k-plans-are-back-online-following-cybersecurity-outage-e7fa4735?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "note": "Keyword estimate (no Claude API key configured).",
+    "composite": 7.5,
+    "bar": 8.0
+   }
+  ],
+  "excluded": [
+   {
+    "title": "‘We’ll never run out of money’: My husband and I are retired with $3 million. Why do I feel guilty about our success?",
+    "link": "https://www.marketwatch.com/story/well-never-run-out-of-money-my-husband-and-i-are-retired-with-3-million-why-do-i-feel-guilty-about-our-success-80faf790?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/16/west-ham-co-owner-david-sullivan-sexual-misconduct-claims",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Anger after French far-right party says it will attend tribute to Holocaust survivor",
+    "link": "https://www.theguardian.com/world/2026/dec/16/french-far-right-tribute-holocaust-survivor-ginette-kolinka",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Haigh and Burghart clash over the government’s BBC licence fee policy at PMQs – UK politics live",
+    "link": "https://www.theguardian.com/politics/live/2026/dec/16/kemi-badenoch-conservatives-andy-burnham-bbc-licence-fee-uk-labour-pmqs-politics-latest-news",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Tommy Robinson avoids jail after harassing journalists – live updates",
+    "link": "https://www.theguardian.com/uk-news/live/2026/dec/16/tommy-robinson-sentenced-court-harassing-journalists-mailonline-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Inside the artificial-intelligence money loop: 97% of chip-makers’ revenue is tied to circular deals, new calculations show",
+    "link": "https://www.marketwatch.com/story/inside-the-artificial-intelligence-money-loop-97-of-chip-makers-revenue-is-tied-to-circular-deals-new-calculations-show-ec03e4b3?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Tommy Robinson given suspended sentence for campaign of harassment against journalists",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/16/tommy-robinson-suspended-entence-harassment-journalists",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Point-blank headshots and dead children: revelations from SAS Afghan killings inquiry so far",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/16/point-blank-headshots-and-dead-children-revelations-from-sas-afghan-killings-inquiry-so-far",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘The counter-revolution in person’: the secretive rightwing US organization forging ties with Trump allies",
+    "link": "https://www.theguardian.com/us-news/2026/dec/16/delphica-society-right-wing-club-trump-republican-ties",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Milwaukee Mosque Shooting Emphasizes That Self-Defense Rights Are for Everybody",
+    "link": "https://reason.com/2026/12/16/milwaukee-mosque-shooting-emphasizes-that-self-defense-rights-are-for-everybody/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Coyotes mate for life. Researchers created a disturbing study to see how they grieve.",
+    "link": "https://www.vox.com/future-perfect/514478/coyote-grief-widow-utah-state-experiments",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Can I ask for more severance pay? I’m scared they’ll just fire me.",
+    "link": "https://www.marketwatch.com/story/whats-a-smart-way-to-ask-for-more-severance-pay-im-scared-theyll-retract-the-offer-and-just-fire-me-eb252dc8?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Trump ends G20 saying Putin wants peace deal and that US open to agreeing AI guardrails if China does too – US politics live",
+    "link": "https://www.theguardian.com/us-news/live/2026/dec/16/g20-trump-putin-zelenskyy-ai-china-republicans-democrats-congress-politics-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Zelenskyy arrives in Paris for Ukraine talks with Macron – Europe live",
+    "link": "https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "'Agonising wait' for families of miners trapped in India's West Bengal",
+    "link": "https://www.bbc.co.uk/news/videos/ck7v2pg5jyq3o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "US envoys Kushner and Witkoff attend Russia-Ukraine prisoner swap",
+    "link": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Can the abundance movement make childcare cheaper?",
+    "link": "https://www.vox.com/policy/514414/abundance-children-daycare-childcare-democrats-bipartisan-regulation",
+    "source": "Vox",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Defense Contractor Told FBI He Illegally Bankrolled Top Senate Democrat’s Campaign",
+    "link": "https://www.propublica.org/article/brian-schatz-campaign-contributions-martin-kao-navatek",
+    "source": "ProPublica",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Is Cuba Trump’s Next Venezuela?",
+    "link": "https://thedispatch.com/newsletter/morning/is-cuba-trumps-next-venezuela/",
+    "source": "The Dispatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Jailing of former People’s party minister puts Spain’s likely PM on back foot",
+    "link": "https://www.theguardian.com/world/2026/dec/16/jailing-of-former-peoples-party-minister-puts-spains-likely-pm-on-back-foot",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
+    "link": "https://www.marketwatch.com/story/im-so-stressed-my-wife-wants-to-buy-a-450-000-home-but-we-have-three-children-and-only-80-000-in-cash-whos-right-1efa0ef6?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "9 Experiences Your Grandkids Will Love This Holiday Season",
+    "link": "https://www.kiplinger.com/retirement/happy-retirement/experiences-your-grandkids-will-love-more-than-toys",
+    "source": "Kiplinger",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "New-gas powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
+    "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Democratic senators lend support to suit by Palestinians challenging military aid to Israel",
+    "link": "https://www.theguardian.com/world/2026/dec/16/democratic-senators-palestinian-suit-military-aid-israel",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Tuna sourced from fishery accused of forced labour should have ecolabel suspended, say campaigners",
+    "link": "https://www.theguardian.com/environment/2026/dec/16/msc-tuna-fishers-forced-labour-suspend-certification-unions-urge",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘Part of the job’: US snowplow driver carves 50-mile path to help baby get emergency care",
+    "link": "https://www.theguardian.com/us-news/2026/dec/16/snowplow-emergency-care-baby",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Opinion: As a state, Utah shows again it belongs in the big time",
+    "link": "https://www.deseret.com/opinion/2026/12/16/utah-fields-two-teams-in-football-playoffs/",
+    "source": "Deseret News",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Public Editor: What I learned from readers in my first year as Indy Public Editor",
+    "link": "https://mirrorindy.org/public-editor-what-i-learned-from-readers-in-my-first-year-as-indy-public-editor/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "‘This is why I came back’: LJ Martin hoping to make one more memory in Provo",
+    "link": "https://www.deseret.com/sports/2026/12/16/byu-cougars-coordinators-indiana-cfp-season-success-offense-defense-keys-game/",
+    "source": "Deseret News",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "In his first interview since disappearing, a suffering Jordan Peterson makes the case for belief",
+    "link": "https://www.deseret.com/politics/2026/12/16/jordan-peterson-emerges-for-first-interview-in-17-months-to-talk-about-faith-nick-fuentes-and-suffering/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Remembering talent we lost in 2026",
+    "link": "https://www.deseret.com/entertainment/2026/12/16/remembering-entertainment-and-celebrity-figures-who-died-in-2026/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "The surprising origins of America’s gerrymandering crisis",
+    "link": "https://www.vox.com/politics/514445/gerrymandering-redistricting-republican-reforms-bush-mcconnell",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "State Watchdog Agency Investigates Oklahoma Corporation Commission, Which Regulates Industries Including Oil And Gas",
+    "link": "https://www.propublica.org/article/oklahoma-corporation-commission-oil-gas-oversight-investigation",
+    "source": "ProPublica",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Admiring Christ Is Not Following Him",
+    "link": "https://www.christianitytoday.com/2026/12/admiring-christ-is-not-following-him-kierkegaard-cultural-christianity-keller/",
+    "source": "Christianity Today",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Young Men Are Cliff Diving to Feel Alive—but You Don’t Have to",
+    "link": "https://www.christianitytoday.com/2026/12/young-men-cliff-diving-to-feel-alive-irenaeus-flourishing/",
+    "source": "Christianity Today",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Jensen Huang’s Surprising Southern Baptist Roots",
+    "link": "https://www.christianitytoday.com/2026/12/jensen-huang-nvidia-southern-baptist-kentucky-taiwan/",
+    "source": "Christianity Today",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "When Should Market Volatility Change Your Financial Plan?",
+    "link": "https://www.kiplinger.com/retirement/retirement-planning/market-volatility-and-financial-plan-adjustments",
+    "source": "Kiplinger",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "How EU-India trade deal will make chocolate and diamonds cheaper",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/how-eu-india-trade-deal-will-make-chocolate-and-diamonds-cheaper?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Jensen Huang admits to yet more affairs: Are Nvidia’s troubles mounting?",
+    "link": "https://www.aljazeera.com/news/2026/12/16/jensen-huang-admits-to-yet-more-affairs-are-nvidias-troubles-mounting?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "‘We want to avoid any costly mistakes’: My son will receive $300,000 from a lawsuit. How can he minimize his taxes?",
+    "link": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Tribal protesters demanding land and jobs storm India state parliament",
+    "link": "https://www.aljazeera.com/news/2026/12/16/tribal-protesters-demanding-land-and-jobs-storm-india-state-parliament?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+    "link": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Igor Dodik becomes PM of Bosnia’s Republika Srpska after father’s ouster",
+    "link": "https://www.aljazeera.com/news/2026/12/16/igor-dodik-becomes-youngest-pm-of-bosnias-serbs-after-fathers-ouster?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Commentary: What I learned from readers in my first year as Indy Public Editor",
+    "link": "https://indianacapitalchronicle.com/2026/12/16/what-i-learned-from-readers-in-my-first-year-as-indy-public-editor/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "China got Nvidia chips. From Lutnick, senators want to know how it happened.",
+    "link": "https://www.csmonitor.com/USA/Politics/2026/1216/lutnick-hearing-nvidia-chips-china?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "'Screwed-up situation': Firm tied to Lutnick has secretive, Pentagon-funded customer",
+    "link": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "The Mitch McConnell Era Is Over. He Leaves a Weakened Senate as His Legacy.",
+    "link": "https://www.propublica.org/article/mitch-mcconnell-senate-legacy-retired",
+    "source": "ProPublica",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "UK accuses Russia of cyberattack on energy: Are they on the rise?",
+    "link": "https://www.aljazeera.com/news/2026/12/16/uk-accuses-russia-of-cyberattack-on-energy-are-they-on-the-rise?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+    "link": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Why have sanctions failed to make Iran and Russia back down?",
+    "link": "https://www.aljazeera.com/video/counting-the-cost/2026/12/16/why-have-sanctions-failed-to-make-iran-and-russia-back-down?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Palestinians fear for relatives lost behind Israel’s Gaza ‘Yellow Line’",
+    "link": "https://www.aljazeera.com/features/2026/12/16/palestinians-fear-for-relatives-lost-behind-israels-gaza-yellow-line?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Russia hits Ukraine with deadly attacks as biggest prisoner swap under way",
+    "link": "https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Border Patrol agent charged with murder in killing of Alex Pretti",
+    "link": "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
+    "source": "NPR News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Morning news brief",
+    "link": "https://www.npr.org/2026/12/16/nx-s1-6075970/morning-news-brief",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Safety-net hospitals and clinics brace for pilot project, cuts to drug pricing program",
+    "link": "https://indianacapitalchronicle.com/2026/12/16/repub/safety-net-hospitals-and-clinics-brace-for-pilot-project-cuts-to-drug-pricing-program/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Mapping the growing threats facing mosques across the US",
+    "link": "https://www.aljazeera.com/news/2026/12/16/mapping-the-growing-threats-facing-mosques-across-the-us?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Argentina’s Milei rejects AI regulation at G20, backs Trump’s stance",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/argentinas-milei-rejects-ai-regulation-at-g20-backs-trumps-stance?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Genocide is Israel’s crime, not Netanyahu’s alone",
+    "link": "https://www.aljazeera.com/opinions/2026/12/16/genocide-is-israels-crime-not-netanyahus-alone?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "AI, Small Business, and the Future of Work | Interview: Neil Bradley",
+    "link": "https://thedispatch.com/podcast/remnant/ai-small-business-and-the-future-of-work-interview-neil-bradley/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Open Thread",
+    "link": "https://reason.com/volokh/2026/12/16/open-thread-420/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Thousands gather in Thailand for Queen Mother Sirikit’s funeral",
+    "link": "https://www.aljazeera.com/news/2026/12/16/thousands-gather-in-thailand-for-queen-mother-sirikits-cremation-rites?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "How Europe’s Palestine allies have moved to normalise ties with Israel",
+    "link": "https://www.aljazeera.com/news/2026/12/16/how-europes-palestine-allies-have-moved-to-normalise-ties-with-israel?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "In India’s Assam, state-led demolitions leave Muslims homeless, vulnerable",
+    "link": "https://www.aljazeera.com/news/2026/12/16/in-indias-assam-state-led-demolitions-leave-muslims-homeless-vulnerable?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "AI is opening a new frontier of exploitation in the Global South",
+    "link": "https://www.aljazeera.com/opinions/2026/12/16/ai-is-opening-a-new-frontier-of-exploitation-in-the-global-south?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump’s G20 photo lineup sparks debate as UK’s Burnham put at the back",
+    "link": "https://www.aljazeera.com/news-analysis/2026/12/16/trumps-g20-photo-lineup-sparks-debate-as-uks-burnham-put-at-the-back?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Burnham unsure if UK should rejoin EU given unpredictable change in Europe",
+    "link": "https://www.theguardian.com/politics/2026/dec/16/andy-burnham-unsure-uk-rejoin-eu-europe-brexit",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Should AI be shaped by faith?",
+    "link": "https://www.aljazeera.com/video/doha-debates/2026/12/16/should-ai-be-shaped-by-faith?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Israel’s new security minister vows prison reforms amid scabies outbreak",
+    "link": "https://www.theguardian.com/world/2026/dec/16/israels-new-security-minister-vows-prison-reforms-amid-scabies-outbreak",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "India coal mine blast death toll rises to 18",
+    "link": "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "He played more than 900 games for the Islanders. It took him 1 to score against them",
+    "link": "https://www.deseret.com/sports/2026/12/15/utah-mammoth-new-york-islanders-anders-lee/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+    "link": "https://www.aljazeera.com/news/2026/12/16/australia-investigates-wave-of-cyberattacks-as-albanese-urges-ai-safeguards?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Displaced families returning to Iraq’s al-Awja find solidarity and struggle",
+    "link": "https://www.aljazeera.com/news-analysis/2026/12/16/displaced-families-returning-to-iraqs-al-awja-find-solidarity-and-struggle?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+    "link": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Algeria’s Olympic boxing champ Khelif wins first fight as a pro",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/algerias-olympic-boxing-champ-khelif-wins-first-fight-as-a-pro?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Let’s Prepare for an AI Disaster Before One Happens",
+    "link": "https://thedispatch.com/article/artificial-intelligence-risks-three-mile-island/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Vance’s Math Problem",
+    "link": "https://thedispatch.com/article/vance-republican-coalition-narrow-democrats/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Death toll from India’s mine blast rises to at least 18",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/death-toll-from-indias-mine-blast-rises-to-at-least-18?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Coach Kavanaugh Benches Himself in Washington Wrestling Dispute",
+    "link": "https://reason.com/volokh/2026/12/16/coach-kavanaugh-benches-himself-in-washington-wrestling-dispute/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?",
+    "link": "https://www.aljazeera.com/economy/2026/12/16/modi-in-brussels-whats-on-the-agenda-as-eu-india-set-to-sign-trade-deal?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+    "link": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The Dismissed Espionage Act Charges Against James Comey Stemmed From Trump's Personal Vendetta",
+    "link": "https://reason.com/2026/12/16/the-dismissed-espionage-act-charges-against-james-comey-stemmed-from-trumps-personal-vendetta/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Why Europe’s protected areas are increasingly at risk of wildfire",
+    "link": "https://www.theguardian.com/world/2026/dec/16/europe-conservation-protected-areas-wildfire-risk",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Avengers Doomsday: Reviews pan Marvel's hyped reunion",
+    "link": "https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Colombian navy finds 3.4 tonnes of cocaine hidden in semi-submarine",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/colombian-navy-finds-3-4-tonnes-of-cocaine-hidden-in-semi-submarine?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "3 takeaways from No. 24 BYU’s win over Weber State",
+    "link": "https://www.deseret.com/sports/2026/12/15/byu-basketball-defeats-weber-state-3-takeaways/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "‘Another tone-deaf decision’: Temper Trap says Albanese used hit song without permission to promote AI agenda",
+    "link": "https://www.theguardian.com/music/2026/dec/16/url-temper-trap-albanese-sweet-dispositon-song-ai-video-sam-altman",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "From Majerus to Alex Jensen: Veteran trainer Trevor Jameson keeps the Runnin’ Utes up and running",
+    "link": "https://www.deseret.com/sports/2026/12/08/university-utah-trevor-jameson-basketball/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Why Trump's G20 press conference remarks matter for Ukraine",
+    "link": "https://www.bbc.co.uk/news/videos/cmlyw0z38xzqo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Second Amendment Roundup: No historical analog of a firearm ban in the home",
+    "link": "https://reason.com/volokh/2026/12/15/second-amendment-roundup-no-historical-analog-of-a-firearm-ban-in-the-home/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "High school girls basketball: Hot shooting leads Pleasant Grove to dominant win over Morgan",
+    "link": "https://www.deseret.com/sports/2026/12/15/high-school-girls-basketball-morgan-pleasant-grove/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "McCae Hillstead is reportedly entering the transfer portal again",
+    "link": "https://www.deseret.com/sports/2026/12/15/mccae-hillstead-reportedly-entering-transfer-portal/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Which BYU players are on the latest injury report ahead of Cougars’ CFP matchup with Indiana?",
+    "link": "https://www.deseret.com/sports/2026/12/15/which-byu-players-are-on-the-latest-injury-report-ahead-of-cougars-cfp-matchup-with-indiana/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "state"
+   },
+   {
+    "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
+    "link": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "G20 exposes rifts between Trump and allies on Russia",
+    "link": "https://www.bbc.co.uk/news/videos/c6pv9gd1gg8ko?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Kunmanara (Betty) Muffler, renowned Indigenous artist, healer and activist, dies aged 82",
+    "link": "https://www.theguardian.com/artanddesign/2026/dec/16/kunmanara-betty-muffler-renowned-indigenous-artist-healer-and-activist-dies-aged-82",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Fighting for home: Palestinian activist Mohsen Mahdawi returns to US court",
+    "link": "https://www.aljazeera.com/news/2026/12/16/fighting-for-home-palestinian-activist-mohsen-mahdawi-returns-to-us-court?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump says he thinks Putin, not Zelenskyy, wants a deal to end Russia-Ukraine war; US-China to discuss possible AI guardrails – live",
+    "link": "https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "How Fossil Fuels Became the Enemy",
+    "link": "https://thedispatch.com/newsletter/dispatch-energy/fossil-fuels-oil-coal-climate-advocacy/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Nearly 11 months after Alex Pretti’s death, Minnesota files murder charges",
+    "link": "https://www.deseret.com/u-s-world/2026/12/15/what-the-new-charges-in-alex-prettis-death-reveal/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Should Congress sink the Trump-class battleship project?",
+    "link": "https://www.deseret.com/u-s-world/2026/12/15/navy-battleships-budget-trump-destroyers/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Died: Bill Gothard, Controversial Minister Whose Movement Shaped Millions",
+    "link": "https://www.christianitytoday.com/2026/12/died-bill-gothard-homeschooling-duggar-family-iblp/",
+    "source": "Christianity Today",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "This Utah QB is reportedly entering the transfer portal",
+    "link": "https://www.deseret.com/sports/2026/12/15/kane-archer-entering-transfer-portal-utah-utes-football/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Former Spanish interior minister sentenced to 12 years in corruption case",
+    "link": "https://www.aljazeera.com/news/2026/12/16/former-spanish-interior-minister-sentenced-to-12-years-in-corruption-case?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Ballet helps children in Nairobi's biggest slum leap towards their dreams",
+    "link": "https://www.bbc.co.uk/news/articles/cqvg25dxv73eo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "They built a $200m migrant bail empire - now they face disturbing allegations of abuse",
+    "link": "https://www.bbc.co.uk/news/articles/c84gnvkrqzkqo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘Officer Grinch’: California drivers warned against decorating cars with Christmas lights",
+    "link": "https://www.theguardian.com/us-news/2026/dec/15/california-drivers-christmas-lights-car-warning",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "How is Sudan’s war testing regional alliances?",
+    "link": "https://www.aljazeera.com/news/2026/12/16/could-regional-rivalries-widen-sudans-war?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Apartment evictions spark violent clashes in Berlin",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/16/apartment-evictions-spark-violent-clashes-in-berlin?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Iran war live: Tehran moves to ‘break’ US blockade as orders go out",
+    "link": "https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Warren Buffett left 99% of his estate to charity — but that’s not even the most surprising part of his will",
+    "link": "https://www.marketwatch.com/story/warren-buffett-left-99-of-his-estate-to-charity-but-thats-not-the-most-surprising-part-2a0eff6b?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Protesters target British company with links to Israeli arms firm",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/protesters-target-british-company-with-links-to-israeli-arms-firm?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Ain’t driving in the snow: BYU’s Tre Alexander talks the way he covers",
+    "link": "https://www.deseret.com/sports/2026/12/15/byu-football-tre-alexander-college-football-playoff/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "EU seeks ban on AI use to discipline, fire employees",
+    "link": "https://www.aljazeera.com/news/2026/12/15/eu-seeks-ban-on-ai-use-to-discipline-fire-employees?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Hero of the Resistance",
+    "link": "https://thedispatch.com/newsletter/boilingfrogs/rubio-trump-zelensky-ukraine-lavrov-g20/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Boone County takes step to send LEAP wastewater away from Indianapolis",
+    "link": "https://mirrorindy.org/eagle-creek-boone-county-board-approves-prairie-creek-leap-district/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Ukraine, AI, energy security dominate final day of G20 discussions",
+    "link": "https://www.aljazeera.com/news/2026/12/15/ukraine-ai-energy-security-dominate-final-day-of-g20-discussions?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "$1.14tn defense bill fails to pass House after group of Republicans refuses to sign on",
+    "link": "https://www.theguardian.com/us-news/2026/dec/15/house-defense-bill-iran",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Palestinian VP urges Israel to lift Gaza siege and end settler violence",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/palestinian-vp-urges-israel-to-lift-gaza-siege-and-end-settler-violence?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Utahns searching for a new home want this more than anything else",
+    "link": "https://www.deseret.com/utah/2026/12/15/garage-is-top-zillow-search-term-in-utah-and-much-of-the-country/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "He is a 27-year-old pastor. The average age of his congregants is 65",
+    "link": "https://www.deseret.com/faith/2026/12/15/the-age-gap-in-the-pews-gen-z-and-religion/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Israeli state inquiry into Oct. 7 to examine more than a decade of policy decisions",
+    "link": "https://www.csmonitor.com/World/Middle-East/2026/1215/oct-7-israel-hamas-inquiry-eisenkot-netanyahu?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Episode 327: Preserving global stories of faith through ‘Saints’",
+    "link": "https://www.deseret.com/faith/2026/12/15/church-news-podcast-episode-327-preserving-global-stories-of-faith-through-saints-series/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Andy Burnham prepares to cut licence fee in plan to secure BBC’s future",
+    "link": "https://www.theguardian.com/media/2026/dec/15/bbc-further-cuts-under-andy-burnham-funding-plans-chair-warns",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Food and Drug Administration approves first blood-draw cancer-screening test",
+    "link": "https://www.theguardian.com/us-news/2026/dec/15/blood-cancer-screening-fda",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The return of the national security arch",
+    "link": "https://www.vox.com/the-logoff-newsletter-trump/514447/trump-triumphal-arch-national-security-court-filing",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "HBCU football is out; basketball is in",
+    "link": "https://mirrorindy.org/circle-city-classic-pivots-to-basketball-2027/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Warren Buffett’s will: Radical transparency or TMI?",
+    "link": "https://www.marketwatch.com/story/warren-buffetts-will-radical-transparency-or-tmi-453164b0?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Deseret News NHL power rankings: Utah Mammoth crack top 10",
+    "link": "https://www.deseret.com/sports/2026/12/15/deseret-news-nhl-power-rankings-carolina-hurricanes-utah-mammoth/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Nepal’s flood took his colleagues. Now, he’s helping their families.",
+    "link": "https://www.csmonitor.com/World/Asia-South-Central/2026/1215/Nepal-flood-aid-survivors?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What is TRIPP, the Asia-Europe trade corridor Trump expanded at the G20?",
+    "link": "https://www.aljazeera.com/news/2026/12/15/what-is-tripp-the-asia-europe-trade-corridor-trump-expanded-at-the-g20?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "BBC lawyers to question Trump under oath next month in defamation case",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6080124/trump-bbc-deposition-defamation-lawsuit",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Opinion: Jensen Huang’s infidelity raises questions about character and trust",
+    "link": "https://www.deseret.com/opinion/2026/12/15/what-our-vows-say-about-us/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "London tube drivers’ strike called off after last-minute talks",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/15/tube-drivers-strike-called-off-last-minute-talks-tfl-london-uk",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump says Erdogan’s Turkiye to finally get F-35s. What changed at G20?",
+    "link": "https://www.aljazeera.com/news/2026/12/15/trump-says-erdogans-turkiye-to-finally-get-f-35s-what-changed-at-g20?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Minnesota prosecutors charge federal agent with murder of Alex Pretti",
+    "link": "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "ICE Officers in San Francisco Have Been Using Heart Emojis in Place of Arrest Warrants",
+    "link": "https://reason.com/2026/12/15/ice-officers-in-san-francisco-have-been-using-heart-emojis-in-place-of-arrest-warrants/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Lisa’s children played in the dirt near a proposed NSW mine. She’s ‘blown away’ with relief the project has been rejected",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/15/comminity-relief-nsw-mine-bowdens-silver-project-near-mudgee-rejected-health-effects",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "US immigration agent who shot Alex Pretti charged with second-degree murder",
+    "link": "https://www.aljazeera.com/news/2026/12/15/us-immigration-agent-who-shot-alex-pretti-charged-with-second-degree-murder?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Residents return to wrecked homes after deadly Serbia factory blast",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/residents-return-to-wrecked-homes-after-deadly-serbia-factory-blast?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The Top Places You Got More for Your Money in 2026",
+    "link": "https://www.kiplinger.com/personal-finance/food/the-top-places-you-got-more-for-your-money-in-2026",
+    "source": "Kiplinger",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Why Minnesota’s prosecution of Alex Pretti’s killer faces such long odds",
+    "link": "https://www.vox.com/politics/514486/supreme-court-alex-pretti-murder-jesus-ochoa",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Far Eastsiders young and old build connections through pen pal program",
+    "link": "https://mirrorindy.org/far-eastside-indianapolis-quality-life-plan-pen-pal-youth-students/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "The words that defined 2026",
+    "link": "https://www.vox.com/today-explained-newsletter/513990/ai-words-of-the-year-2026",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Merz: EU to keep ‘pressure’ on Russia in Ukraine peace talks",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/merz-eu-to-keep-pressure-on-russia-in-ukraine-peace-talks?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Australia’s most complained about commercials revealed",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/16/australias-most-complained-about-commercials-revealed",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Who’s in control of the Strait of Hormuz?",
+    "link": "https://www.aljazeera.com/video/inside-story/2026/12/15/whos-in-control-of-the-strait-of-hormuz?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Russia and Ukraine begin largest prisoner exchange of the war",
+    "link": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Mother of Henry Nowak’s killer faces deportation from UK",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/15/mother-of-henry-nowaks-killer-faces-deportation-from-uk",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The US has typically had zero Black governors. Now, it will have 5.",
+    "link": "https://www.csmonitor.com/Perspectives/2026/1215/black-governors-bottoms-donalds?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Could Sudan’s war spill into a wider conflict in the Horn of Africa?",
+    "link": "https://www.aljazeera.com/news/2026/12/15/could-sudans-war-spill-into-a-wider-conflict-in-the-horn-of-africa?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Trump talks up fusion’s ‘tremendous potential’ a day after Trump Media shareholders OK fusion-company merger",
+    "link": "https://www.marketwatch.com/story/trump-talks-up-nuclear-fusions-tremendous-potential-a-day-after-trump-media-shareholders-ok-fusion-company-merger-0d5f6af8?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Indiana teachers’ union to lawmakers: Make pay competitive",
+    "link": "https://indianacapitalchronicle.com/2026/12/15/indiana-teachers-union-to-lawmakers-make-pay-competitive/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "How colleges in Indy plan to use millions in AI grants",
+    "link": "https://mirrorindy.org/indianapolis-colleges-universities-artificial-intelligence-grants-lilly-endowment/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "G20 declaration makes no mention of Ukraine war after Lavrov controversy",
+    "link": "https://www.theguardian.com/world/2026/dec/15/trump-g20-speeches",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "CCTV footage of teen suspects on subway before fatal attack on Chinese immi",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/cctv-footage-of-teen-suspects-on-subway-before-fatal-attack-on-chinese-immi?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The origin of agency in an ‘agentic AI’ world",
+    "link": "https://www.csmonitor.com/Editorials/the-monitors-view/2026/1215/The-origin-of-agency-in-an-agentic-AI-world?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What Friday’s CFP game means for BYU’s future recruits",
+    "link": "https://www.deseret.com/sports/2026/12/15/byu-cougars-are-in-playoffs-here-is-what-it-means-to-program/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Nearly All Cities Have Triumphal Arches, a DOJ Motion Defending the President's Vanity Project Claims",
+    "link": "https://reason.com/2026/12/15/nearly-all-cities-have-triumphal-arches-a-doj-motion-defending-the-presidents-vanity-project-claims/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Despite being ‘most exasperating job in the world,’ Speaker Johnson says he has no regrets",
+    "link": "https://www.deseret.com/politics/2026/12/15/speaker-johnson-gives-farewell-speech/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "20 fascinating neighbors we met in 2026",
+    "link": "https://mirrorindy.org/20-fascinating-indianapolis-neighbors/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "New Israeli foreign minister promises to crack down on settler violence",
+    "link": "https://www.theguardian.com/world/2026/dec/15/new-israeli-foreign-minister-settler-violence-west-bank-shame",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Utah’s Morgan Scalley named AP Coach of the Year after perfect regular season",
+    "link": "https://www.deseret.com/sports/2026/12/15/morgan-scalley-associated-press-coach-of-the-year-utah-football/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "What a bowl of Nigerian porridge reveals about life after USAID",
+    "link": "https://www.csmonitor.com/World/Africa/2026/1215/tom-brown-nigeria-malnutrition-boko-haram-usaid?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Putin in, Zelenskyy out: Is Russia’s isolation ending at the G20?",
+    "link": "https://www.aljazeera.com/news/2026/12/15/putin-in-zelenskyy-out-is-russias-isolation-ending-at-the-g20?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Russia and Ukraine free 1,000 prisoners of war",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/russia-and-ukraine-free-1000-prisoners-of-war?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Photo gallery: Santa’s reindeer delights schoolchildren",
+    "link": "https://www.deseret.com/utah/2026/12/15/photo-gallery-santas-reindeer-delight-schoolchildren/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "US House Democrats lay out plan to renew Epstein investigation next year",
+    "link": "https://www.aljazeera.com/news/2026/12/15/us-house-democrats-lay-out-plan-to-renew-epstein-investigation-next-year?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Former Envestnet Executive Molly Weiss Joins AI Platform Nevis",
+    "link": "https://www.wealthmanagement.com/advisor-support-platforms/molly-weiss-leaves-envestnet-to-join-nevis-as-ai-push",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Israeli forces kill Palestinian man during raid in the occupied West Bank",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/israeli-forces-kill-palestinian-man-during-raid-in-the-occupied-west-bank?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+    "link": "https://www.bbc.co.uk/news/articles/cjkgke6146yyo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Privately prescribed cannabis may be riskier than illicit drug, UK advisers warn",
+    "link": "https://www.theguardian.com/society/2026/dec/15/privately-prescribed-cannabis-risk-illicit-drug-advisers-warn",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Trump to sit for deposition in BBC defamation lawsuit starting January 19",
+    "link": "https://www.aljazeera.com/news/2026/12/15/trump-to-sit-for-deposition-in-bbc-defamation-lawsuit-starting-january-19?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Why Do Cops Conduct Flock Searches? 'Just Because.'",
+    "link": "https://reason.com/2026/12/15/why-do-cops-conduct-flock-searches-just-because/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "African champs Mamelodi Sundowns eye Intercontinental Cup shock over PSG",
+    "link": "https://www.aljazeera.com/sports/2026/12/15/african-champs-mamelodi-sundowns-eye-intercontinental-cup-shock-over-psg?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump to host new Israeli Prime Minister Gadi Eisenkot",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/trump-to-host-new-israeli-prime-minister-gadi-eisenkot?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "SNP stands in way of Burnham’s plan to water down UK electric vehicle target",
+    "link": "https://www.theguardian.com/environment/2026/dec/15/scotland-oppose-burnham-plans-cut-uk-electric-vehicle-targets",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump says Turkiye’s purchase of F-35s ‘all set to go’",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/trump-says-turkiyes-purchase-of-f-35s-all-set-to?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "The Security State Wants To Reauthorize Warrantless Surveillance ASAP",
+    "link": "https://reason.com/2026/12/15/the-security-state-wants-to-reauthorize-warrantless-surveillance-asap/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Europe takes €260m step towards becoming independent space power",
+    "link": "https://www.theguardian.com/science/2026/dec/15/europe-space-flight-independent-power-esa",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+    "link": "https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+    "link": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "This former BYU defensive coordinator has also landed a college football head coaching job",
+    "link": "https://www.deseret.com/sports/2026/12/15/utah-tech-football-trailblazers-ilaisa-tuiaki-defensive-coordinator-byu-sitake/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Andy Burnham insists he took firm line on Russia at G20 despite ‘strategic defeat’ row",
+    "link": "https://www.theguardian.com/world/2026/dec/15/burnham-russia-g20-strategic-defeat",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Watch: Crowds cross border in major Ukraine-Russia prisoner swap",
+    "link": "https://www.bbc.co.uk/news/videos/ckx27dqq15gjo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "UN decries Haiti raids that killed nearly 300 people",
+    "link": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Eskimo curlew becomes first Canadian bird to be declared extinct in 100 years",
+    "link": "https://www.theguardian.com/world/2026/dec/15/eskimo-curlew-extinct-bird",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Building Long-Term Property Value Through Consistent Investment Decisions",
+    "link": "https://www.wealthmanagement.com/real-estate/building-long-term-property-value-through-consistent-investment-decisions",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "AfD premier plans office to organise 'remigration' from eastern German state",
+    "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "13 Investment Must Reads for This Week (Dec. 15, 2026)",
+    "link": "https://www.wealthmanagement.com/etfs/13-investment-must-reads-for-this-week-dec-15-2026-",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Takeaways from the Trump-hosted G20 summit",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6078237/trump-g20-miami-takeaways",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "A politician said Jesus' family would be arrested by ICE. A fierce debate ensued",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6079848/a-politician-said-jesus-family-would-be-arrested-by-ice-a-fierce-debate-ensued",
+    "source": "NPR News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Belgium confirms raids on houses linked to DR Congo president",
+    "link": "https://www.bbc.co.uk/news/articles/cqg7lx2dyvjko?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Europe votes for programme to send astronauts to space without Nasa or SpaceX",
+    "link": "https://www.bbc.co.uk/news/articles/cv0l3dzx1y0go?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Was Legalizing Sports Betting a Mistake?",
+    "link": "https://reason.com/2026/12/15/was-legalizing-sports-betting-a-mistake/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
+    "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "6 Questions to Ask When Choosing a Custodian",
+    "link": "https://www.wealthmanagement.com/ria-news/6-questions-to-ask-when-choosing-a-custodian",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Should You Keep Employer Coverage or Switch to Medicare at 65? Take Our Quiz",
+    "link": "https://www.kiplinger.com/puzzles/quizzes/keep-your-employer-health-insurance-or-switch-to-medicare-at-65",
+    "source": "Kiplinger",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Free Exercise and the Rights of Conscience",
+    "link": "https://reason.com/volokh/2026/12/15/free-exercise-and-the-rights-of-conscience/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Israel and EU's top diplomats promise to repair strained relations",
+    "link": "https://www.bbc.co.uk/news/articles/c3x29wgd4rewo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Teams race to rescue at least 50 trapped miners after India coalmine blast",
+    "link": "https://www.theguardian.com/world/2026/dec/15/india-coalmine-explosion-miners-trapped-chinakuri-mine",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Allegheny Financial Group, At 50, Has Sights on $10B Through Organic Growth",
+    "link": "https://www.wealthmanagement.com/ria-news/allegheny-financial-group-at-50-has-sights-on-10b-through-organic-growth",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What do Palestinians in the Gaza Strip want for the future?",
+    "link": "https://www.thenewhumanitarian.org/feature/2026/12/15/what-do-palestinians-gaza-strip-want-future",
+    "source": "The New Humanitarian",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Sydney father buried with baby and five other strangers, in mistake cemetery says will be difficult to fix",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/16/sydney-father-buried-in-unmarked-communal-grave-with-six-strangers",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Guardian Essential poll: Australians end 2026 pessimistic, with more than half worried about AI and affording basics",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Nearly 300 killed in security operation against Haitian gangs in Carrefour",
+    "link": "https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Rescuers in India race to reach dozens trapped underground after mine blast",
+    "link": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Venezuela announces presidential pardon for more than 1,000 political prisoners",
+    "link": "https://www.theguardian.com/world/2026/dec/15/venezuela-political-prisoners-presidential-pardon",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Did Arkansas Chief Justice Karen Baker Post A Late-Night Rant About Bar Scandal And Justice Hiland? (Updated)",
+    "link": "https://reason.com/volokh/2026/12/15/did-arkansas-chief-justice-karen-baker-post-a-late-night-rant-about-bar-scandal-and-justice-hiland/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "First Thing to Do If You're Sued for Defamation Based on Non-Professional Speech (e.g., Social Media Post or Product Review)",
+    "link": "https://reason.com/volokh/2026/12/15/first-thing-to-do-if-youre-sued-for-defamation-based-on-non-professional-speech-e-g-social-media-post-or-product-review/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Perth and Brisbane house prices plummet beyond Australia-wide decline as downturn accelerates, data shows",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/16/perth-and-brisbane-house-prices-plummet-beyond-australia-wide-decline-as-downturn-accelerates-data-shows",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Happy 235th Birthday to the First Amendment",
+    "link": "https://reason.com/2026/12/15/happy-235th-birthday-to-the-first-amendment/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Why we’re so nostalgic for vintage Christmas lights",
+    "link": "https://www.vox.com/videos/514341/why-were-so-nostalgic-for-vintage-christmas-lights",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What You Need to Know About High-Volume Personal Injury Mills",
+    "link": "https://www.kiplinger.com/personal-finance/what-to-know-about-personal-injury-mills",
+    "source": "Kiplinger",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Three people injured after planes clip tails at JFK airport in New York",
+    "link": "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Why “maybe” is the most diabolical party RSVP",
+    "link": "https://www.vox.com/life/514189/no-one-rsvps-to-parties",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
+    "link": "https://www.npr.org/2026/12/15/g-s1-159259/up-first-newsletter-g20-james-comey-ten-commandments-liang-jiecai",
+    "source": "NPR News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "NHS doctor ‘failed’ by UK visa rules as wife remains stuck in Gaza",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/15/nhs-doctor-failed-by-uk-visa-rules-wife-stuck-gaza",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "South Africa's top court strikes down rape law in landmark ruling on consent",
+    "link": "https://www.bbc.co.uk/news/articles/ck792p1rv0xyo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Your college alma mater might be hurting animals in the pursuit of meat industry profits",
+    "link": "https://www.vox.com/future-perfect/514322/university-livestock-farm-experimental-research",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Top court asks for Air India crash report to be submitted confidentially",
+    "link": "https://www.bbc.co.uk/news/articles/cm8x0zjr92eeo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Venezuela pardons more than 1,000 people detained over political protests",
+    "link": "https://www.bbc.co.uk/news/articles/cq5y1nxd2jkxo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "South Africa's poet laureate Wally Serote dies aged 82",
+    "link": "https://www.bbc.co.uk/news/articles/cq8j4z9w13myo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Massive search operation after mine explosion in West Bengal",
+    "link": "https://www.bbc.co.uk/news/videos/cq62pyee722ko?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "US star Dionne Warwick, 86, announces retirement from performing",
+    "link": "https://www.bbc.co.uk/news/articles/c5vg2j7zp4mvo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Oklahoma town reels after police force quits following violent traffic stop",
+    "link": "https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "He protected the NFL’s best quarterbacks. He tragically couldn’t protect himself",
+    "link": "https://www.deseret.com/sports/2026/12/15/super-bowl-nfl-jordan-devey-protected-nfl-best-quarterbacks-but-he-couldnt-protect-himself-from-depression/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "When Doubt Strikes, Eat, Sleep, and Pray",
+    "link": "https://www.christianitytoday.com/2026/12/when-doubt-strikes-eat-sleep-and-pray/",
+    "source": "Christianity Today",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Why AI Shouldn't Be Your Primary Financial Adviser",
+    "link": "https://www.kiplinger.com/personal-finance/treat-ai-like-an-intern-not-your-financial-adviser",
+    "source": "Kiplinger",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Elevation Point Takes Stake in $500M Pennsylvania RIA",
+    "link": "https://www.wealthmanagement.com/ria-news/elevation-point-takes-stake-in-tower-wealth-partners",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Dr. Joseph Mercola Retracts His Articles Criticizing Vitamin K Shots Following ProPublica’s New Questions",
+    "link": "https://www.propublica.org/article/joseph-mercola-vitamin-k-shot-retractions",
+    "source": "ProPublica",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Commentary: Data centers: writing a ‘complete contract’",
+    "link": "https://indianacapitalchronicle.com/2026/12/15/data-centers-writing-a-complete-contract/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Eric Hirshberg traded the boardroom for the recording studio",
+    "link": "https://www.csmonitor.com/Arts-Culture/Music/2026/1215/eric-hirshberg-album?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
+    "link": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "This Telecom Giant Charges Some Alaska Schools $80,000 or More Per Student for Internet",
+    "link": "https://www.propublica.org/article/alaska-schools-internet-gci",
+    "source": "ProPublica",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Former Indiana DCS director issues sweeping report on reforms",
+    "link": "https://indianacapitalchronicle.com/2026/12/15/former-indiana-dcs-director-issues-sweeping-report-on-reforms/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Brickbat: Late Fees",
+    "link": "https://reason.com/2026/12/15/brickbat-late-fees/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What's at stake as Trump and Xi meet for the fourth time this year?",
+    "link": "https://www.bbc.co.uk/news/articles/c6y80zv435k3o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Today’s Cooking Oil Could Become Tomorrow’s Soap",
+    "link": "https://reasonstobecheerful.world/turning-garbage-into-soap/",
+    "source": "Reasons to be Cheerful",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Ten Commandments Cases Denied",
+    "link": "https://thedispatch.com/podcast/advisoryopinions/ten-commandments-cases-denied/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Will Marco Rubio Run in 2028?",
+    "link": "https://thedispatch.com/podcast/dispatch-podcast/will-marco-rubio-run-in-2028/",
+    "source": "The Dispatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Open Thread",
+    "link": "https://reason.com/volokh/2026/12/15/open-thread-419/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Ghana's controversial anti-LGBT bill heads to president for approval",
+    "link": "https://www.bbc.co.uk/news/articles/c623jdlzrx2mo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "'Some of them I do not like': Trump on G20 leaders",
+    "link": "https://www.bbc.co.uk/news/videos/crjwjed5jn2vo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "How Simi Garewal’s chatshow changed celebrity interviews in India",
+    "link": "https://www.theguardian.com/world/2026/dec/14/how-simi-garewals-chatshow-changed-celebrity-interviews-in-india",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "The Future of Warfare Is Already Here",
+    "link": "https://thedispatch.com/article/future-warfare-drones-sensors-ukraine-iran/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Iran arrests militant hijab advocate in crackdown on perceived extremists",
+    "link": "https://www.theguardian.com/world/2026/dec/15/iran-arrests-militant-hijab-advocate-in-crackdown-on-perceived-extremists",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Want People to Have More Babies? Start by Holding One.",
+    "link": "https://thedispatch.com/article/holding-babies-birthrate-america/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "The Big 12 has reportedly found its new commissioner. Who is Jordan Bazant?",
+    "link": "https://www.deseret.com/sports/2026/12/14/who-is-jordan-bazant-new-big-12-commissioner-fox-executive/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Survivors struggle to find help as sexual violence surges in DRC, doctors report",
+    "link": "https://www.theguardian.com/global-development/2026/dec/15/survivors-struggle-to-find-help-as-sexual-violence-surges-in-drc-doctors-report",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "India and US sign $500bn trade deal",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/india-and-us-sign-500bn-trade-deal?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "G20 live updates: world leaders gather at Trump’s Mar-a-lago resort after Ukraine war tensions dominate summit’s opening",
+    "link": "https://www.theguardian.com/world/live/2026/dec/14/g20-donald-trump-putin-zelenskyy-ukraine-burnham-economy-ai-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Colombia cuts ties with Cuba and Nicaragua, orders diplomats to leave",
+    "link": "https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "91-year-old Greek woman evicted from Athens home by Israeli owner",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/91-year-old-greek-woman-evicted-from-athens-home-by-israeli-owner?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Minky Couture Week 21 high school star athletes of the week",
+    "link": "https://www.deseret.com/sports/2026/12/14/high-school-preps-athletes-of-the-week-21-football-soccer/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+    "link": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "'Guardian of the Amazon' - Chief Raoni Metuktire dies aged 94",
+    "link": "https://www.bbc.co.uk/news/videos/c6gqxw2g0gydo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "What To Do About The ExamSoft Crash During Exam Season?",
+    "link": "https://reason.com/volokh/2026/12/14/what-to-do-about-the-examsoft-crash-during-exam-season/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "US signs trade deals with Vietnam and India at G20",
+    "link": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Israeli forces arrest Al Jazeera correspondent in occupied West Bank",
+    "link": "https://www.aljazeera.com/news/2026/12/15/israeli-forces-arrest-al-jazeera-correspondent-in-occupied-west-bank?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Should Australia follow the UK’s lead and crack down on ‘headphone dodgers’ on public transport?",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/15/australia-uk-headphone-dodgers-public-transport",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "IPL vs PSL: Last-minute player withdrawals, late signings, schedules, draft",
+    "link": "https://www.aljazeera.com/sports/2026/12/15/ipl-vs-psl-last-minute-player-withdrawals-late-signings-schedules-draft?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Entire police department resigns after 70-year-old woman is tasered",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/entire-police-department-resigns-after-70-year-old-woman-is-tasered?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "The secrets of the ICE spies disguised as activists - podcast",
+    "link": "https://www.theguardian.com/news/audio/2026/dec/15/the-secrets-of-the-ice-spies-disguised-as-activists-podcast",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Educated economies: Linking college degree attainment with community-wide prosperity",
+    "link": "https://www.deseret.com/education/2026/12/14/higher-education-community-economics-utah/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "ICE officers say Bay Area arrests were approved with heart emojis, not warrants",
+    "link": "https://www.theguardian.com/us-news/2026/dec/14/ice-bay-area-arrests-heart-emoji-warrants",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "OpenAI launches AI interface for controlling computer by voice",
+    "link": "https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘Our hero’: Sister remembers David Alston, slain in Milwaukee mosque attack",
+    "link": "https://www.aljazeera.com/news/2026/12/15/our-hero-sister-remembers-david-alston-slain-in-milwaukee-mosque-attack?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘Will building datacentres make us safer?’ Our technology and politics reporters answered your questions about cybersecurity in Australia",
+    "link": "https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Going days without food: Inside South Sudan’s hunger crisis",
+    "link": "https://www.aljazeera.com/news/2026/12/15/going-days-without-food-inside-south-sudans-hunger-crisis?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Experts say sniffer dogs encourage harmful drug taking at festivals. NSW police is keeping them anyway",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/15/sydney-epik-festival-deaths-nsw-police-drug-sniffer-dogs-pill-testing-ntwnfb",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Israel strikes Lebanon in first attack under new Eisenkot government",
+    "link": "https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "First major redesign of euro banknotes revealed",
+    "link": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Guterres laments deepening conflict and division in farewell to United Nations",
+    "link": "https://www.bbc.co.uk/news/articles/c615e85zzq7lo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "My late mother promised me her jewelry 10 years ago. Now my sister wants proof it’s mine. What can I do?",
+    "link": "https://www.marketwatch.com/story/my-mother-left-me-her-jewelry-10-years-ago-my-sister-now-wants-proof-its-mine-how-can-i-fight-back-b8d83d04?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Nauru Airlines accused of serious safety risk as regulator urged to ground fleet",
+    "link": "https://www.theguardian.com/australia-news/2026/dec/15/nauru-airlines-safety-concerns-australia-off-shore-detention-naoero-ntwnfb",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Deseret News NBA power rankings: Celtics surge to No. 1, Jazz look to welcome back reinforcements",
+    "link": "https://www.deseret.com/sports/2026/12/14/deseret-news-nba-power-rankings-week-9/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Senegal’s Faye bypasses parliament to enact 2027 budget for IMF bailout",
+    "link": "https://www.aljazeera.com/news/2026/12/15/senegals-faye-bypasses-parliament-to-enact-2027-budget-for-imf-bailout?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Utah personal care MLM set to be acquired for $320M",
+    "link": "https://www.deseret.com/business/2026/12/14/utah-business-nu-skin-multi-level-marketing-direct-sales-acquisition-personal-care-health-products-sandlot-partners/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Newsom wants to commute California’s death sentences. Can he do it?",
+    "link": "https://www.deseret.com/the-west/2026/12/14/newsom-commutations/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Mexican influencer shot dead during livestream",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/mexican-influencer-shot-dead-during-livestream-3?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Luke Bateman postpones book tour after backlash over ticket prices: ‘The buck starts and stops with me’",
+    "link": "https://www.theguardian.com/books/2026/dec/15/luke-bateman-postpones-son-of-ember-book-tour-ticket-price-backlash",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "North Korea sets nuclear programme goals, defying calls to denuclearise",
+    "link": "https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘The Chosen’ explores the mystery of the three wise men",
+    "link": "https://www.deseret.com/entertainment/2026/12/14/about-the-chosen-the-three-kings-christmas-special-about-the-wise-men/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Is US political rhetoric fuelling anti-Muslim violence?",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/is-us-political-rhetoric-fuelling-anti-muslim-violence?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Delcy Rodriguez announces Venezuela’s ‘largest’ presidential pardon",
+    "link": "https://www.aljazeera.com/news/2026/12/15/delcy-rodriguez-announces-venezuelas-largest-presidential-pardon?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Meet the 6 new women called to the Primary general advisory council",
+    "link": "https://www.deseret.com/faith/2026/12/14/church-of-jesus-christ-calls-6-women-to-primary-advisory-council/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "‘We are devastated’: Texas plaintiffs in Ten Commandments in schools case condemn US supreme court decision – as it happened",
+    "link": "https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Warren Buffett’s will sets aside millions for his longtime employees",
+    "link": "https://www.theguardian.com/us-news/2026/dec/14/warren-buffett-will-employees-details",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Houthis claim dozens killed in Saudi-led strike on prison",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/15/houthis-claim-dozens-killed-in-saudi-led-strike-on-prison?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "How India became the world's 'protest capital'",
+    "link": "https://www.bbc.co.uk/news/articles/c90k6mnyd54yo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Why Oracle’s earnings beat could bring good news for the AI trade",
+    "link": "https://www.marketwatch.com/story/why-oracles-earnings-beat-could-bring-good-news-for-the-ai-trade-43988288?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Will the Nvidia scandal help rival chip makers?",
+    "link": "https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks",
+    "link": "https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Judge tosses Trump’s classified leak case against ex-FBI head James Comey",
+    "link": "https://www.aljazeera.com/news/2026/12/14/judge-tosses-trumps-classified-leak-case-against-ex-fbi-head-james-comey?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Will a ‘hostile’ crowd await No. 9 Indiana at No. 8 BYU in CFP first-round game on Friday night in Provo?",
+    "link": "https://www.deseret.com/sports/2026/12/14/byu-football-indiana-hoosiers-cougars-cfp-first-round-stadium-grass-surface-favorite/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "state"
+   },
+   {
+    "title": "Billionaire Warren Buffett leaves millions for longtime employees",
+    "link": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "‘The Voice’ will soon have a new winner. Here’s who is predicted to win",
+    "link": "https://www.deseret.com/entertainment/2026/12/14/will-joe-henley-win-the-voice/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "A schoolboy killed a girl, then was acquitted on grounds of insanity. Now her mum is suing",
+    "link": "https://www.bbc.co.uk/news/articles/cme3dn9gezvwo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Cyprus operation breaks up 48-million-euro crypto scam with 2,600 victims",
+    "link": "https://www.aljazeera.com/news/2026/12/14/cyprus-operation-breaks-up-48-million-euro-crypto-scam-with-2600-victims?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Caesareans under general anaesthetic 60% more likely in deprived areas",
+    "link": "https://www.theguardian.com/society/2026/dec/14/caesareans-under-general-anaesthetic-60-more-likely-in-deprived-areas",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’",
+    "link": "https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Morocco appoints first ambassador to Israel to deepen ties",
+    "link": "https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "US Supreme Court declines to hear challenge to displaying Ten Commandments",
+    "link": "https://www.aljazeera.com/news/2026/12/14/us-supreme-court-declines-to-hear-challenge-to-displaying-ten-commandments?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Why world leaders are visiting a Trump golf resort",
+    "link": "https://www.vox.com/the-logoff-newsletter-trump/514352/g20-summit-trump-doral-miami-emoluments",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "As Israel seeks to repair ties with US, it is pressed to act, and quickly",
+    "link": "https://www.csmonitor.com/USA/Foreign-Policy/2026/1214/israel-trump-democrats-gaza-palestinians-settlers?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "‘One Last Hurrah’",
+    "link": "https://thedispatch.com/newsletter/boilingfrogs/rubio-cuba-vance-2028/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "How “Made in Vietnam” became the new “Made in China”",
+    "link": "https://www.vox.com/today-explained-newsletter/514333/us-vietnam-trade-deal",
+    "source": "Vox",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Qatar’s PM says country is committed to being an investor and mediator",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/14/qatars-pm-says-country-is-committed-to-being-an-investor-and-mediator?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Merriam-Webster’s 2026 Word of the Year, explained",
+    "link": "https://www.deseret.com/u-s-world/2026/12/14/merriam-webster-word-of-the-year-2026/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Teenager pleads not guilty to murder of chef in New York subway attack",
+    "link": "https://www.bbc.co.uk/news/articles/cjlyd4pxkg47o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "US lawmakers, advocates push for reforms to prevent military suicides",
+    "link": "https://www.aljazeera.com/news/2026/12/14/us-lawmakers-advocates-push-for-reforms-to-prevent-military-suicides?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Morocco appoints first ambassador to Israel after Eisenkot becomes PM",
+    "link": "https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "What are the powers of Israel’s new October 7 commission?",
+    "link": "https://www.aljazeera.com/news/2026/12/14/what-are-the-powers-of-israels-new-october-7-commission?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Free Speech Unmuted: The Year in Free Speech",
+    "link": "https://reason.com/volokh/2026/12/14/free-speech-unmuted-the-year-in-free-speech/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "What Indiana coach Curt Cignetti said ahead of facing BYU in the College Football Playoff",
+    "link": "https://www.deseret.com/sports/2026/12/14/indiana-coach-curt-cignetti-previews-byu-indiana-college-football-playoff-matchup/",
+    "source": "Deseret News",
+    "reason": "low durability",
+    "circle": "state"
+   },
+   {
+    "title": "David Alston’s sister remembers him as a hero after deadly mosque shooting",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/14/david-alstons-sister-remembers-him-as-a-hero-after-deadly-mosque-shooting?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "US and India announce trade deal at G20 summit",
+    "link": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
+    "source": "Al Jazeera",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Classified Material Leaks Prosecution of FBI Ex-Director Jim Comey Thrown Out as Untimely",
+    "link": "https://reason.com/volokh/2026/12/14/classified-material-leaks-prosecution-of-fbi-ex-director-jim-comey-thrown-out-as-untimely/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Latter-day Saint leader dedicates the faith’s 232nd temple in American Samoa",
+    "link": "https://www.deseret.com/faith/2026/12/14/quentin-cook-dedicates-newest-temple-pacific-pago-pago-american-samoa/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Diplomacy and Trump branding collide at G20 summit",
+    "link": "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Oblivious to the First Amendment, Trump Still Wants To Prosecute 6 Legislators for a 'Seditious' Video",
+    "link": "https://reason.com/2026/12/14/oblivious-to-the-first-amendment-trump-still-wants-to-prosecute-6-legislators-for-a-seditious-video/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Oracle’s shares jump after earnings beat and new cloud deals",
+    "link": "https://www.marketwatch.com/story/oracles-shares-jump-after-earnings-beat-and-new-cloud-deals-4f4eb981?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "H.R. 8883, Protecting Seniors and Stopping Fraudsters Act",
+    "link": "https://www.cbo.gov/publication/63018",
+    "source": "Congressional Budget Office",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Nvidia could be at ‘higher risk’ as neoclouds struggle with financing, an analyst says",
+    "link": "https://www.marketwatch.com/story/nvidia-could-be-at-higher-risk-as-neoclouds-struggle-with-financing-an-analyst-says-27997abd?mod=mw_rss_topstories",
+    "source": "MarketWatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Feeling old? Study finds these types of foods linked to faster aging",
+    "link": "https://www.deseret.com/lifestyle/2026/12/14/ultra-processed-foods-age-you-faster-sugar-savory-snacks-animal-products-virginia-tech-study/",
+    "source": "Deseret News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "BP announces $3.6bn deal to exit North Sea after more than 60 years",
+    "link": "https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "What To Do About The Arkansas Bar Scandal?",
+    "link": "https://reason.com/volokh/2026/12/14/what-to-do-about-the-arkansas-bar-scandal/",
+    "source": "Reason",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Democratic Beech Grove mayor announces 2027 bid",
+    "link": "https://mirrorindy.org/beech-grove-2027-indiana-election-announcement-mayor-jim-coffman-southside/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Serbia’s factory explosion puts newfound trust on the line",
+    "link": "https://www.csmonitor.com/Editorials/the-monitors-view/2026/1214/Serbia-s-factory-explosion-puts-newfound-trust-on-the-line?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Indiana pharmacy linked to execution drugs ordered to suspend operations",
+    "link": "https://indianacapitalchronicle.com/2026/12/14/indiana-pharmacy-linked-to-execution-drugs-ordered-to-suspend-operations/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Revered Indigenous leader Raoni Metuktire dies in Brazil",
+    "link": "https://www.theguardian.com/world/2026/dec/14/indigenous-leader-raoni-metuktire-dies-brazil",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "48 of 50 Teen Mental Health Indicators Are Improving",
+    "link": "https://reason.com/2026/12/14/48-of-50-teen-mental-health-indicators-are-improving/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Mary’s Magical Mission: Ensuring kids don’t miss out on the holidays",
+    "link": "https://mirrorindy.org/west-indianapolis-mary-rigg-magical-mission-christmas-holidays/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joanne Young meet for first time",
+    "link": "https://www.theguardian.com/society/2026/dec/14/gisele-pelicot-joanne-young-meet-first-time",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "UK has new plans to defend itself and Nato from Russian attack, defence chief says",
+    "link": "https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+    "link": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Thousands dress up as Santa for annual Mexico City race",
+    "link": "https://www.bbc.co.uk/news/videos/c5gm3rke4ywro?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "California Is Struggling With a Teacher Shortage. Immigration Restrictions Are Making It Worse.",
+    "link": "https://reason.com/2026/12/14/california-is-struggling-with-a-teacher-shortage-immigration-restrictions-are-making-it-worse/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "As states eye affordable childcare, New Mexico offers its universal model",
+    "link": "https://www.csmonitor.com/USA/Society/2026/1214/universal-childcare-affordability-solutions?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+    "link": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+    "source": "NPR News",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Inmate catastrophically injured in Indiana State Prison fire sues state",
+    "link": "https://indianacapitalchronicle.com/2026/12/14/inmate-catastrophically-injured-in-indiana-state-prison-fire-sues-state/",
+    "source": "Indiana Capital Chronicle",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Purdue purchases another building on Indiana Avenue",
+    "link": "https://mirrorindy.org/purdue-university-indianapolis-sigma-theta-tau-building-indiana-avenue/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "South East Water shelves cash plan as investors balk at regulatory uncertainty",
+    "link": "https://www.theguardian.com/business/2026/dec/14/south-east-water-shelves-cash-plan-as-investors-balk-at-regulatory-uncertainty",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "COVID-19 Exposed the Deadly Consequences of Occupational Licensing",
+    "link": "https://reason.com/2026/12/14/covid-19-exposed-the-deadly-consequences-of-occupational-licensing/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Serbians return to devastated homes to collect belongings after deadly factory blasts",
+    "link": "https://www.theguardian.com/world/2026/dec/14/serbia-explosives-factory-baric-blasts-residents-return",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "At least 13 killed in armed attack in Colombia, president says",
+    "link": "https://www.bbc.co.uk/news/articles/cjy5xz7y7y0do?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Storks and kingfishers to feature on redesigned euro banknotes",
+    "link": "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Satellite images reveal scale of Serbia blast damage",
+    "link": "https://www.bbc.co.uk/news/videos/cw8084m18ry3o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+    "link": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Vehicle Problems Send Ten Commandments Cases Off The Rails",
+    "link": "https://reason.com/volokh/2026/12/14/vehicle-problems-send-ten-commandments-cases-off-the-rails/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "In the absence of answers, rumours swirl over deadly Serbian explosion",
+    "link": "https://www.bbc.co.uk/news/articles/cm702ly4n49eo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Jensen Huang’s Wife Holds All the Chips",
+    "link": "https://www.wealthmanagement.com/high-net-worth/jensen-huang-s-wife-holds-all-the-chips",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Investors Claim JPMorgan Chase, Kingsview Should Have Spotted Signs of $560M Ponzi Scheme",
+    "link": "https://www.wealthmanagement.com/ria-news/victims-sue-chase-kingsview-over-560m-ponzi-scheme",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Japanese choose 'storm' as nation's word of the year",
+    "link": "https://www.bbc.co.uk/news/articles/cw7823kyn30xo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Wealthspire Adds $6B GenTrust in Multi-Family Office Push",
+    "link": "https://www.wealthmanagement.com/ria-news/wealthspire-adds-gentrust-in-multi-family-office-push",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "DC Industry Convenes to Address Opportunities and Challenges of Convergence",
+    "link": "https://www.wealthmanagement.com/rpa-news/dc-industry-convenes-to-address-opportunities-and-challenges-of-convergence",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Fart Fetish Porn Is Booming. Blame Online Censorship.",
+    "link": "https://reason.com/2026/12/14/fart-fetish-porn-is-booming-blame-online-censorship/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Do you owe your kids religion?",
+    "link": "https://www.vox.com/future-perfect/378423/religion-humanism-atheism-parenting-good-without-god",
+    "source": "Vox",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "From youth discos to quiz nights, a small-town German mayor is reviving civic life",
+    "link": "https://www.csmonitor.com/Perspectives/Endeavors/2026/1214/gartz-germany-mayor-luca-piwodda?icid=rss",
+    "source": "Christian Science Monitor",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Vance Wants To Resurrect Obama's Tax Hike on American Businesses Investing Overseas",
+    "link": "https://reason.com/2026/12/14/vance-wants-to-resurrect-obamas-tax-hike-on-american-businesses-investing-overseas/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+    "link": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Campaigners welcome UK charity’s apology over cancelled screening of Gaza film",
+    "link": "https://www.theguardian.com/film/2026/dec/14/charity-apology-cancelled-screening-the-phoenix-of-gaza-documentary-midlands-arts-centre",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+    "link": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "How should the media frame stories about refugee athletes?",
+    "link": "https://www.thenewhumanitarian.org/feature/2026/12/14/how-should-media-frame-stories-about-refugee-athletes",
+    "source": "The New Humanitarian",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
+    "link": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
+    "source": "The Guardian World",
+    "reason": "low durability",
+    "circle": "international"
+   },
+   {
+    "title": "EU split over Russian tourism ban – as it happened",
+    "link": "https://www.theguardian.com/world/live/2026/dec/14/eu-russia-sanctions-ukraine-g20-spain-sanchez-belgium-serbia-explosion-latest-news-updates",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+    "link": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "In pictures: Lagos holds pet carnival in bid for Guinness World Record",
+    "link": "https://www.bbc.co.uk/news/articles/cqlykmdj3w28o?at_medium=RSS&at_campaign=rss",
+    "source": "BBC World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Five Healthy Advisor Episodes to Hear Before 2027",
+    "link": "https://www.wealthmanagement.com/professional-development/five-healthy-advisor-episodes-to-hear-before-2027",
+    "source": "WealthManagement.com",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Learn sign language this winter with virtual classes",
+    "link": "https://mirrorindy.org/indiana-association-deaf-asl-classes-virtual-2027/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Gunmen kill at least 13 people in guerrilla-controlled region of Colombia",
+    "link": "https://www.theguardian.com/world/2026/dec/14/colombia-gunmen-attack-padilla",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
+    "link": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "That Peace Open Mic started with ‘passion and a phone call’",
+    "link": "https://mirrorindy.org/history-of-that-peace-open-mic-mariah-ivey/",
+    "source": "Mirror Indy",
+    "reason": "below the inclusion bar",
+    "circle": "state"
+   },
+   {
+    "title": "Israel’s new government approves inquiry into 7 October 2023 attacks",
+    "link": "https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Ninth Circuit Upholds California Ban on Gun Noise Suppressors",
+    "link": "https://reason.com/volokh/2026/12/14/ninth-circuit-upholds-california-ban-on-gun-noise-suppressors/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "UK to oppose candidacy of UAE’s Lana Nusseibeh for UN secretary general",
+    "link": "https://www.theguardian.com/world/2026/dec/14/uk-burnham-lana-nusseibeh-uae-united-nations-secretary-general",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Two Smug Rich Guys Being Wrong About Stuff",
+    "link": "https://thedispatch.com/newsletter/wanderland/obama-ezra-klein-federal-spending/",
+    "source": "The Dispatch",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Japan sentences remote ringleader of tokuryū crime gang to death",
+    "link": "https://www.theguardian.com/world/2026/dec/14/japan-ringleader-of-tokuryu-gang-yuki-watanabe-sentenced-to-death",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "Should You Use an Inherited IRA to Fund a Career Break?",
+    "link": "https://www.kiplinger.com/retirement/traditional-ira/should-you-use-an-inherited-ira-to-fund-a-career-break",
+    "source": "Kiplinger",
+    "reason": "low durability",
+    "circle": "national"
+   },
+   {
+    "title": "Religious and Political Speech Can't be Excluded from Tucson Winterhaven \"Festival of Lights\" on City Streets",
+    "link": "https://reason.com/volokh/2026/12/14/religious-and-political-speech-cant-be-excluded-from-tucson-winterhaven-festival-of-lights-on-city-streets/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Goons for hire: gangs using TikTok to advertise services to Kenyan politicians",
+    "link": "https://www.theguardian.com/world/2026/dec/14/violent-political-gangs-in-kenya-use-tiktok-to-advertise-their-services",
+    "source": "The Guardian World",
+    "reason": "did not clear the international bar",
+    "circle": "international"
+   },
+   {
+    "title": "\"Parental Notice and Opt-Out Rights in Public Schools,\" from the Justice Department's Office of Legal Counsel",
+    "link": "https://reason.com/volokh/2026/12/14/parental-notice-and-opt-out-rights-in-public-schools-from-the-justice-departments-office-of-legal-counsel/",
+    "source": "Reason",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Why Giving Your Kids an Early Inheritance Works Financially",
+    "link": "https://www.kiplinger.com/retirement/inheritance/giving-your-kids-their-inheritance-sooner",
+    "source": "Kiplinger",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   },
+   {
+    "title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
+    "link": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
+    "source": "NPR News",
+    "reason": "did not clear the national bar",
+    "circle": "national"
+   }
+  ],
+  "skew_note": null
+ },
+ "scored_by": [
+  "heuristic"
+ ],
+ "category_counts": {
+  "finance": 1,
+  "good_in_world": 0,
+  "other": 3
+ }
+}
