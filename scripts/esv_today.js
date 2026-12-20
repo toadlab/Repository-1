@@ -2,7 +2,7 @@
 /* Fetch today's ESV text in the hourly GitHub job, so the ESV API key stays a secret.
 
    Writes esv/today.json (published with the site, never committed; see .gitignore) holding only
-   today's reading and focus verse, replaced each run. It reuses the browser's own logic
+   today's reading and focus verse (plus the Hidden Servant page's few fixed verses), replaced each run. It reuses the browser's own logic
    (assets/grounding.js for what today's passages are, assets/esv.js for the guideline checks
    and the request format), so the page and this job always agree.
 
@@ -52,6 +52,10 @@ async function main() {
   if (Esv.allowed(reading)) refs.push(...reading);
   else console.log(`Today's reading (${reading.join("; ")}) is over the ESV per-page limit; the page links out.`);
   if (focus && Esv.allowed([focus]) && !refs.includes(focus)) refs.push(focus);
+  // The few fixed verses the Hidden Servant page shows (hidden-servant/verses.json).
+  for (const ref of JSON.parse(fs.readFileSync(path.join(root, "hidden-servant/verses.json"), "utf8"))) {
+    if (Esv.allowed([...refs, ref]) && !refs.includes(ref)) refs.push(ref);
+  }
 
   const outDir = path.join(root, "esv");
   const outFile = path.join(outDir, "today.json");

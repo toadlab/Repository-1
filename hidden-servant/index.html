@@ -57,6 +57,9 @@
   .err { color: #a02a3c; font-weight: 600; }
 
   .verse { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.5; opacity: .85; margin: 4px 8px 22px; }
+  .verse a { color: var(--soft); }
+  .notice { font-size: 11px; line-height: 1.5; opacity: .45; text-align: center; margin: 22px 8px 0; }
+  .notice a { color: inherit; }
   .verse cite { display: block; font-style: normal; font-size: 12px; letter-spacing: .08em; opacity: .7; margin-top: 6px; }
 
   .candles { display: flex; justify-content: center; gap: 14px; margin: 4px 0 2px; }
@@ -148,13 +151,11 @@
   const overlay = document.getElementById("overlay");
   const panel = document.getElementById("panel");
 
-  const VERSES = [
-    ["Let not thy left hand know what thy right hand doeth: that thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly.", "Matthew 6:3–4 (KJV)"],
-    ["He must increase, but I must decrease.", "John 3:30 (KJV)"],
-    ["Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves.", "Philippians 2:3 (KJV)"],
-    ["Whosoever will be great among you, let him be your minister.", "Matthew 20:26 (KJV)"],
-    ["Behold the handmaid of the Lord; be it unto me according to thy word.", "Luke 1:38 (KJV)"]
-  ];
+  // Verse references only (keep in step with verses.json). The ESV text itself comes from
+  // ../esv/today.json, which the site's hourly job fetches from the ESV API, so no AI ever
+  // handles it, and it is read fresh each time rather than stored on the phone.
+  const VERSES = ["Matthew 6:3-4", "John 3:30", "Philippians 2:3-4", "Mark 10:45", "Luke 1:38"];
+  let esv = {};
 
   // Quiet ways to serve: things that make life lighter without drawing attention.
   const IDEAS = [
@@ -206,7 +207,16 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
   const candles = `<div class="candles" aria-hidden="true"><i></i><i></i><i class="rose"></i><i></i></div>`;
-  const verseHtml = v => `<p class="verse">“${esc(v[0])}”<cite>${esc(v[1])}</cite></p>`;
+  const refLabel = ref => ref.replace("-", "–");
+  const verseHtml = ref => {
+    const t = esv[ref];
+    if (t) {
+      const text = t.replace(/\s*\(ESV\)\s*$/, "").replace(/\[\d+\]\s*/g, "").replace(/\s+/g, " ").trim();
+      return `<p class="verse">“${esc(text)}”<cite>${esc(refLabel(ref))} (ESV)</cite></p>`;
+    }
+    // Text not available (offline, or not published yet): link to it instead.
+    return `<p class="verse"><a href="https://www.esv.org/${encodeURI(ref.replace(/ /g, "+"))}/" target="_blank" rel="noopener">${esc(refLabel(ref))} (ESV)</a></p>`;
+  };
 
   // ---------- screens ----------
   let route = { name: "home" };
@@ -240,7 +250,8 @@
       }).join("") : `<div class="empty">No draws yet.</div>`}</div>
       <p class="hint" style="color:inherit;opacity:.55;text-align:center;margin-top:28px">
         Tip: add this page to your Home Screen so it works like an app and keeps your saved draws.
-      </p>`;
+      </p>
+      <p class="notice">Scripture quotations marked “ESV” are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="../copyright.html">Full notice</a>.</p>`;
     app.querySelector("#new").onclick = () => go({ name: "setup", names: [], title: "" });
     app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go({ name: "board", id: b.dataset.open }));
     app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
@@ -435,6 +446,12 @@
   const live = load().find(s => !s.saved && s.revealed.some(v => !v));
   route = live ? { name: "board", id: live.id } : { name: "home" };
   render();
+
+  // Today's published ESV text, read fresh (never cached) and shown once it arrives.
+  fetch("../esv/today.json", { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(f => { if (f && f.passages) { esv = f.passages; if (!overlay.classList.contains("show")) render(); } })
+    .catch(() => {});
 
   if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 })();
