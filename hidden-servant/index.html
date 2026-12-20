@@ -154,7 +154,8 @@
   // Verse references only (keep in step with verses.json). The ESV text itself comes from
   // ../esv/today.json, which the site's hourly job fetches from the ESV API, so no AI ever
   // handles it, and it is read fresh each time rather than stored on the phone.
-  const VERSES = ["Matthew 6:3-4", "John 3:30", "Philippians 2:3-4", "Mark 10:45", "Luke 1:38"];
+  // [0] home, [1] board, [2] first reveal, the rest rotate when someone looks again.
+  const VERSES = ["Matthew 1:24", "John 3:30", "Matthew 6:3-4", "Philippians 2:3-4", "Mark 10:45", "Matthew 2:14"];
   let esv = {};
 
   // Quiet ways to serve: things that make life lighter without drawing attention.
@@ -233,7 +234,8 @@
       ${candles}
       <div class="kicker">Fourth week of Advent</div>
       <h1>Hidden <span>Servant</span></h1>
-      <p class="sub">Each of us draws one name from the household. This week, think of them, pray for them, and serve them quietly, so their life is lighter and they never know it was you.</p>
+      <p class="sub">Joseph never says a word in the Gospels. An angel interrupts his ordinary life, he does what is asked, faithfully and well, and then he quietly steps out of the story.</p>
+      <p class="sub">So this week, each of us draws one name from the household. Think of them, pray for them, and serve them quietly, so their life is lighter and they never know it was you.</p>
       ${verseHtml(VERSES[0])}
       <button class="btn" id="new">Begin a new draw</button>
       <h2>Your draws</h2>
@@ -377,7 +379,7 @@
       <div class="drift" id="dr"></div>
       <div style="opacity:.55;font-size:14px;margin-top:18px">${esc(s.names[i])} is drawing</div>`);
     const st = panel.querySelector("#st"), dr = panel.querySelector("#dr");
-    const msgs = ["Take a breath…", "Setting yourself aside…", "Making room for someone else…", "Not about me…"];
+    const msgs = ["Take a breath…", "Setting yourself aside…", "Listening, like Joseph…", "Making room for someone else…"];
     const t0 = Date.now(), total = 4200 + rand(800);
     let m = 0, last = -1;
     while (Date.now() - t0 < total) {
@@ -412,7 +414,7 @@
           <div class="h">One idea <button id="more">Another idea</button></div>
           <p id="ip">${esc(IDEAS[idea])}</p>
         </div>
-        ${verseHtml(VERSES[fresh ? 0 : 2 + rand(VERSES.length - 2)])}
+        ${verseHtml(VERSES[fresh ? 2 : 3 + rand(VERSES.length - 3)])}
         <button class="btn" id="ok">Keep it hidden 🤫</button>
       </div>`);
     panel.querySelector("#more").onclick = () => {
