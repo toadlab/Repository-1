@@ -1,5 +1,5 @@
 // Offline cache so the app opens with no signal (e.g. at a family gathering).
-const CACHE = "hidden-servant-v1";
+const CACHE = "silent-servant-v1";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
