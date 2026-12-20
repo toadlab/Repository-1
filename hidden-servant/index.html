@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hidden Servant</title>
+<meta name="theme-color" content="#2a1f3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hidden Servant">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #1b1428; --bg2: #2a1f3d; --card: #f6f1e7; --ink: #2b2235; --muted: #7a6f82;
+    --violet: #6b4fa0; --violet-dk: #4e3878; --flame: #f3c969; --line: #e3dbcd; --soft: #c9b8e4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% -10%, #3b2c55, var(--bg) 65%) fixed; color: var(--card);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    overscroll-behavior: none;
+  }
+  #motes { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  h1 { font-family: Georgia, serif; font-weight: 700; font-size: 30px; margin: 6px 0 4px; text-align: center; }
+  h1 span { color: var(--flame); }
+  .kicker { text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-top: 6px; }
+  .sub { text-align: center; opacity: .8; margin: 0 0 22px; font-size: 15px; line-height: 1.45; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 26px 0 10px; }
+  .card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 14px; }
+  .btn { display: block; width: 100%; padding: 16px; font-size: 18px; font-weight: 650; background: var(--violet); color: #fff; box-shadow: 0 4px 0 var(--violet-dk); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--violet-dk); }
+  .btn:disabled { opacity: .45; }
+  .btn.warm { background: #b8862f; box-shadow: 0 4px 0 #8a6220; }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: none; border: 2px solid currentColor; opacity: .85; }
+  .btn + .btn { margin-top: 12px; }
+  .link { background: none; color: inherit; text-decoration: underline; opacity: .8; padding: 8px; font-size: 15px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] {
+    font: inherit; font-size: 17px; width: 100%; padding: 13px 14px; border-radius: 12px;
+    border: 2px solid var(--line); background: #fff; color: var(--ink); outline: none;
+  }
+  input[type=text]:focus { border-color: var(--violet); }
+  .add { flex: none; width: 56px; font-size: 26px; background: var(--violet); color: #fff; }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #ece4f3; padding: 8px 6px 8px 13px; border-radius: 99px; font-weight: 600; }
+  .chip button { background: rgba(0,0,0,.08); width: 26px; height: 26px; border-radius: 50%; font-size: 15px; line-height: 1; color: var(--ink); }
+  .hint { font-size: 14px; color: var(--muted); margin: 12px 0 0; line-height: 1.45; }
+  .err { color: #a02a3c; font-weight: 600; }
+
+  .verse { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.5; opacity: .85; margin: 4px 8px 22px; }
+  .verse cite { display: block; font-style: normal; font-size: 12px; letter-spacing: .08em; opacity: .7; margin-top: 6px; }
+
+  .candles { display: flex; justify-content: center; gap: 14px; margin: 4px 0 2px; }
+  .candles i { display: block; width: 12px; height: 34px; border-radius: 3px; background: var(--violet); position: relative; }
+  .candles i.rose { background: #c47b9b; }
+  .candles i::before { content: ""; position: absolute; left: 50%; top: -12px; width: 8px; height: 12px; margin-left: -4px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--flame); box-shadow: 0 0 10px 3px rgba(243,201,105,.55); animation: flick 1.6s infinite ease-in-out; }
+  .candles i:nth-child(2)::before { animation-delay: .3s; } .candles i:nth-child(3)::before { animation-delay: .7s; } .candles i:nth-child(4)::before { animation-delay: 1.1s; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .name {
+    background: var(--card); color: var(--ink); padding: 20px 12px; font-size: 19px; font-weight: 700;
+    border-radius: 16px; box-shadow: 0 4px 0 #cdc2d6; min-height: 76px; word-break: break-word;
+  }
+  .name:active { transform: translateY(2px); box-shadow: 0 2px 0 #cdc2d6; }
+  .name.done { background: #3a3149; color: #a99fb6; box-shadow: 0 4px 0 #2a2236; }
+  .name.done::after { content: "✓ drawn · tap to remember"; display: block; font-size: 12px; font-weight: 500; margin-top: 4px; }
+  .progress { text-align: center; margin: 0 0 16px; opacity: .9; }
+  .bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--flame); transition: width .6s; }
+
+  .sess { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 12px 12px 16px; margin-bottom: 10px; }
+  .sess .info { flex: 1; min-width: 0; text-align: left; background: none; color: inherit; padding: 0; }
+  .sess .t { font-weight: 700; font-size: 17px; }
+  .sess .m { font-size: 13px; opacity: .7; margin-top: 2px; }
+  .sess .del { background: rgba(255,255,255,.1); color: #e8b9c8; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .tag.live { background: var(--flame); color: var(--ink); }
+  .tag.saved { background: var(--violet); color: #fff; }
+  .empty { opacity: .6; font-size: 15px; text-align: center; padding: 10px; }
+  .finish { margin-top: 24px; text-align: center; }
+  .finish h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 24px; }
+
+  /* Full-screen overlay for confirm / draw / reveal */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+    background: #110c1a; padding: 24px 16px; text-align: center; overflow-y: auto;
+  }
+  .overlay.show { display: flex; }
+  .panel { width: 100%; max-width: 420px; margin: auto; }
+  .panel .who { font-size: 18px; opacity: .8; margin-bottom: 6px; }
+  .panel .big { font-family: Georgia, serif; font-size: 40px; font-weight: 700; margin: 4px 0 26px; word-break: break-word; }
+
+  /* The drawing: one candle, a breath, a name slowly coming into focus */
+  .candle { position: relative; width: 46px; height: 120px; margin: 50px auto 30px; }
+  .candle .wax { position: absolute; bottom: 0; left: 0; right: 0; height: 100px; border-radius: 6px; background: linear-gradient(90deg, #5a4188, #7c5fb3 50%, #5a4188); }
+  .candle .flame {
+    position: absolute; left: 50%; top: -22px; width: 22px; height: 38px; margin-left: -11px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(ellipse at 50% 70%, #fff8e1 0 25%, #f3c969 45%, #e08a2c 80%);
+    animation: flick 1.4s infinite ease-in-out; transform-origin: 50% 90%;
+  }
+  .candle .glow { position: absolute; left: 50%; top: -80px; width: 180px; height: 180px; margin-left: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(243,201,105,.35), transparent 65%); animation: breathe 3s infinite ease-in-out; }
+  @keyframes flick { 0%,100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.06,.94) rotate(2deg); } 60% { transform: scale(.95,1.05) rotate(-1deg); } }
+  @keyframes breathe { 0%,100% { opacity: .6; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.1); } }
+  .status { font-family: Georgia, serif; font-style: italic; font-size: 20px; min-height: 30px; color: var(--flame); transition: opacity .6s; }
+  .drift { height: 50px; margin-top: 16px; font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: var(--soft); transition: opacity .35s, filter .35s; filter: blur(6px); opacity: .0; }
+
+  .reveal .label { font-size: 17px; opacity: .85; line-height: 1.4; }
+  .reveal .target {
+    font-family: Georgia, serif; font-size: 46px; font-weight: 700; color: var(--flame); margin: 8px 0 22px;
+    word-break: break-word; animation: dawn 1.6s ease-out; text-shadow: 0 0 24px rgba(243,201,105,.35);
+  }
+  @keyframes dawn { from { opacity: 0; filter: blur(10px); transform: scale(.94); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+  .three { text-align: left; background: rgba(255,255,255,.06); border-radius: 16px; padding: 6px 16px; margin: 0 0 16px; }
+  .three div { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); line-height: 1.4; font-size: 15px; }
+  .three div:last-child { border-bottom: 0; }
+  .three b { display: block; font-size: 16px; color: #fff; }
+  .three .ic { font-size: 22px; flex: none; width: 28px; text-align: center; }
+  .idea { background: var(--card); color: var(--ink); border-radius: 16px; padding: 14px 16px; text-align: left; margin-bottom: 18px; }
+  .idea .h { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .idea .h button { background: #ece4f3; color: var(--violet-dk); font-size: 13px; padding: 6px 10px; letter-spacing: 0; text-transform: none; }
+  .idea p { margin: 8px 0 2px; font-size: 16px; line-height: 1.45; }
+  [hidden] { display: none !important; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="motes"></canvas>
+<main id="app"></main>
+
+<div class="overlay" id="overlay"><div class="panel" id="panel"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "hiddenServant.sessions.v1";
+  const app = document.getElementById("app");
+  const overlay = document.getElementById("overlay");
+  const panel = document.getElementById("panel");
+
+  const VERSES = [
+    ["Let not thy left hand know what thy right hand doeth: that thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly.", "Matthew 6:3–4 (KJV)"],
+    ["He must increase, but I must decrease.", "John 3:30 (KJV)"],
+    ["Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves.", "Philippians 2:3 (KJV)"],
+    ["Whosoever will be great among you, let him be your minister.", "Matthew 20:26 (KJV)"],
+    ["Behold the handmaid of the Lord; be it unto me according to thy word.", "Luke 1:38 (KJV)"]
+  ];
+
+  // Quiet ways to serve: things that make life lighter without drawing attention.
+  const IDEAS = [
+    "Do one of their chores before they get to it, and say nothing.",
+    "Notice something they're running low on and quietly replace it.",
+    "Leave the bathroom, kitchen or car a little cleaner than usual where they'll benefit.",
+    "Warm their side of the car, start their coffee, or set out their coat on a cold morning.",
+    "Take the less comfortable seat, the smaller slice, or the later turn so they don't have to.",
+    "Listen fully the next time they talk. Put your phone away and ask one more question.",
+    "Put a long-postponed task of theirs back on track: a fix, a refill, a return.",
+    "Speak well of them to someone else when they're not around.",
+    "Pray for them by name each morning this week, about something specific you know they carry.",
+    "Pray for them each night, giving thanks for one thing about them.",
+    "Make the thing they like for a meal or a snack, without announcing who thought of it.",
+    "Absorb a small inconvenience that would otherwise land on them.",
+    "Tidy their space just a little, in a way that helps rather than intrudes.",
+    "Fill up their water bottle, charge their phone, or lay out what they'll need tomorrow.",
+    "Be extra patient with them in the moment you'd usually be short.",
+    "Don't take the credit when something you did for them gets noticed. Let it go unclaimed."
+  ];
+
+  // ---------- storage ----------
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} }
+  function getSession(id) { return load().find(s => s.id === id); }
+  function putSession(s) { const list = load().filter(x => x.id !== s.id); list.unshift(s); store(list); }
+  function deleteSession(id) { store(load().filter(s => s.id !== id)); }
+
+  // ---------- the draw ----------
+  function rand(n) {
+    const a = new Uint32Array(1), limit = Math.floor(0x100000000 / n) * n;
+    do crypto.getRandomValues(a); while (a[0] >= limit);
+    return a[0] % n;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  // Everyone gets someone else and nobody is drawn twice. The whole draw is made
+  // up front, so the last person can never be left with only their own name.
+  function draw(n) {
+    for (;;) { const p = shuffle([...Array(n).keys()]); if (p.every((t, i) => t !== i)) return p; }
+  }
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+  const candles = `<div class="candles" aria-hidden="true"><i></i><i></i><i class="rose"></i><i></i></div>`;
+  const verseHtml = v => `<p class="verse">“${esc(v[0])}”<cite>${esc(v[1])}</cite></p>`;
+
+  // ---------- screens ----------
+  let route = { name: "home" };
+  function go(r) { route = r; render(); window.scrollTo(0, 0); }
+  function render() {
+    if (route.name === "home") return renderHome();
+    if (route.name === "setup") return renderSetup();
+    if (route.name === "board") return renderBoard();
+  }
+
+  function renderHome() {
+    const list = load();
+    app.innerHTML = `
+      ${candles}
+      <div class="kicker">Fourth week of Advent</div>
+      <h1>Hidden <span>Servant</span></h1>
+      <p class="sub">Each of us draws one name from the household. This week, think of them, pray for them, and serve them quietly, so their life is lighter and they never know it was you.</p>
+      ${verseHtml(VERSES[0])}
+      <button class="btn" id="new">Begin a new draw</button>
+      <h2>Your draws</h2>
+      <div>${list.length ? list.map(s => {
+        const done = s.revealed.filter(Boolean).length;
+        const tag = s.saved ? `<span class="tag saved">SAVED</span>` : `<span class="tag live">IN PROGRESS</span>`;
+        return `<div class="sess">
+          <button class="info" data-open="${s.id}">
+            <div class="t">${esc(s.title)}${tag}</div>
+            <div class="m">${s.names.length} people · ${done}/${s.names.length} drawn · ${fmtDate(s.created)}</div>
+          </button>
+          <button class="del" data-del="${s.id}">Delete</button>
+        </div>`;
+      }).join("") : `<div class="empty">No draws yet.</div>`}</div>
+      <p class="hint" style="color:inherit;opacity:.55;text-align:center;margin-top:28px">
+        Tip: add this page to your Home Screen so it works like an app and keeps your saved draws.
+      </p>`;
+    app.querySelector("#new").onclick = () => go({ name: "setup", names: [], title: "" });
+    app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go({ name: "board", id: b.dataset.open }));
+    app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const s = getSession(b.dataset.del);
+      if (s && confirm(`Delete "${s.title}" for good? Nobody will be able to look up their name again.`)) { deleteSession(s.id); render(); }
+    });
+  }
+
+  function renderSetup() {
+    const r = route, year = new Date().getFullYear();
+    app.innerHTML = `
+      <div class="kicker">Fourth week of Advent</div>
+      <h1>Who's in the <span>house?</span></h1>
+      <p class="sub">Add everyone in your household who is taking part.</p>
+      <div class="card">
+        <label for="title">Name this draw (optional)</label>
+        <input type="text" id="title" placeholder="Advent ${year}" value="${esc(r.title)}" autocomplete="off">
+        <div style="height:16px"></div>
+        <label for="nm">Add a person</label>
+        <form class="row" id="f">
+          <input type="text" id="nm" placeholder="Type a name" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+          <button class="add" aria-label="Add">+</button>
+        </form>
+        <div class="chips">${r.names.map((n, i) => `<span class="chip">${esc(n)}<button data-rm="${i}" aria-label="Remove ${esc(n)}">✕</button></span>`).join("")}</div>
+        <p class="hint" id="msg">${
+          r.names.length < 2 ? `Add at least 2 people (${r.names.length} so far).`
+          : r.names.length === 2 ? `2 people ready. With only two, you'll each know who drew you, but the service can still be quiet.`
+          : `${r.names.length} people ready.`}</p>
+      </div>
+      <div style="height:20px"></div>
+      <button class="btn warm" id="start" ${r.names.length < 2 ? "disabled" : ""}>🕯️ Light the candle and begin</button>
+      <div style="text-align:center;margin-top:10px"><button class="link" id="back">Cancel</button></div>`;
+    const nm = app.querySelector("#nm"), title = app.querySelector("#title"), msg = app.querySelector("#msg");
+    title.oninput = () => r.title = title.value;
+    app.querySelector("#f").onsubmit = e => {
+      e.preventDefault();
+      const v = nm.value.trim().replace(/\s+/g, " ");
+      if (!v) return;
+      if (r.names.some(n => n.toLowerCase() === v.toLowerCase())) {
+        msg.innerHTML = `<span class="err">${esc(v)} is already on the list. Add a last initial to tell them apart.</span>`;
+        return;
+      }
+      r.names.push(v); renderSetup(); app.querySelector("#nm").focus();
+    };
+    app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { r.names.splice(+b.dataset.rm, 1); renderSetup(); });
+    app.querySelector("#back").onclick = () => go({ name: "home" });
+    app.querySelector("#start").onclick = () => {
+      const s = {
+        id: Date.now().toString(36) + rand(1e6).toString(36),
+        title: r.title.trim() || `Advent ${year}`,
+        names: r.names.slice(),
+        assign: draw(r.names.length),
+        revealed: r.names.map(() => false),
+        // One service idea per person, different for each where possible.
+        ideas: shuffle([...IDEAS.keys()]).slice(0, r.names.length).concat(r.names.map(() => rand(IDEAS.length))).slice(0, r.names.length),
+        created: Date.now(),
+        saved: false
+      };
+      putSession(s);
+      go({ name: "board", id: s.id });
+    };
+    if (!r.names.length) setTimeout(() => nm.focus(), 50);
+  }
+
+  function renderBoard() {
+    const s = getSession(route.id);
+    if (!s) return go({ name: "home" });
+    const done = s.revealed.filter(Boolean).length, n = s.names.length, all = done === n;
+    app.innerHTML = `
+      ${candles}
+      <h1>${esc(s.title)}</h1>
+      <div class="progress">${all ? "Everyone has drawn. Now, quietly, begin." : "Pass the phone. Tap <b>your own</b> name."}
+        <div class="bar"><i style="width:${(done / n) * 100}%"></i></div>
+        <div style="font-size:13px;margin-top:6px;opacity:.7">${done} of ${n} drawn</div>
+      </div>
+      <div class="grid">${s.names.map((nm, i) => `<button class="name ${s.revealed[i] ? "done" : ""}" data-i="${i}">${esc(nm)}</button>`).join("")}</div>
+      ${all && !s.saved ? `
+        <div class="finish"><div class="card">
+          <h3>All drawn</h3>
+          <p class="hint" style="margin:0 0 16px">Save this draw so anyone can look up their name again during the week, or delete it completely.</p>
+          <button class="btn" id="save">Save for the week</button>
+          <button class="btn ghost" id="trash" style="color:#a02a3c">Delete this draw</button>
+        </div></div>` : ""}
+      <div style="text-align:center;margin-top:26px">
+        <button class="link" id="home">← All draws</button>
+        ${all && !s.saved ? "" : `<button class="link" id="trash2">Delete this draw</button>`}
+      </div>
+      ${verseHtml(VERSES[1])}`;
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => askWho(s, +b.dataset.i));
+    app.querySelector("#home").onclick = () => go({ name: "home" });
+    const del = () => { if (confirm(`Delete "${s.title}" completely? This can't be undone.`)) { deleteSession(s.id); go({ name: "home" }); } };
+    const t1 = app.querySelector("#trash"), t2 = app.querySelector("#trash2"), sv = app.querySelector("#save");
+    if (t1) t1.onclick = del;
+    if (t2) t2.onclick = del;
+    if (sv) sv.onclick = () => {
+      const t = prompt("Name for this saved draw:", s.title);
+      if (t === null) return;
+      s.title = t.trim() || s.title; s.saved = true; putSession(s); render();
+    };
+  }
+
+  // ---------- pass-the-phone flow ----------
+  function openOverlay(html) { panel.innerHTML = html; overlay.classList.add("show"); overlay.scrollTop = 0; }
+  function closeOverlay() { overlay.classList.remove("show"); panel.innerHTML = ""; }
+
+  function askWho(s, i) {
+    const again = s.revealed[i];
+    openOverlay(`
+      <div class="who">${again ? "Already drawn. See your name again?" : "Is this you?"}</div>
+      <div class="big">${esc(s.names[i])}</div>
+      <p style="opacity:.7;margin:-12px 0 26px">Make sure nobody else can see the screen.</p>
+      <button class="btn" id="yes">Yes, I'm ${esc(s.names[i])}</button>
+      <button class="btn ghost" id="no">Not me, go back</button>`);
+    panel.querySelector("#no").onclick = closeOverlay;
+    panel.querySelector("#yes").onclick = () => again ? showResult(s, i, false) : drawFor(s, i);
+  }
+
+  async function drawFor(s, i) {
+    const others = s.names.filter((_, k) => k !== i);
+    openOverlay(`
+      <div class="candle"><div class="glow"></div><div class="flame"></div><div class="wax"></div></div>
+      <div class="status" id="st">Take a breath…</div>
+      <div class="drift" id="dr"></div>
+      <div style="opacity:.55;font-size:14px;margin-top:18px">${esc(s.names[i])} is drawing</div>`);
+    const st = panel.querySelector("#st"), dr = panel.querySelector("#dr");
+    const msgs = ["Take a breath…", "Setting yourself aside…", "Making room for someone else…", "Not about me…"];
+    const t0 = Date.now(), total = 4200 + rand(800);
+    let m = 0, last = -1;
+    while (Date.now() - t0 < total) {
+      const want = Math.min(msgs.length - 1, Math.floor((Date.now() - t0) / total * msgs.length));
+      if (want !== m) { m = want; st.style.opacity = 0; await sleep(300); st.textContent = msgs[m]; st.style.opacity = 1; }
+      // Names drift by softly, out of focus, like faces around a candle.
+      let k; do k = rand(others.length); while (others.length > 1 && k === last);
+      last = k; dr.textContent = others[k];
+      dr.style.opacity = .55; dr.style.filter = "blur(5px)";
+      await sleep(420);
+      dr.style.opacity = 0;
+      await sleep(260);
+    }
+    s.revealed[i] = true; putSession(s);
+    buzz(30);
+    showResult(s, i, true);
+  }
+
+  function showResult(s, i, fresh) {
+    const target = s.names[s.assign[i]];
+    let idea = (s.ideas && s.ideas[i] != null) ? s.ideas[i] : rand(IDEAS.length);
+    openOverlay(`
+      <div class="reveal">
+        <div class="label">${esc(s.names[i])}, this week you are quietly carrying</div>
+        <div class="target">${esc(target)}</div>
+        <div class="three">
+          <div><span class="ic">💭</span><span><b>Think of them</b>Notice what they're carrying this week. What would make it lighter?</span></div>
+          <div><span class="ic">🙏</span><span><b>Pray for them</b>By name, each day, for the things you see and the things you don't.</span></div>
+          <div><span class="ic">🤲</span><span><b>Serve them quietly</b>Small but real. If they'd guess it was you, find a quieter way.</span></div>
+        </div>
+        <div class="idea">
+          <div class="h">One idea <button id="more">Another idea</button></div>
+          <p id="ip">${esc(IDEAS[idea])}</p>
+        </div>
+        ${verseHtml(VERSES[fresh ? 0 : 2 + rand(VERSES.length - 2)])}
+        <button class="btn" id="ok">Keep it hidden 🤫</button>
+      </div>`);
+    panel.querySelector("#more").onclick = () => {
+      let k; do k = rand(IDEAS.length); while (k === idea);
+      idea = k; panel.querySelector("#ip").textContent = IDEAS[idea];
+    };
+    panel.querySelector("#ok").onclick = () => { closeOverlay(); render(); };
+  }
+
+  // ---------- drifting candlelight motes ----------
+  (function motes() {
+    const cv = document.getElementById("motes"), ctx = cv.getContext("2d");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let W, H;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    size(); addEventListener("resize", size);
+    const ps = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 1.8, v: .12 + Math.random() * .3, d: Math.random() * 6, a: Math.random() }));
+    (function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.y -= p.v; p.d += .008; p.x += Math.sin(p.d) * .25; p.a += .01;
+        if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+        ctx.fillStyle = `rgba(243,201,105,${.25 + .25 * Math.sin(p.a)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Resume an in-progress draw if the page was reloaded mid-way.
+  const live = load().find(s => !s.saved && s.revealed.some(v => !v));
+  route = live ? { name: "board", id: live.id } : { name: "home" };
+  render();
+
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();
+</script>
+</body>
+</html>
