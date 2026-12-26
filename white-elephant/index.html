@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Elephant</title>
+<meta name="theme-color" content="#0f5257">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="White Elephant">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #0b3a3e; --bg2: #11565b; --card: #f6f2ea; --ink: #1f2a2b; --muted: #6e7775;
+    --coral: #f26b4f; --coral-dk: #c44a31; --gold: #f2c14e; --mint: #7fd1b9; --line: #e0d9cb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed; color: var(--card);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    overscroll-behavior: none;
+  }
+  #confetti-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 32px; margin: 8px 0 4px; text-align: center; }
+  h1 span { color: var(--gold); }
+  .sub { text-align: center; opacity: .8; margin: 0 0 22px; font-size: 15px; line-height: 1.45; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 26px 0 10px; }
+  .card { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 14px; }
+  .btn { display: block; width: 100%; padding: 16px; font-size: 18px; font-weight: 650; background: var(--coral); color: #fff; box-shadow: 0 4px 0 var(--coral-dk); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--coral-dk); }
+  .btn:disabled { opacity: .45; }
+  .btn.mint { background: #2f9c80; box-shadow: 0 4px 0 #1f6e5a; }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: none; border: 2px solid currentColor; opacity: .85; }
+  .btn + .btn { margin-top: 12px; }
+  .link { background: none; color: inherit; text-decoration: underline; opacity: .8; padding: 8px; font-size: 15px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] {
+    font: inherit; font-size: 17px; width: 100%; padding: 13px 14px; border-radius: 12px;
+    border: 2px solid var(--line); background: #fff; color: var(--ink); outline: none;
+  }
+  input[type=text]:focus { border-color: #2f9c80; }
+  .add { flex: none; width: 56px; font-size: 26px; background: #2f9c80; color: #fff; }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #e8efe9; padding: 8px 6px 8px 13px; border-radius: 99px; font-weight: 600; }
+  .chip button { background: rgba(0,0,0,.08); width: 26px; height: 26px; border-radius: 50%; font-size: 15px; line-height: 1; color: var(--ink); }
+  .hint { font-size: 14px; color: var(--muted); margin: 12px 0 0; line-height: 1.45; }
+  .err { color: var(--coral-dk); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .name {
+    background: var(--card); color: var(--ink); padding: 20px 12px; font-size: 19px; font-weight: 700;
+    border-radius: 16px; box-shadow: 0 4px 0 #cfc6b4; min-height: 76px; word-break: break-word;
+  }
+  .name:active { transform: translateY(2px); box-shadow: 0 2px 0 #cfc6b4; }
+  .name.done { background: #2b4f52; color: #a9bdbb; box-shadow: 0 4px 0 #1d3a3d; }
+  .name.done small { display: block; font-size: 13px; font-weight: 600; margin-top: 4px; color: var(--gold); }
+  .progress { text-align: center; margin: 0 0 16px; opacity: .9; }
+  .bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--gold); transition: width .5s; }
+
+  .order { list-style: none; margin: 0; padding: 0; }
+  .order li { display: flex; align-items: center; gap: 14px; padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: 19px; font-weight: 650; }
+  .order li:last-child { border-bottom: 0; }
+  .order b { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-family: Georgia, serif; font-size: 20px; }
+  .order .wait { color: var(--muted); font-weight: 500; font-style: italic; }
+
+  .sess { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 12px 12px 16px; margin-bottom: 10px; }
+  .sess .info { flex: 1; min-width: 0; text-align: left; background: none; color: inherit; padding: 0; }
+  .sess .t { font-weight: 700; font-size: 17px; }
+  .sess .m { font-size: 13px; opacity: .7; margin-top: 2px; }
+  .sess .del { background: rgba(255,255,255,.1); color: #ffc2b4; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .tag.live { background: var(--gold); color: var(--ink); }
+  .tag.saved { background: #2f9c80; color: #fff; }
+  .empty { opacity: .6; font-size: 15px; text-align: center; padding: 10px; }
+  .finish { margin-top: 24px; }
+  .finish h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 24px; text-align: center; }
+
+  /* Full-screen overlay for confirm / roll / reveal */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+    background: #082c2f; padding: 24px 16px; text-align: center;
+  }
+  .overlay.show { display: flex; }
+  .panel { width: 100%; max-width: 420px; }
+  .panel .who { font-size: 18px; opacity: .8; margin-bottom: 6px; }
+  .panel .big { font-family: Georgia, serif; font-size: 40px; font-weight: 700; margin: 4px 0 26px; word-break: break-word; }
+  .ele { font-size: 92px; display: inline-block; animation: stomp .6s infinite; margin-bottom: 6px; }
+  @keyframes stomp { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+  .ball {
+    width: 150px; height: 150px; margin: 18px auto; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--card) 40%, #d9d0bf 100%);
+    color: var(--ink); font-family: Georgia, serif; font-size: 72px; font-weight: 700;
+    box-shadow: 0 0 0 8px var(--coral), 0 14px 30px rgba(0,0,0,.4); animation: wobble .25s infinite;
+  }
+  @keyframes wobble { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .status { font-size: 18px; letter-spacing: .03em; min-height: 26px; color: var(--gold); }
+  .reveal .label { font-size: 18px; opacity: .85; }
+  .reveal .num {
+    width: 190px; height: 190px; margin: 18px auto 10px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--gold); color: var(--ink); font-family: Georgia, serif; font-size: 104px; font-weight: 700;
+    box-shadow: 0 0 0 10px rgba(242,193,78,.25), 0 16px 36px rgba(0,0,0,.4); animation: pop .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  .reveal .of { opacity: .75; margin-bottom: 8px; }
+  .reveal .note { font-size: 17px; color: var(--mint); font-weight: 600; min-height: 24px; margin: 0 0 26px; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .confetti { position: fixed; top: -10px; width: 10px; height: 14px; z-index: 11; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  [hidden] { display: none !important; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="confetti-bg"></canvas>
+<main id="app"></main>
+
+<div class="overlay" id="overlay"><div class="panel" id="panel"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "whiteElephant.sessions.v1";
+  const app = document.getElementById("app");
+  const overlay = document.getElementById("overlay");
+  const panel = document.getElementById("panel");
+
+  // ---------- storage ----------
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} }
+  function getSession(id) { return load().find(s => s.id === id); }
+  function putSession(s) { const list = load().filter(x => x.id !== s.id); list.unshift(s); store(list); }
+  function deleteSession(id) { store(load().filter(s => s.id !== id)); }
+
+  // ---------- the draw ----------
+  function rand(n) {
+    const a = new Uint32Array(1), limit = Math.floor(0x100000000 / n) * n;
+    do crypto.getRandomValues(a); while (a[0] >= limit);
+    return a[0] % n;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  // Every number from 1 to n, each used exactly once, dealt out at random up front.
+  const deal = n => shuffle(Array.from({ length: n }, (_, i) => i + 1));
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+  // ---------- screens ----------
+  let route = { name: "home" };
+  function go(r) { route = r; render(); window.scrollTo(0, 0); }
+  function render() {
+    if (route.name === "home") return renderHome();
+    if (route.name === "setup") return renderSetup();
+    if (route.name === "board") return renderBoard();
+  }
+
+  function renderHome() {
+    const list = load();
+    app.innerHTML = `
+      <h1>🐘 White <span>Elephant</span></h1>
+      <p class="sub">Enter everyone's names, then pass the phone around. Each person taps their name to get their turn number.</p>
+      <button class="btn" id="new">Start a new game</button>
+      <h2>Your games</h2>
+      <div>${list.length ? list.map(s => {
+        const done = s.revealed.filter(Boolean).length;
+        const tag = s.saved ? `<span class="tag saved">SAVED</span>` : `<span class="tag live">IN PROGRESS</span>`;
+        return `<div class="sess">
+          <button class="info" data-open="${s.id}">
+            <div class="t">${esc(s.title)}${tag}</div>
+            <div class="m">${s.names.length} people · ${done}/${s.names.length} numbered · ${fmtDate(s.created)}</div>
+          </button>
+          <button class="del" data-del="${s.id}">Delete</button>
+        </div>`;
+      }).join("") : `<div class="empty">No games yet.</div>`}</div>
+      <p class="hint" style="color:inherit;opacity:.55;text-align:center;margin-top:28px">
+        Tip: add this page to your Home Screen so it works like an app and keeps your saved games.
+      </p>`;
+    app.querySelector("#new").onclick = () => go({ name: "setup", names: [], title: "" });
+    app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go({ name: "board", id: b.dataset.open }));
+    app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const s = getSession(b.dataset.del);
+      if (s && confirm(`Delete "${s.title}" for good?`)) { deleteSession(s.id); render(); }
+    });
+  }
+
+  function renderSetup() {
+    const r = route, year = new Date().getFullYear();
+    app.innerHTML = `
+      <h1>Who's <span>playing?</span></h1>
+      <p class="sub">Add everyone bringing a gift.</p>
+      <div class="card">
+        <label for="title">Name this game (optional)</label>
+        <input type="text" id="title" placeholder="White Elephant ${year}" value="${esc(r.title)}" autocomplete="off">
+        <div style="height:16px"></div>
+        <label for="nm">Add a person</label>
+        <form class="row" id="f">
+          <input type="text" id="nm" placeholder="Type a name" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+          <button class="add" aria-label="Add">+</button>
+        </form>
+        <div class="chips">${r.names.map((n, i) => `<span class="chip">${esc(n)}<button data-rm="${i}" aria-label="Remove ${esc(n)}">✕</button></span>`).join("")}</div>
+        <p class="hint" id="msg">${r.names.length < 2 ? `Add at least 2 people (${r.names.length} so far).` : `${r.names.length} people ready, so numbers 1 to ${r.names.length}.`}</p>
+      </div>
+      <div style="height:20px"></div>
+      <button class="btn mint" id="start" ${r.names.length < 2 ? "disabled" : ""}>🎲 Deal the numbers</button>
+      <div style="text-align:center;margin-top:10px"><button class="link" id="back">Cancel</button></div>`;
+    const nm = app.querySelector("#nm"), title = app.querySelector("#title"), msg = app.querySelector("#msg");
+    title.oninput = () => r.title = title.value;
+    app.querySelector("#f").onsubmit = e => {
+      e.preventDefault();
+      const v = nm.value.trim().replace(/\s+/g, " ");
+      if (!v) return;
+      if (r.names.some(n => n.toLowerCase() === v.toLowerCase())) {
+        msg.innerHTML = `<span class="err">${esc(v)} is already on the list. Add a last initial to tell them apart.</span>`;
+        return;
+      }
+      r.names.push(v); renderSetup(); app.querySelector("#nm").focus();
+    };
+    app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { r.names.splice(+b.dataset.rm, 1); renderSetup(); });
+    app.querySelector("#back").onclick = () => go({ name: "home" });
+    app.querySelector("#start").onclick = () => {
+      const s = {
+        id: Date.now().toString(36) + rand(1e6).toString(36),
+        title: r.title.trim() || `White Elephant ${year}`,
+        names: r.names.slice(),
+        nums: deal(r.names.length),
+        revealed: r.names.map(() => false),
+        created: Date.now(),
+        saved: false
+      };
+      putSession(s);
+      go({ name: "board", id: s.id });
+    };
+    if (!r.names.length) setTimeout(() => nm.focus(), 50);
+  }
+
+  // Turn order so far: numbers in order, with names once that person has looked.
+  function orderList(s) {
+    const byNum = s.nums.map((num, i) => [num, i]).sort((a, b) => a[0] - b[0]);
+    return `<ol class="order">${byNum.map(([num, i]) =>
+      `<li><b>${num}</b>${s.revealed[i] ? esc(s.names[i]) : `<span class="wait">not drawn yet</span>`}</li>`).join("")}</ol>`;
+  }
+
+  function renderBoard() {
+    const s = getSession(route.id);
+    if (!s) return go({ name: "home" });
+    const done = s.revealed.filter(Boolean).length, n = s.names.length, all = done === n;
+    app.innerHTML = `
+      <h1>${esc(s.title)}</h1>
+      <div class="progress">${all ? "Everyone has a number! 🎉" : "Pass the phone. Tap <b>your own</b> name."}
+        <div class="bar"><i style="width:${(done / n) * 100}%"></i></div>
+        <div style="font-size:13px;margin-top:6px;opacity:.7">${done} of ${n} numbered</div>
+      </div>
+      <div class="grid">${s.names.map((nm, i) => `<button class="name ${s.revealed[i] ? "done" : ""}" data-i="${i}">${esc(nm)}${s.revealed[i] ? `<small>#${s.nums[i]}</small>` : ""}</button>`).join("")}</div>
+      ${done ? `
+        <div class="finish"><div class="card">
+          <h3>Turn order</h3>
+          ${orderList(s)}
+          ${all && !s.saved ? `
+            <p class="hint" style="margin:14px 0 16px;text-align:center">Save this game to look the order up later, or delete it.</p>
+            <button class="btn mint" id="save">💾 Save for later</button>
+            <button class="btn ghost" id="trash" style="color:var(--coral-dk)">🗑️ Delete this game</button>` : ""}
+        </div></div>` : ""}
+      <div style="text-align:center;margin-top:26px">
+        <button class="link" id="home">← All games</button>
+        ${all && !s.saved ? "" : `<button class="link" id="trash2">Delete this game</button>`}
+      </div>`;
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => askWho(s, +b.dataset.i));
+    app.querySelector("#home").onclick = () => go({ name: "home" });
+    const del = () => { if (confirm(`Delete "${s.title}" completely? This can't be undone.`)) { deleteSession(s.id); go({ name: "home" }); } };
+    const t1 = app.querySelector("#trash"), t2 = app.querySelector("#trash2"), sv = app.querySelector("#save");
+    if (t1) t1.onclick = del;
+    if (t2) t2.onclick = del;
+    if (sv) sv.onclick = () => {
+      const t = prompt("Name for this saved game:", s.title);
+      if (t === null) return;
+      s.title = t.trim() || s.title; s.saved = true; putSession(s); render();
+    };
+  }
+
+  // ---------- pass-the-phone flow ----------
+  function openOverlay(html) { panel.innerHTML = html; overlay.classList.add("show"); }
+  function closeOverlay() { overlay.classList.remove("show"); panel.innerHTML = ""; }
+
+  function askWho(s, i) {
+    if (s.revealed[i]) return showResult(s, i, false);
+    openOverlay(`
+      <div class="who">Is this you?</div>
+      <div class="big">${esc(s.names[i])}</div>
+      <button class="btn mint" id="yes">Yes, I'm ${esc(s.names[i])}</button>
+      <button class="btn ghost" id="no">Not me, go back</button>`);
+    panel.querySelector("#no").onclick = closeOverlay;
+    panel.querySelector("#yes").onclick = () => roll(s, i);
+  }
+
+  async function roll(s, i) {
+    const n = s.names.length;
+    openOverlay(`
+      <div class="ele">🐘</div>
+      <div class="status" id="st">Shaking the pile…</div>
+      <div class="ball" id="ball">?</div>
+      <div style="opacity:.6;font-size:14px">${esc(s.names[i])} is drawing</div>`);
+    const ball = panel.querySelector("#ball"), st = panel.querySelector("#st");
+    const msgs = ["Shaking the pile…", "Rattling the boxes…", "Feeding the elephant…", "Picking a number…"];
+    let delay = 50, last = 0, step = 0;
+    const total = 2400 + rand(600), t0 = Date.now();
+    while (Date.now() - t0 < total) {
+      let k; do k = 1 + rand(n); while (n > 1 && k === last);
+      last = k; ball.textContent = k;
+      if (step++ % 8 === 0) st.textContent = msgs[Math.min(msgs.length - 1, Math.floor((Date.now() - t0) / total * msgs.length))];
+      buzz(5);
+      await sleep(delay);
+      delay = Math.min(delay * 1.07, 240);
+    }
+    s.revealed[i] = true; putSession(s);
+    buzz([40, 60, 120]);
+    showResult(s, i, true);
+  }
+
+  function showResult(s, i, fresh) {
+    const num = s.nums[i], n = s.names.length;
+    const note = num === 1 ? "You go first! 🎁" : num === n ? "You go last, with every gift up for grabs." : "";
+    openOverlay(`
+      <div class="reveal">
+        <div class="label">${esc(s.names[i])}, you are number</div>
+        <div class="num">${num}</div>
+        <div class="of">of ${n}</div>
+        <p class="note">${note}</p>
+        <button class="btn" id="ok">Got it 👍</button>
+      </div>`);
+    if (fresh) confetti();
+    panel.querySelector("#ok").onclick = () => { closeOverlay(); render(); };
+  }
+
+  function confetti() {
+    const colors = ["#f2c14e", "#f26b4f", "#7fd1b9", "#ffffff"];
+    for (let k = 0; k < 60; k++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[k % colors.length];
+      c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
+      c.style.animationDelay = Math.random() * .4 + "s";
+      c.style.borderRadius = k % 3 ? "2px" : "50%";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+  }
+
+  // ---------- slow-falling ribbon bits in the background ----------
+  (function bits() {
+    const cv = document.getElementById("confetti-bg"), ctx = cv.getContext("2d");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let W, H;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    size(); addEventListener("resize", size);
+    const colors = ["rgba(242,193,78,.5)", "rgba(242,107,79,.45)", "rgba(127,209,185,.45)", "rgba(255,255,255,.4)"];
+    const ps = Array.from({ length: 36 }, (_, k) => ({ x: Math.random() * W, y: Math.random() * H, w: 3 + Math.random() * 4, v: .3 + Math.random() * .6, d: Math.random() * 6, c: colors[k % 4] }));
+    (function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.y += p.v; p.d += .02; p.x += Math.sin(p.d) * .4;
+        if (p.y > H) { p.y = -8; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.d); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.w, p.w, p.w * 2); ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Resume an in-progress game if the page was reloaded mid-way.
+  const live = load().find(s => !s.saved && s.revealed.some(v => !v));
+  route = live ? { name: "board", id: live.id } : { name: "home" };
+  render();
+
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();
+</script>
+</body>
+</html>

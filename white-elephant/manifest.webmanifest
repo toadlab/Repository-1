@@ -1,0 +1,10 @@
+{
+  "name": "White Elephant Numbers",
+  "short_name": "White Elephant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b3a3e",
+  "theme_color": "#0f5257",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
