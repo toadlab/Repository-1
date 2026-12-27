@@ -117,11 +117,8 @@ A third pass-the-phone app, published at `/white-elephant/`. Enter everyone's na
 
 ## Grandma's care list (`grandma-care/`)
 
-A self-contained daily care checklist, published at `/grandma-care/`. Add sections for parts of the day (Breakfast, 30 minutes before bed, and so on), then the to-do items under each. The **Day** view is the checklist, and the **Week** and **Month** views show which days were finished and what was missed; tap a day to open its full list. Past days can still be ticked, future days can't. An item can repeat on chosen weekdays only. Removing or rescheduling an item applies from today on, so earlier days keep the list they had.
+A self-contained daily care checklist that runs in Claude, not on this site: https://claude.ai/artifact/38VcgkTxxM6jbdV4ckY3KC. Add sections for parts of the day (Breakfast, 30 minutes before bed, and so on), then the to-do items under each. The **Day** view is the checklist, and the **Week** and **Month** views show which days were finished and what was missed; tap a day to open its full list. Past days can still be ticked, future days can't. An item can repeat on chosen weekdays only. Removing or rescheduling an item applies from today on, so earlier days keep the list they had.
 
 Every check and uncheck is kept in the day's `log` with the time and person, and listed under **Show check mark history** at the bottom of that day.
 
-The same `index.html` runs in two places with separate data:
-
-- **Website (Firebase).** One person taps **Start a new list** and sends the link (`/grandma-care/?list=CODE`). Anyone who opens it enters their name once and shares the list, with no account. Phones sign in anonymously, and offline changes sync when the phone reconnects. Data lives in the Firestore project `sorting-hat-5b319` at `careLists/{code}/{sections,items,days,people}`. The security rules, set in the Firebase console, are copied in `grandma-care/firestore.rules`: the long random code is the key to a list, and nothing can be deleted.
-- **Claude artifact.** Opened in Claude, it saves to the artifact's own database in the same collections and uses people's Claude names. Family members need a Claude account.
+`grandma-care/index.html` is the source for that page. Data is saved in the artifact's own database (collections `sections`, `items`, `days`, `people`), so the list syncs between devices and with family members it's shared with, who sign in with a Claude account.

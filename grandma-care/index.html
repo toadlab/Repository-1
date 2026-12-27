@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#1f4fbf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Care list">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
@@ -124,9 +123,7 @@ const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 // people/{id}:   name (what that person chose to be called; otherwise their Claude name is used)
 // Removing something sets `until`, so earlier days keep the list they really had.
 const S = { sections: {}, items: {}, days: {}, people: {} };
-// One file, two homes: as a Claude artifact it saves to the artifact's database; on the website it
-// saves to Firestore, in a list whose long random code is in the link (?list=CODE).
-const hosted = !!window.claude || /claude/.test(location.hostname);
+// Runs as a Claude artifact and saves to the artifact's database.
 let db = null, ready = false, problem = "";
 const queue = {};
 
@@ -170,7 +167,6 @@ function status(date) {
 let user = null, me = null;                           // me: this person's id, only when the list is shared online
 const names = {};                                     // id -> first name from Claude, looked up on every render
 async function whoAmI() {
-  if (!hosted) return;                                // on the website, openShared() sets `me`
   user = await window.claude?.use("user").catch(() => null);
   me = await user?.id() || null;
   if (me) return;
@@ -268,15 +264,6 @@ function newSection(first) {
     ${addForm("section", first ? "What's the first section?" : "What's the next section?", "Name it anything you like")}
     <div class="chips">${ideas.map(x => `<button data-act="idea" data-name="${x}">${x}</button>`).join("")}${first ? "" : '<button data-act="stop">Not now</button>'}</div></div>`;
 }
-function nameCard() {
-  return `<div class="new" data-k="hello" style="margin-bottom:22px"><form class="add" data-form="hello"><label for="hello">What's your name?</label>
-    <p class="quiet" style="padding:0">It shows next to what you check off, so everyone knows who did it.</p>
-    <input type="text" id="hello" maxlength="30" autocomplete="given-name" placeholder="For example, Annie"><button class="go">Save</button></form></div>`;
-}
-function welcome() {
-  return `<div class="new" data-k="w1"><h3 style="padding-top:0">Start a shared care list</h3><p style="margin-bottom:14px">One person starts the list, then sends everyone else the link. Nobody needs an account.</p><button class="go" data-act="begin">Start a new list</button></div>
-    <div class="new" data-k="w2" style="margin-top:16px"><form class="add" data-form="join"><label for="join">Already have a link?</label><input type="text" id="join" autocomplete="off" placeholder="Paste the link here"><button class="go">Open</button></form></div>`;
-}
 function dayMain(d) {
   const s = status(d), t = today(), edit = d === t;
   if (edit && !s.list.length) return newSection(true);
@@ -291,7 +278,7 @@ function dayMain(d) {
       ${edit ? x.all.filter(i => !x.items.some(j => j.id === i.id)).map(i => `<li class="i" data-k="${i.id}"><p class="quiet" style="flex:1;padding-left:4px">${esc(i.name)} (${i.days.map(n => DAYS[n].slice(0, 3)).join(", ")}, not today)</p><button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button></li>`).join("") : ""}</ul>
       ${!edit ? "" : adding === x.id ? addForm(x.id, x.all.length ? "What else?" : "What needs doing at this time?", "For example, take pills") : `<button class="plus" data-k="p" data-act="add" data-id="${x.id}">+ Add to ${esc(x.name)}</button>`}</section>`).join("") +
     (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>') + historyList(d) +
-    (me && d <= t && (hosted || nameOf(me)) ? `<p class="me" data-k="me">${nameOf(me) ? `Your check marks show as <b>${esc(nameOf(me))}</b>.` : "Add your name so others can see what you checked off."}<button data-act="name">${nameOf(me) ? "Change" : "Add your name"}</button></p>` : "");
+    (me && d <= t ? `<p class="me" data-k="me">${nameOf(me) ? `Your check marks show as <b>${esc(nameOf(me))}</b>.` : "Add your name so others can see what you checked off."}<button data-act="name">${nameOf(me) ? "Change" : "Add your name"}</button></p>` : "");
 }
 function render() {
   const t = today(), d = at || t, month = d.slice(0, 7);
@@ -316,11 +303,11 @@ function render() {
     back = month !== t.slice(0, 7);
   }
   if (view === "day") lookUp([me, ...Object.values(S.days[d]?.by || {}), ...logFor(d).map(e => e.by)]);
-  const ok = ready && !problem, ask = ok && !hosted && !nameOf(me) ? nameCard() : "";
+  const ok = ready && !problem;
   paint($("head"), `<div class="top"><h1>Grandma's care list</h1><nav class="tabs" aria-label="View">${["day", "week", "month"].map(v => `<button data-act="view" data-v="${v}"${v === view ? ' aria-current="page"' : ""}>${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</nav></div>
     <div class="nav"><button data-act="step" data-n="-1" aria-label="Previous ${view}">‹</button><h2>${title}</h2><button data-act="step" data-n="1" aria-label="Next ${view}">›</button></div>
     <p class="say">${ok ? say : ""}</p>${back ? '<button class="back" data-act="now">Back to today</button>' : ""}${ok ? box : ""}`);
-  paint($("main"), problem ? `<p>${problem}</p>` : ready ? ask + body() + (hosted ? "" : '<p class="me" data-k="inv">Anyone with this list\'s link can see it and check things off.<button data-act="invite">Invite family</button></p>') : !hosted && !code ? welcome() : '<p class="quiet">Opening the list…</p>');
+  paint($("main"), problem ? `<p>${problem}</p>` : ready ? body() : '<p class="quiet">Opening the list…</p>');
 }
 // Patches the page in place, so a field being typed in keeps its focus and text.
 function paint(el, html) { const t = document.createElement("template"); t.innerHTML = html; morph(el, t.content); }
@@ -396,14 +383,6 @@ const act = {
   idea: b => add("section", b.dataset.name),
   edit: b => { const { c, id } = b.dataset; dialog = { c, id, days: c === "items" ? [...(S.items[id].days || [0, 1, 2, 3, 4, 5, 6])] : null }; $("dlg").replaceChildren(); drawDialog(); $("dlg").showModal(); },
   history: () => { showLog = !showLog; render(); },
-  begin: () => openList(newCode()),
-  invite: async () => {
-    const url = listLink(), text = "Here's Grandma's care list. Open this link on your phone:";
-    if (navigator.share) try { return await navigator.share({ title: "Grandma's care list", text, url }); } catch (e) { if (e.name === "AbortError") return; }
-    $("dlg").replaceChildren();
-    paint($("dlg"), `<form data-form="link"><h3 id="dlg-t">Send this link to family</h3><label class="f" for="dlg-link">Anyone who has it can use the list</label><input type="text" id="dlg-link" readonly value="${esc(url)}"><div class="acts"><button type="button" data-act="close">Close</button><button class="go">Copy link</button></div></form>`);
-    $("dlg").showModal(); $("dlg-link").select();
-  },
   name: () => {
     $("dlg").replaceChildren();
     paint($("dlg"), `<form data-form="name"><h3 id="dlg-t">Your name on check marks</h3><label class="f" for="dlg-name">Everyone on this list will see it</label>
@@ -420,9 +399,6 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-act]
 document.addEventListener("submit", e => {
   e.preventDefault(); const k = e.target.dataset.form;
   if (k === "dialog") return saveDialog();
-  if (k === "link") { const i = $("dlg-link"); i.select(); (navigator.clipboard?.writeText(i.value) ?? Promise.reject()).then(() => { $("dlg").close(); toast("Link copied. Paste it into a text to your family."); }, () => toast("Press and hold the link to copy it.")); return; }
-  if (k === "hello") { const n = $("hello").value.trim(); if (n) { save("people", me, { name: n }); render(); } return; }
-  if (k === "join") { const c = $("join").value.trim().match(/(?:list=|^)([A-Za-z0-9]{24})(?![A-Za-z0-9])/)?.[1]; return c ? openList(c) : toast("That doesn't look like a care list link."); }
   if (k === "name") { const n = $("dlg-name").value.trim(); if (n) { save("people", me, { name: n }); $("dlg").close(); render(); } return; }
   const f = e.target.querySelector("input"), v = f.value; f.value = ""; add(k, v);
 });
@@ -431,73 +407,18 @@ let seen = today();                                   // roll over at midnight, 
 const roll = () => { if (seen !== today()) { seen = today(); if (at === seen) at = null; render(); } };
 setInterval(roll, 30000); document.addEventListener("visibilitychange", roll);
 
-// ---------- website version: a shared list in Firestore ----------
-// Access rules are in firestore.rules. This config is public by design; the rules and the code protect the list.
-const FIREBASE = { apiKey: "AIzaSyCzFLnlhI3wOSfjGleeUyFfO8XGTO8ZgUs", authDomain: "sorting-hat-5b319.firebaseapp.com", projectId: "sorting-hat-5b319", appId: "1:428042346159:web:78820e067ca39ac237fe5a" };
-const FB = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
-const CODE = /^[A-Za-z0-9]{24}$/, CODE_KEY = "grandmaCare.list";
-let code = null;
-function newCode() {
-  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-  return [...crypto.getRandomValues(new Uint8Array(24))].map(x => abc[x % abc.length]).join("");
-}
-const listLink = () => location.origin + location.pathname + "?list=" + code;
-function findCode() {                                 // the link wins; otherwise the list this phone used last
-  let c = new URLSearchParams(location.search).get("list");
-  if (!CODE.test(c || "")) try { c = localStorage.getItem(CODE_KEY); } catch {}
-  return CODE.test(c || "") ? c : null;
-}
-function keepCode() {                                 // stays in the address, so a Home Screen icon opens this list
-  try { localStorage.setItem(CODE_KEY, code); } catch {}
-  if (new URLSearchParams(location.search).get("list") !== code) window.history.replaceState(null, "", "?list=" + code + location.hash);
-}
-function openList(c) { code = c; keepCode(); render(); connect(); }
-async function openShared() {
-  const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(FB + m + ".js")));
-  const app = A.initializeApp(FIREBASE, "grandma-care"), auth = U.getAuth(app);
-  const fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
-  const emu = window.__careEmulator;                  // set only by tests
-  if (emu) { U.connectAuthEmulator(auth, emu.auth, { disableWarnings: true }); F.connectFirestoreEmulator(fs, "127.0.0.1", emu.firestore); }
-  await auth.authStateReady();
-  me = (auth.currentUser || (await U.signInAnonymously(auth)).user).uid;
-  const at = p => F.doc(fs, "careLists/" + code + "/" + p);
-  // Firestore keeps unsent changes on the phone and sends them later, so a write isn't waited for.
-  const write = (p, x) => { F.setDoc(at(p), x, { merge: true }).catch(() => notSaved(p.split("/")[0])); return Promise.resolve(); };
-  return {
-    doc: p => ({ path: p, update: x => write(p, x), set: x => write(p, x) }),
-    collection: c => ({ onSnapshot: (next, err) => F.onSnapshot(F.collection(fs, "careLists/" + code + "/" + c), { includeMetadataChanges: true }, next, err) })
-  };
-}
-
 // ---------- start ----------
-function start(kept) {
-  if (!hosted) {
-    // A Home Screen icon can remember the day it was made on; always launch on today.
-    if (location.hash && (navigator.standalone || matchMedia("(display-mode: standalone)").matches)) window.history.replaceState(null, "", location.pathname + location.search);
-    code = findCode(); if (code) keepCode();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
+async function start(kept) {
   route();
-  if (hosted || code) connect(kept);
-}
-async function connect(kept) {
   const slow = setTimeout(() => { if (!ready) paint($("main"), "<p>Still trying to reach the saved list. Check your connection.</p>"); }, 10000);
-  const fail = e => {
-    clearTimeout(slow);
-    problem = hosted ? "The saved list can't be opened right now. Make sure you're signed in to Claude, then open this page again."
-      : e?.code === "permission-denied" ? "This list can't be opened yet. The care list rules still need to be added in Firebase."
-      : "The saved list can't be reached right now. Check your connection, then open this page again.";
-    render();
-  };
-  const got = {}, seen = {};
-  try { db = hosted ? await window.claude?.use("db") : await openShared(); } catch (e) { return fail(e); }
+  const fail = () => { clearTimeout(slow); problem = "The saved list can't be opened right now. Make sure you're signed in to Claude, then open this page again."; render(); };
+  const got = {};
+  db = await window.claude?.use("db").catch(() => null);
   if (!db) return fail();
-  if (hosted) await Promise.race([whoAmI(), new Promise(r => setTimeout(r, 8000))]);
+  await Promise.race([whoAmI(), new Promise(r => setTimeout(r, 8000))]);
   for (const c of ["people", "sections", "items", "days"]) db.collection(c).onSnapshot(snap => {
-    take(c, snap); seen[c] = 1; if (!snap.metadata.fromCache) got[c] = 1;
-    const all = x => x.people && x.sections && x.items && x.days;
-    // Offline, the website can open from the phone's own copy, but never treats an unconfirmed empty list as real.
-    if (!ready && (all(got) || (!hosted && all(seen) && Object.keys(S.sections).length))) {
+    take(c, snap); if (!snap.metadata.fromCache) got[c] = 1;
+    if (!ready && got.people && got.sections && got.items && got.days) {
       ready = true; clearTimeout(slow);
       if (kept?.adding) { adding = kept.adding; render(); const f = $("add-" + adding); if (f) f.value = kept.draft || ""; }
     }
