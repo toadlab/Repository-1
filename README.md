@@ -121,4 +121,6 @@ A self-contained daily care checklist that runs in Claude, not on this site: htt
 
 Every check and uncheck is kept in the day's `log` with the time and person, and listed under **Show check mark history** at the bottom of that day.
 
+Each day also has **Notes for the day**: free-form notes, each with its author and time, kept in the day's `notes`. An open page looks for other people's changes about every 5 seconds, in case live updates are slow.
+
 `grandma-care/index.html` is the source for that page. Data is saved in the artifact's own database (collections `sections`, `items`, `days`, `people`), so the list syncs between devices and with family members it's shared with, who sign in with a Claude account.
