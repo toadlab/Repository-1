@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:23:12.352711+00:00",
+ "generated": "2026-12-27T14:31:38.737427+00:00",
  "feeds": [
   {
    "name": "Indiana Capital Chronicle",
@@ -118,8 +118,8 @@
   },
   {
    "name": "Reasons to be Cheerful",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 10
   },
   {
    "name": "Positive News",
@@ -156,6 +156,18 @@
    "category_hint": null,
    "summary": "Your homeowners insurance may not fully cover expensive Christmas gifts. Learn how to protect your new valuables and avoid costly coverage gaps.",
    "published": "2026-12-27T14:15:00+00:00"
+  },
+  {
+   "id": "663d7c884117",
+   "title": "Tracking the US warship spotted off Cuba",
+   "link": "https://www.aljazeera.com/news/2026/12/27/tracking-the-us-warship-spotted-off-cuba?traffic_source=rss",
+   "source": "Al Jazeera",
+   "circle_hint": "international",
+   "domain_feed": false,
+   "flourishing_feed": false,
+   "category_hint": null,
+   "summary": "On December 24 and 25, Al Jazeera tracked the USS Hershel 'Woody' Williams as it approached the Cuban coast.",
+   "published": "2026-12-27T14:02:39+00:00"
   },
   {
    "id": "c432fd0ca666",
@@ -130776,54 +130788,6 @@
    "category_hint": null,
    "summary": "The House approved bipartisan legislation easing restrictions on 403(b) savings plans, letting nonprofit and public-sector workers access investment options long available to 401(k) participants.",
    "published": "2026-11-12T14:33:26+00:00"
-  },
-  {
-   "id": "de0f331f73bd",
-   "title": "The Nvidia Affairs",
-   "link": "https://reason.com/2026/11/12/the-nvidia-affairs/",
-   "source": "Reason",
-   "circle_hint": "national",
-   "domain_feed": false,
-   "flourishing_feed": false,
-   "category_hint": null,
-   "summary": "Plus: Measles in New York, Democrats in Mississippi, and more...",
-   "published": "2026-11-12T14:30:06+00:00"
-  },
-  {
-   "id": "9c5241c171e5",
-   "title": "‘No war, no peace’: Can Iran break the deadlock with the US?",
-   "link": "https://www.aljazeera.com/news/2026/11/12/no-war-no-peace-can-iran-break-the-deadlock-with-the-us?traffic_source=rss",
-   "source": "Al Jazeera",
-   "circle_hint": "international",
-   "domain_feed": false,
-   "flourishing_feed": false,
-   "category_hint": null,
-   "summary": "Sustainable stalemate or slow-motion strangulation? The current 'equilibrium' is inherently unstable, experts say.",
-   "published": "2026-11-12T14:27:54+00:00"
-  },
-  {
-   "id": "9c42f03e496e",
-   "title": "Claiming the Standard Deduction? 11 Tax Breaks for Single Filers",
-   "link": "https://www.kiplinger.com/taxes/claiming-the-standard-deduction-tax-breaks-for-single-filers",
-   "source": "Kiplinger",
-   "circle_hint": "national",
-   "domain_feed": true,
-   "flourishing_feed": false,
-   "category_hint": null,
-   "summary": "If you're unmarried and filing your taxes, these tax credits and deductions could provide thousands in relief.",
-   "published": "2026-11-12T14:27:00+00:00"
-  },
-  {
-   "id": "efb9d7817b0d",
-   "title": "NAZA: how and where to watch the Guardian’s acclaimed Gaza documentary",
-   "link": "https://www.theguardian.com/global/2026/nov/12/naza-how-to-watch-guardian-acclaimed-gaza-documentary",
-   "source": "The Guardian World",
-   "circle_hint": "international",
-   "domain_feed": false,
-   "flourishing_feed": false,
-   "category_hint": null,
-   "summary": "Film features testimony from 24 Israeli officials involved in surveillance and remote killing of Palestinian civilians • NAZA is in cinemas worldwide and will screen for free on the Guardian’s website from early December. Sign up here to be the first to watch it Continue…",
-   "published": "2026-11-12T14:23:50+00:00"
   }
  ]
 }
