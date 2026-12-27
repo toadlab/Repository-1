@@ -7,9 +7,12 @@ self.addEventListener("activate", e => e.waitUntil(
 ));
 // Network first, cache as fallback, so updates show up when online.
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
+  // Only the app's own files, the Firebase library and the font. Never the live data connection.
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || !(u.origin === location.origin || /^(www|fonts)\.gstatic\.com$|^fonts\.googleapis\.com$/.test(u.hostname))) return;
+  const key = e.request.mode === "navigate" ? "./index.html" : e.request;
   e.respondWith(
-    fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
+    fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; })
+      .catch(() => caches.match(key).then(r => r || caches.match("./index.html")))
   );
 });

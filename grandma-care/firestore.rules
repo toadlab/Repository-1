@@ -1,0 +1,22 @@
+// Reference copy. The live rules are set in the Firebase console (project sorting-hat-5b319).
+// Only the careLists block is new: paste it next to the existing families block.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Grandma's care list. The long random code in the link is the key to a list.
+    match /careLists/{code}/{kind}/{id} {
+      function allowed() {
+        return request.auth != null
+          && code.matches('^[A-Za-z0-9]{24}$')
+          && kind in ['sections', 'items', 'days', 'people'];
+      }
+      allow read: if allowed();
+      allow create, update: if allowed()
+        && (kind != 'people' || id == request.auth.uid)
+        && request.resource.data.keys().hasOnly(
+             ['name', 'order', 'from', 'until', 'section', 'days', 'done', 'by', 'log']);
+    }
+
+  }
+}
