@@ -1,0 +1,39 @@
+{
+ "skill": "f578aba9.c0808bf0",
+ "harness": "1.1",
+ "name": "Care Plan",
+ "prompt": "An iPhone widget for my grandma's care list that clearly shows which tasks are planned at this time of day and at the next time of day, and makes it clear that they may or may not have been done. It opens the care list to see what is done. A nightly copy of the list keeps the plan up to date.",
+ "look": {
+  "level": 2,
+  "style": "Pill box day",
+  "idea": "What is planned now and what comes next",
+  "hero": "The pill box compartment of this time of day, with its lid",
+  "archetype": "tiles",
+  "palette": "pill box blue, white lid, as in the care list",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "asked",
+   "words": "nightly copy",
+   "cron": "CRON_TZ=America/New_York 46 2 * * *",
+   "when": "every night at about 3 AM Eastern",
+   "reads": [],
+   "most": {
+    "sections": 10,
+    "items": 40
+   }
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  }
+ ]
+}

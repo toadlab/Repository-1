@@ -1,0 +1,6 @@
+# Only the widget's source is kept here. data.json and the pictures hold private care items.
+*
+!.gitignore
+!widget.js
+!widget.json
+!task.txt
