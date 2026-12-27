@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grandma's care list</title>
-<meta name="claude:search" content="A daily care checklist for looking after Grandma. Add sections for parts of the day, add to-do items under each, and tick them off. Day, week and month views show which days were finished and what was left undone, and each check mark shows when it was made and by whom, with a history of every check and uncheck. Styled like a blue weekly pill organizer. Also: caregiver checklist, routine tracker, medication log.">
+<meta name="claude:search" content="A daily care checklist for looking after Grandma. Add sections for parts of the day, each with a time, add to-do items under each, and tick them off. Day, week and month views show which days were finished and what was left undone, and each check mark shows when it was made and by whom, with a history of every check and uncheck. Styled like a blue weekly pill organizer. Also: caregiver checklist, routine tracker, medication log.">
 <meta name="theme-color" content="#1f4fbf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Care list">
@@ -68,6 +68,8 @@ li.i{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .quiet{color:var(--soft);padding-block:10px}
 form.add{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
 form.add label{flex:1 0 100%;font-weight:700}
+input[type=time]{flex:1 1 130px;-webkit-appearance:none;appearance:none;min-width:120px;height:50px;border:2px solid var(--soft);border-radius:12px;background:var(--field);padding:0 14px;font-size:18px}
+.h h3 small{display:block;font-size:15px;font-weight:700;color:var(--soft)}.h .set{color:light-dark(#1f4fbf,#a9c4ff);font-weight:800;margin-left:-12px;display:block}
 input[type=text]{flex:1 1 180px;width:100%;height:50px;border:2px solid var(--soft);border-radius:12px;background:var(--field);padding:0 14px;font-size:18px}
 .go{background:var(--band);color:#fff;font-weight:800;padding:0 20px;min-height:50px}
 .plus{color:light-dark(#1f4fbf,#a9c4ff);font-weight:800;padding-left:4px}
@@ -116,7 +118,7 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 
 // ---------- data ----------
-// sections/{id}: name, order, from, until
+// sections/{id}: name, time ("HH:MM", or null), order, from, until
 // items/{id}:    section, name, order, from, until, days (weekday numbers, or null for every day)
 // days/{date}:   done: { itemId: time ticked, or 0 }, by: { itemId: person id },
 //                log: { entryId: { item, on, t, by } }, every check and uncheck, never edited
@@ -254,7 +256,7 @@ function tally(dates) {
 }
 function addForm(id, label, hint) {
   return `<form class="add" data-k="f" data-form="${id}"><label for="add-${id}">${label}</label>
-    <input type="text" id="add-${id}" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="${hint}"><button class="go">Add</button>
+    <input type="text" id="add-${id}" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="${hint}">${id === "section" ? '<label for="add-time" style="font-size:17px;font-weight:700">About what time?</label><input type="time" id="add-time">' : ""}<button class="go">Add</button>
     ${id === "section" ? "" : '<button type="button" data-act="stop">Done adding</button>'}</form>`;
 }
 function newSection(first) {
@@ -270,7 +272,7 @@ function dayMain(d) {
   const list = edit ? s.list : s.list.filter(x => x.items.length);
   if (!list.length) return `<p class="quiet">${d < t ? "There was nothing on the list this day." : "Nothing is planned for this day."}</p>`;
   return (d > t ? '<p class="quiet">This is what\'s coming up. You can tick things off once the day arrives.</p>' : "") +
-    list.map(x => `<section data-k="${x.id}" class="${s.kind}"><div class="h"><h3>${esc(x.name)}</h3>
+    list.map(x => `<section data-k="${x.id}" class="${s.kind}"><div class="h"><div><h3>${esc(x.name)}${x.time ? `<small>${clockTime(x.time)}</small>` : ""}</h3>${edit && !x.time ? `<button class="set" data-act="edit" data-c="sections" data-id="${x.id}">Set a time</button>` : ""}</div>
       ${x.items.length && d <= t ? `<span>${x.items.filter(i => i.at).length} of ${x.items.length}</span>` : ""}
       ${edit ? `<button class="more" data-act="edit" data-c="sections" data-id="${x.id}" aria-label="Change section ${esc(x.name)}">⋯</button>` : ""}</div>
       <ul>${x.items.map(i => `<li class="i" data-k="${i.id}"><button class="tick" role="checkbox" aria-checked="${!!i.at}" data-act="tick" data-id="${i.id}"${d > t ? " disabled" : ""}><b>${CHECK}</b><span>${esc(i.name)}${i.at ? `<small>${stamp(i, d)}</small>` : unticked(i, d)}</span></button>
@@ -334,10 +336,18 @@ function toast(msg, fn) {
 
 // ---------- changes ----------
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-function add(kind, name) {
+const late = t => t < "04:00" ? "9" + t : t;          // just after midnight still belongs to the end of the day
+function slot(time, id) {                             // where a section with this time goes among today's sections
+  const list = rows("sections").filter(x => x.id !== id && live(x, today())).sort(byOrder);
+  const n = time ? list.findIndex(x => x.time && late(x.time) > late(time)) : -1;
+  if (n < 0) return Math.max(Date.now(), (list.at(-1)?.order || 0) + 1);
+  return n ? (list[n - 1].order + list[n].order) / 2 : list[0].order - 1000;
+}
+const clockTime = t => { const [h, m] = t.split(":"); return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+function add(kind, name, time) {
   name = name.trim(); if (!name) return;
   const id = newId(), base = { name, order: Date.now(), from: today(), until: null };
-  if (kind === "section") { save("sections", id, base); adding = id; }
+  if (kind === "section") { save("sections", id, { ...base, time: time || null, order: slot(time) }); adding = id; }
   else save("items", id, { ...base, section: kind, days: null });
   render(); focusAdd();
 }
@@ -346,6 +356,7 @@ function drawDialog() {
   const { c, id, days } = dialog, x = S[c][id], item = c === "items";
   paint($("dlg"), `<form data-form="dialog"><h3 id="dlg-t">${item ? "Change this item" : "Change this section"}</h3>
     <label class="f" for="dlg-name">Name</label><input type="text" id="dlg-name" maxlength="120" autocomplete="off" value="${esc(x.name)}">
+    ${item ? "" : `<label class="f" for="dlg-time">About what time?</label><input type="time" id="dlg-time" style="width:100%" value="${esc(x.time || "")}">`}
     ${item ? `<p style="font-weight:700;margin:14px 0 4px">Which days?</p><div class="wk">${DAYS.map((n, i) => `<button type="button" data-act="wk" data-i="${i}" aria-label="${n}" aria-pressed="${days.includes(i)}">${n.slice(0, 2)}</button>`).join("")}</div>` : ""}
     <div class="acts"><button type="button" data-act="move" data-n="-1">Move up</button><button type="button" data-act="move" data-n="1">Move down</button></div>
     <div class="acts"><button type="button" class="bad" data-act="remove">Remove</button><button type="button" data-act="close">Cancel</button><button class="go">Save</button></div></form>`);
@@ -362,6 +373,10 @@ function saveDialog() {
       if (ticked) save("days", t, { done: { [nid]: ticked }, by: { [nid]: S.days[t].by?.[id] || null } });
       save("items", id, { until: t });
     } else save(c, id, { name, days: next });
+  } else if (c === "sections") {
+    const time = $("dlg-time").value || null;
+    if (time !== (x.time || null)) save(c, id, { name, time, ...(time && { order: slot(time, id) }) });
+    else if (name !== x.name) save(c, id, { name });
   } else if (name !== x.name) save(c, id, { name });
   $("dlg").close(); render();
 }
@@ -380,7 +395,7 @@ const act = {
   tick: b => { const d = at || today(), id = b.dataset.id; if (d > today()) return; toggle(d, id); render(); },
   add: b => { adding = b.dataset.id; render(); focusAdd(); },
   stop: () => { adding = null; render(); },
-  idea: b => add("section", b.dataset.name),
+  idea: b => { $("add-section").value = b.dataset.name; const t = $("add-time"); t.focus(); try { t.showPicker(); } catch {} },
   edit: b => { const { c, id } = b.dataset; dialog = { c, id, days: c === "items" ? [...(S.items[id].days || [0, 1, 2, 3, 4, 5, 6])] : null }; $("dlg").replaceChildren(); drawDialog(); $("dlg").showModal(); },
   history: () => { showLog = !showLog; render(); },
   name: () => {
@@ -400,7 +415,7 @@ document.addEventListener("submit", e => {
   e.preventDefault(); const k = e.target.dataset.form;
   if (k === "dialog") return saveDialog();
   if (k === "name") { const n = $("dlg-name").value.trim(); if (n) { save("people", me, { name: n }); $("dlg").close(); render(); } return; }
-  const f = e.target.querySelector("input"), v = f.value; f.value = ""; add(k, v);
+  const f = e.target.querySelector("input"), v = f.value, t = $("add-time"), time = k === "section" ? t.value : ""; if (!v.trim()) return f.focus(); f.value = ""; if (t) t.value = ""; add(k, v, time);
 });
 addEventListener("hashchange", route);
 let seen = today();                                   // roll over at midnight, or when the phone wakes up
@@ -420,13 +435,13 @@ async function start(kept) {
     take(c, snap); if (!snap.metadata.fromCache) got[c] = 1;
     if (!ready && got.people && got.sections && got.items && got.days) {
       ready = true; clearTimeout(slow);
-      if (kept?.adding) { adding = kept.adding; render(); const f = $("add-" + adding); if (f) f.value = kept.draft || ""; }
+      if (kept?.adding) { adding = kept.adding; render(); const f = $("add-" + adding); if (f) f.value = kept.draft || ""; if ($("add-time")) $("add-time").value = kept.time || ""; }
     }
     if (ready) render();
   }, fail);
 }
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ adding, draft: (adding && $("add-" + adding)?.value) || "" }));
+hot?.snapshot?.(() => ({ adding, draft: (adding && $("add-" + adding)?.value) || "", time: $("add-time")?.value || "" }));
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>

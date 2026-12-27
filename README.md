@@ -117,7 +117,7 @@ A third pass-the-phone app, published at `/white-elephant/`. Enter everyone's na
 
 ## Grandma's care list (`grandma-care/`)
 
-A self-contained daily care checklist that runs in Claude, not on this site: https://claude.ai/artifact/38VcgkTxxM6jbdV4ckY3KC. Add sections for parts of the day (Breakfast, 30 minutes before bed, and so on), then the to-do items under each. The **Day** view is the checklist, and the **Week** and **Month** views show which days were finished and what was missed; tap a day to open its full list. Past days can still be ticked, future days can't. An item can repeat on chosen weekdays only. Removing or rescheduling an item applies from today on, so earlier days keep the list they had.
+A self-contained daily care checklist that runs in Claude, not on this site: https://claude.ai/artifact/38VcgkTxxM6jbdV4ckY3KC. Add sections for parts of the day (Breakfast, 30 minutes before bed, and so on), each with an optional time that sets its place in the day, then the to-do items under each. The **Day** view is the checklist, and the **Week** and **Month** views show which days were finished and what was missed; tap a day to open its full list. Past days can still be ticked, future days can't. An item can repeat on chosen weekdays only. Removing or rescheduling an item applies from today on, so earlier days keep the list they had.
 
 Every check and uncheck is kept in the day's `log` with the time and person, and listed under **Show check mark history** at the bottom of that day.
 
