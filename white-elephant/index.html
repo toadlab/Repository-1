@@ -266,6 +266,7 @@
         <div style="font-size:13px;margin-top:6px;opacity:.7">${done} of ${n} numbered</div>
       </div>
       <div class="grid">${s.names.map((nm, i) => `<button class="name ${s.revealed[i] ? "done" : ""}" data-i="${i}">${esc(nm)}${s.revealed[i] ? `<small>#${s.nums[i]}</small>` : ""}</button>`).join("")}</div>
+      ${all ? "" : `<button class="btn ghost" id="rest" style="margin-top:18px">⚡ ${done ? `Deal the rest (${n - done} left)` : "Deal everyone's numbers now"}</button>`}
       ${done ? `
         <div class="finish"><div class="card">
           <h3>Turn order</h3>
@@ -285,6 +286,15 @@
     const t1 = app.querySelector("#trash"), t2 = app.querySelector("#trash2"), sv = app.querySelector("#save");
     if (t1) t1.onclick = del;
     if (t2) t2.onclick = del;
+    const rest = app.querySelector("#rest");
+    if (rest) rest.onclick = () => {
+      const left = s.names.filter((_, i) => !s.revealed[i]);
+      if (!confirm(`Give numbers to ${left.length === 1 ? left[0] : `all ${left.length} people`} who ${left.length === 1 ? "hasn't" : "haven't"} drawn yet? They'll show on the board and in the turn order.`)) return;
+      s.revealed = s.revealed.map(() => true); putSession(s);
+      buzz([40, 60, 120]); confetti(); render();
+      const order = app.querySelector(".finish");
+      if (order) order.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     if (sv) sv.onclick = () => {
       const t = prompt("Name for this saved game:", s.title);
       if (t === null) return;
