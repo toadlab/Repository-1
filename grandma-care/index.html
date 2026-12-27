@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandma's care list</title>
+<meta name="claude:search" content="A daily care checklist for looking after Grandma. Add sections for parts of the day, add to-do items under each, and tick them off. Day, week and month views show which days were finished and what was left undone. Styled like a blue weekly pill organizer. Also: caregiver checklist, routine tracker, medication log.">
+<meta name="theme-color" content="#1f4fbf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Care list">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0e1628);--ink:light-dark(#12234a,#eaf0ff);--soft:light-dark(#53618a,#a9b6d8);
+  --line:light-dark(#d5def2,#2a3858);--band:light-dark(#1f4fbf,#1a3b8c);--tray:light-dark(#8db4ff,#7ba0ec);--lid:light-dark(#c9dcff,#b9cffc);
+  --pill:#ffd12e;--on:#12234a;--miss:light-dark(#bd2f1c,#ff9c8a);--field:light-dark(#fff,#16213a);--tint:light-dark(#edf3ff,#18253f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:12px;padding:0 12px}
+:focus-visible{outline:3px solid var(--pill);outline-offset:2px}
+main :focus-visible,dialog :focus-visible{outline-color:light-dark(#1f4fbf,#ffd12e)}
+header{background:var(--band);color:#fff;padding-block:16px 24px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{font-size:18px;font-weight:800}
+.tabs{display:flex;background:#0003;border-radius:14px;padding:3px}
+.tabs button{padding:0 16px;font-weight:700}.tabs [aria-current]{background:#fff;color:#12234a}
+.nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin:14px 0 4px}
+.nav>button{font-size:30px;line-height:1;padding:0}
+h2{font-size:clamp(27px,6.4vw,40px);line-height:1.08;font-weight:800;text-wrap:balance}
+.say{text-align:center;font-size:18px;font-weight:700}
+.back{display:block;margin:0 auto;text-decoration:underline;text-underline-offset:3px}
+/* the pill organizer */
+.box{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--tray);border-radius:18px;padding:6px;margin-top:14px;box-shadow:0 5px 0 #0003}
+.box button{display:grid;grid-template-rows:auto 1fr;padding:0;border-radius:12px;overflow:hidden;background:#ffffff40;color:#12234a;min-height:92px}
+.box .l{background:var(--lid);font-weight:800;font-size:15px;line-height:1.2;padding:5px 0}
+.box .l small{display:block;font-size:13px;font-weight:700}
+.box .c{display:grid;place-items:center;padding:4px 0}
+.box .sel{outline:3px solid #fff;outline-offset:0;background:#ffffff90}
+.pill{display:grid;place-items:center;width:min(38px,88%);height:24px;border-radius:12px;background:var(--pill);box-shadow:inset 0 -4px 0 #c9940066}
+.pill svg{width:16px;height:16px}
+.n{font-weight:800;font-size:14px;line-height:1.1;background:#fff;border-radius:9px;padding:5px 6px;color:#a52412}.n.now{color:#12234a}
+.month button{min-height:66px;grid-template-rows:auto 1fr}.month .l{font-size:14px;padding:2px 0}.month .now .l{background:#fff}
+.dow{text-align:center;font-weight:800;font-size:14px;color:#12234a}
+.month .future{opacity:.8}
+main{padding-block:22px 110px}
+section{padding-bottom:26px}
+.h{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--line)}
+h3{font-size:22px;font-weight:800;line-height:1.2;padding-block:8px}
+.h span{color:var(--soft);font-size:15px;font-weight:700;margin-left:auto;white-space:nowrap}
+.more{flex:none;width:44px;padding:0;color:var(--soft);font-size:22px;font-weight:800;line-height:1}
+li.i{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.tick{flex:1;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 4px;min-height:60px;font-size:19px;border-radius:0}
+.tick b{flex:none;width:46px;height:28px;border-radius:14px;border:2.5px solid var(--soft);display:grid;place-items:center}
+.tick b svg{width:18px;visibility:hidden}
+.tick[aria-checked=true] b{background:var(--pill);border-color:var(--pill);color:var(--on)}.tick[aria-checked=true] b svg{visibility:visible}
+.tick[aria-checked=true] span{color:var(--soft)}
+.tick small{margin-left:auto;color:var(--soft);font-size:14px;white-space:nowrap}
+.tick:disabled{cursor:default;opacity:.75}.missed .tick[aria-checked=false] b{border-color:var(--miss)}
+.quiet{color:var(--soft);padding-block:10px}
+form.add{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+form.add label{flex:1 0 100%;font-weight:700}
+input[type=text]{flex:1 1 180px;width:100%;height:50px;border:2px solid var(--soft);border-radius:12px;background:var(--field);padding:0 14px;font-size:18px}
+.go{background:var(--band);color:#fff;font-weight:800;padding:0 20px;min-height:50px}
+.plus{color:light-dark(#1f4fbf,#a9c4ff);font-weight:800;padding-left:4px}
+.new{background:var(--tint);border-radius:18px;padding:18px}
+.new form.add{padding-top:4px}.new label{font-size:22px;font-weight:800;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{background:var(--bg);border:2px solid var(--line);font-weight:700}
+.big{width:100%;min-height:56px;border:2px dashed var(--soft);font-weight:800;font-size:18px}
+.d{display:grid;grid-template-columns:112px 1fr auto;gap:4px 14px;align-items:center;width:100%;text-align:left;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line)}
+.d strong{font-weight:800}.d strong small{display:block;font-size:14px;color:var(--soft);font-weight:700}
+.d .pill{width:42px;height:26px;color:var(--on)}.d em{font-style:normal;display:block}.d em b{font-weight:800}
+.bad{color:var(--miss);font-weight:800}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:#0a1430a0}
+dialog h3{padding-top:0}dialog label.f{font-weight:700;display:block;margin:8px 0 4px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk button{padding:0;border:2px solid var(--line);font-weight:800}.wk [aria-pressed=true]{background:var(--pill);color:var(--on);border-color:var(--pill)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .go{flex:1}.acts button:not(.go){border:2px solid var(--line);font-weight:700}
+.acts .bad{margin-right:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:8px;font-weight:700;min-height:52px}
+#toast button{text-decoration:underline;font-weight:800}
+@media(max-width:480px){.d{grid-template-columns:88px 1fr auto;gap:4px 10px}.tabs{flex:1}.tabs button{flex:1}h1{flex:1 0 100%}}
+@media(prefers-reduced-motion:no-preference){.tick b{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="w" id="head">
+  <div class="top"><h1>Grandma's care list</h1></div>
+</div></header>
+<main class="w" id="main"><p class="quiet">Opening the list…</p></main>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PILL = `<span class="pill">${CHECK}</span>`;
+
+// ---------- dates (always the local calendar day, as YYYY-MM-DD) ----------
+const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const shift = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const today = () => iso(new Date());
+const fmt = (s, o) => parse(s).toLocaleDateString("en-US", o);
+const weekOf = s => { const a = shift(s, -parse(s).getDay()); return Array.from({ length: 7 }, (_, i) => shift(a, i)); };
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+// ---------- data ----------
+// sections/{id}: name, order, from, until
+// items/{id}:    section, name, order, from, until, days (weekday numbers, or null for every day)
+// days/{date}:   done: { itemId: time ticked, or 0 }
+// Removing something sets `until`, so earlier days keep the list they really had.
+const S = { sections: {}, items: {}, days: {} };
+const KEY = "grandmaCare.v1";
+const hosted = !!window.claude || /claude/.test(location.hostname);
+let db = null, ready = false, problem = "";
+const queue = {};
+
+function save(coll, id, data) {                       // merges into the saved record
+  const old = S[coll][id];
+  S[coll] = { ...S[coll], [id]: { ...old, ...data, ...(data.done && { done: { ...old?.done, ...data.done } }) } };
+  if (!db) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast("This browser couldn't save that."); }
+    return;
+  }
+  const ref = db.doc(coll + "/" + id), full = S[coll][id];
+  const write = () => ref.update(data).catch(e => {
+    if (e?.code !== "invalid_argument") throw e;
+    return ref.set(full);                             // no record yet: create it
+  });
+  const again = () => write().catch(e => {
+    if (e?.code !== "unavailable") throw e;
+    return new Promise(r => setTimeout(r, 800 + Math.random() * 800)).then(write);
+  });
+  queue[ref.path] = (queue[ref.path] || Promise.resolve()).then(again).catch(() => {
+    toast("That change wasn't saved. Check your connection and try again.");
+    if (snaps[coll]) { take(coll, snaps[coll]); render(); }
+  });
+}
+const snaps = {};
+function take(coll, snap) { snaps[coll] = snap; S[coll] = Object.fromEntries(snap.docs.map(d => [d.id, d.data()])); }
+
+const live = (x, date) => x.from <= date && (!x.until || date < x.until);
+const byOrder = (a, b) => a.order - b.order || (a.id < b.id ? -1 : 1);
+const rows = coll => Object.entries(S[coll]).map(([id, x]) => ({ ...x, id }));
+function listFor(date) {
+  const dow = parse(date).getDay(), done = S.days[date]?.done || {};
+  return rows("sections").filter(s => live(s, date)).sort(byOrder).map(s => ({
+    ...s, all: rows("items").filter(i => i.section === s.id && live(i, date)).sort(byOrder)
+  })).map(s => ({ ...s, items: s.all.filter(i => !i.days || i.days.includes(dow)).map(i => ({ ...i, at: done[i.id] || 0 })) }));
+}
+function status(date) {
+  const list = listFor(date), items = list.flatMap(s => s.items), left = items.filter(i => !i.at).length, t = today();
+  return { list, total: items.length, left,
+    kind: date > t ? "future" : !items.length ? "none" : !left ? "done" : date === t ? "now" : "missed" };
+}
+
+// ---------- view state ----------
+let view = "day", at = null;                          // at === null means "today", even after midnight
+let adding = null, dialog = null;                     // adding: "section" or a section id
+function route() {
+  const m = location.hash.match(/^#(day|week|month)(?:-(\d{4}-\d\d-\d\d))?$/);
+  view = m?.[1] || "day"; at = m?.[2] && iso(parse(m[2])) === m[2] && m[2] !== today() ? m[2] : null;
+  adding = null; render(); scrollTo(0, 0);
+}
+function go(v, date) {
+  const h = "#" + v + (date && date !== today() ? "-" + date : "");
+  if (location.hash === h) route(); else location.hash = h;
+}
+function step(n) {
+  const c = at || today();
+  if (view === "day") return go("day", shift(c, n));
+  if (view === "week") return go("week", shift(c, 7 * n));
+  const d = parse(c); go("month", iso(new Date(d.getFullYear(), d.getMonth() + n, 1)));
+}
+
+// ---------- drawing ----------
+const mark = s => s.kind === "done" ? PILL : s.kind === "missed" || s.kind === "now" ? `<span class="n ${s.kind}">${s.left} left</span>` : "";
+const speak = (d, s) => fmt(d, { weekday: "long", month: "long", day: "numeric" }) + ", " +
+  ({ done: "all done", missed: s.left + " not done", now: "today, " + s.left + " left", none: "nothing on the list", future: "coming up" })[s.kind];
+function cell(d, month, sel) {
+  const s = status(d);
+  return `<button data-act="open" data-d="${d}" class="${s.kind}${sel ? " sel" : ""}${d === today() ? " now" : ""}"${sel ? ' aria-current="date"' : ""} aria-label="${speak(d, s)}">
+    <span class="l">${month ? parse(d).getDate() : DAYS[parse(d).getDay()].slice(0, 3) + "<small>" + parse(d).getDate() + "</small>"}</span><span class="c">${mark(s)}</span></button>`;
+}
+function undone(s) {
+  return s.list.map(x => ({ n: x.name, i: x.items.filter(i => !i.at) })).filter(x => x.i.length)
+    .map(x => `<em><b>${esc(x.n)}:</b> ${x.i.map(i => esc(i.name)).join(", ")}</em>`).join("");
+}
+function dayRow(d) {
+  const s = status(d), t = d === today();
+  const text = { done: "Everything done", none: "Nothing on the list", future: "Coming up" }[s.kind] || undone(s);
+  return `<button class="d" data-k="${d}" data-act="open" data-d="${d}"><strong>${t ? "Today" : fmt(d, { weekday: "long" })}<small>${fmt(d, { month: "short", day: "numeric" })}</small></strong>
+    <span class="${s.kind === "none" || s.kind === "future" ? "quiet" : ""}">${text}</span>${s.kind === "done" ? PILL : s.kind === "missed" ? `<span class="bad">${s.left} missed</span>` : s.kind === "now" ? `<b>${s.left} left</b>` : "<span></span>"}</button>`;
+}
+function tally(dates) {
+  const k = dates.map(d => status(d).kind), done = k.filter(x => x === "done").length, miss = k.filter(x => x === "missed").length;
+  if (!done && !miss) return k.includes("now") ? "Today is still in progress" : "Nothing recorded";
+  return [done && plural(done, "day") + " all done", miss && plural(miss, "day") + " with something missed"].filter(Boolean).join(", ");
+}
+function addForm(id, label, hint) {
+  return `<form class="add" data-k="f" data-form="${id}"><label for="add-${id}">${label}</label>
+    <input type="text" id="add-${id}" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="${hint}"><button class="go">Add</button>
+    ${id === "section" ? "" : '<button type="button" data-act="stop">Done adding</button>'}</form>`;
+}
+function newSection(first) {
+  const have = listFor(today()).map(s => s.name.toLowerCase());
+  const ideas = ["Breakfast", "Lunch", "Dinner", "30 minutes before bed"].filter(x => !have.includes(x.toLowerCase()));
+  return `<div class="new" data-k="new">${first ? '<p class="quiet" style="padding-top:0">Start with a part of the day. Next you\'ll add the things to do in it.</p>' : ""}
+    ${addForm("section", first ? "What's the first section?" : "What's the next section?", "Name it anything you like")}
+    <div class="chips">${ideas.map(x => `<button data-act="idea" data-name="${x}">${x}</button>`).join("")}${first ? "" : '<button data-act="stop">Not now</button>'}</div></div>`;
+}
+function dayMain(d) {
+  const s = status(d), t = today(), edit = d === t;
+  if (edit && !s.list.length) return newSection(true);
+  const list = edit ? s.list : s.list.filter(x => x.items.length);
+  if (!list.length) return `<p class="quiet">${d < t ? "There was nothing on the list this day." : "Nothing is planned for this day."}</p>`;
+  return (d > t ? '<p class="quiet">This is what\'s coming up. You can tick things off once the day arrives.</p>' : "") +
+    list.map(x => `<section data-k="${x.id}" class="${s.kind}"><div class="h"><h3>${esc(x.name)}</h3>
+      ${x.items.length && d <= t ? `<span>${x.items.filter(i => i.at).length} of ${x.items.length}</span>` : ""}
+      ${edit ? `<button class="more" data-act="edit" data-c="sections" data-id="${x.id}" aria-label="Change section ${esc(x.name)}">⋯</button>` : ""}</div>
+      <ul>${x.items.map(i => `<li class="i" data-k="${i.id}"><button class="tick" role="checkbox" aria-checked="${!!i.at}" data-act="tick" data-id="${i.id}"${d > t ? " disabled" : ""}><b>${CHECK}</b><span>${esc(i.name)}</span>${i.at ? `<small>${iso(new Date(i.at)) === d ? new Date(i.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Ticked later"}</small>` : ""}</button>
+        ${edit ? `<button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button>` : ""}</li>`).join("")}
+      ${edit ? x.all.filter(i => !x.items.some(j => j.id === i.id)).map(i => `<li class="i" data-k="${i.id}"><p class="quiet" style="flex:1;padding-left:4px">${esc(i.name)} (${i.days.map(n => DAYS[n].slice(0, 3)).join(", ")}, not today)</p><button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button></li>`).join("") : ""}</ul>
+      ${!edit ? "" : adding === x.id ? addForm(x.id, x.all.length ? "What else?" : "What needs doing at this time?", "For example, take pills") : `<button class="plus" data-k="p" data-act="add" data-id="${x.id}">+ Add to ${esc(x.name)}</button>`}</section>`).join("") +
+    (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>');
+}
+function render() {
+  const t = today(), d = at || t, month = d.slice(0, 7);
+  let title, say, box, body, back;
+  if (view === "day") {
+    const s = status(d);
+    title = (d === t ? "Today, " : fmt(d, { weekday: "long" }) + ", ") + fmt(d, { month: "long", day: "numeric", ...(d.slice(0, 4) !== t.slice(0, 4) && { year: "numeric" }) });
+    say = { done: "Everything is done", none: "", future: "" }[s.kind] ?? `${s.total - s.left} of ${s.total} done`;
+    box = `<div class="box">${weekOf(d).map(x => cell(x, false, x === d)).join("")}</div>`;
+    body = () => dayMain(d); back = d !== t;
+  } else if (view === "week") {
+    const w = weekOf(d);
+    title = w.includes(t) ? "This week" : `${fmt(w[0], { month: "short", day: "numeric" })} to ${fmt(w[6], { month: "short", day: "numeric" })}`;
+    say = tally(w); box = `<div class="box">${w.map(x => cell(x)).join("")}</div>`;
+    body = () => w.map(dayRow).join(""); back = !w.includes(t);
+  } else {
+    const p = parse(d), n = new Date(p.getFullYear(), p.getMonth() + 1, 0).getDate(), first = month + "-01";
+    const ds = Array.from({ length: n }, (_, i) => shift(first, i)), miss = ds.filter(x => status(x).kind === "missed").reverse();
+    title = fmt(first, { month: "long", year: "numeric" }); say = tally(ds);
+    box = `<div class="box month">${DAYS.map(x => `<span class="dow">${x.slice(0, 3)}</span>`).join("")}${"<span></span>".repeat(parse(first).getDay())}${ds.map(x => cell(x, true)).join("")}</div>`;
+    body = () => miss.length ? `<h3>Days with something missed</h3>${miss.map(dayRow).join("")}` : `<p class="quiet">${ds.some(x => status(x).kind === "done") ? "No finished day has anything missed this month." : "Days will fill in here as you tick things off."}</p>`;
+    back = month !== t.slice(0, 7);
+  }
+  const ok = ready && !problem;
+  paint($("head"), `<div class="top"><h1>Grandma's care list</h1><nav class="tabs" aria-label="View">${["day", "week", "month"].map(v => `<button data-act="view" data-v="${v}"${v === view ? ' aria-current="page"' : ""}>${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</nav></div>
+    <div class="nav"><button data-act="step" data-n="-1" aria-label="Previous ${view}">‹</button><h2>${title}</h2><button data-act="step" data-n="1" aria-label="Next ${view}">›</button></div>
+    <p class="say">${ok ? say : ""}</p>${back ? '<button class="back" data-act="now">Back to today</button>' : ""}${ok ? box : ""}`);
+  paint($("main"), problem ? `<p>${problem}</p>` : ready ? body() : '<p class="quiet">Opening the list…</p>');
+}
+// Patches the page in place, so a field being typed in keeps its focus and text.
+function paint(el, html) { const t = document.createElement("template"); t.innerHTML = html; morph(el, t.content); }
+function morph(a, b) {
+  const keyed = {}; for (const c of a.children) if (c.dataset.k) keyed[c.dataset.k] = c;
+  let cur = a.firstChild;
+  for (const n of [...b.childNodes]) {
+    const k = n.dataset?.k, m = k ? keyed[k] : cur && !cur.dataset?.k ? cur : null;
+    if (!m || m.nodeName !== n.nodeName) { a.insertBefore(n, cur); continue; }
+    if (m === cur) cur = cur.nextSibling; else a.insertBefore(m, cur);
+    if (n.nodeType !== 1) { if (m.nodeValue !== n.nodeValue) m.nodeValue = n.nodeValue; continue; }
+    for (const x of [...m.attributes]) if (!n.hasAttribute(x.name)) m.removeAttribute(x.name);
+    for (const x of n.attributes) if (m.getAttribute(x.name) !== x.value) m.setAttribute(x.name, x.value);
+    morph(m, n);
+  }
+  while (cur) { const x = cur.nextSibling; cur.remove(); cur = x; }
+}
+let toastTimer, undo;
+function toast(msg, fn) {
+  undo = fn; const el = $("toast"); el.hidden = false;
+  el.innerHTML = `<span>${esc(msg)}</span>${fn ? '<button data-act="undo">Undo</button>' : "<span></span>"}`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, fn ? 8000 : 5000);
+}
+
+// ---------- changes ----------
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function add(kind, name) {
+  name = name.trim(); if (!name) return;
+  const id = newId(), base = { name, order: Date.now(), from: today(), until: null };
+  if (kind === "section") { save("sections", id, base); adding = id; }
+  else save("items", id, { ...base, section: kind, days: null });
+  render(); focusAdd();
+}
+function focusAdd() { const f = adding && $("add-" + adding); if (f) { f.focus(); f.closest("form").scrollIntoView({ block: "nearest" }); } }
+function drawDialog() {
+  const { c, id, days } = dialog, x = S[c][id], item = c === "items";
+  paint($("dlg"), `<form data-form="dialog"><h3 id="dlg-t">${item ? "Change this item" : "Change this section"}</h3>
+    <label class="f" for="dlg-name">Name</label><input type="text" id="dlg-name" maxlength="120" autocomplete="off" value="${esc(x.name)}">
+    ${item ? `<p style="font-weight:700;margin:14px 0 4px">Which days?</p><div class="wk">${DAYS.map((n, i) => `<button type="button" data-act="wk" data-i="${i}" aria-label="${n}" aria-pressed="${days.includes(i)}">${n.slice(0, 2)}</button>`).join("")}</div>` : ""}
+    <div class="acts"><button type="button" data-act="move" data-n="-1">Move up</button><button type="button" data-act="move" data-n="1">Move down</button></div>
+    <div class="acts"><button type="button" class="bad" data-act="remove">Remove</button><button type="button" data-act="close">Cancel</button><button class="go">Save</button></div></form>`);
+}
+function saveDialog() {
+  const { c, id, days } = dialog, x = S[c][id], name = $("dlg-name").value.trim(), t = today();
+  if (!name) return $("dlg-name").focus();
+  if (c === "items" && !days.length) return toast("Pick at least one day.");
+  const next = days?.length === 7 ? null : days && [...days].sort();
+  if (c === "items" && JSON.stringify(next) !== JSON.stringify(x.days)) {
+    if (x.from < t) {                                 // new schedule starts today; past days keep the old one
+      const nid = newId(), ticked = S.days[t]?.done?.[id];
+      save("items", nid, { ...x, name, days: next, from: t, until: null });
+      if (ticked) save("days", t, { done: { [nid]: ticked } });
+      save("items", id, { until: t });
+    } else save(c, id, { name, days: next });
+  } else if (name !== x.name) save(c, id, { name });
+  $("dlg").close(); render();
+}
+function move(n) {
+  const { c, id } = dialog, t = today(), x = S[c][id];
+  const sibs = rows(c).filter(y => live(y, t) && y.section === x.section).sort(byOrder), i = sibs.findIndex(y => y.id === id), o = sibs[i + n];
+  if (!o) return toast(n < 0 ? "Already at the top." : "Already at the bottom.");
+  save(c, id, { order: o.order }); save(c, o.id, { order: x.order === o.order ? x.order - n : x.order });
+  render();
+}
+const act = {
+  view: b => go(b.dataset.v, at),
+  step: b => step(+b.dataset.n),
+  now: () => go(view),
+  open: b => go("day", b.dataset.d),
+  tick: b => { const d = at || today(), id = b.dataset.id; if (d > today()) return; save("days", d, { done: { [id]: S.days[d]?.done?.[id] ? 0 : Date.now() } }); render(); },
+  add: b => { adding = b.dataset.id; render(); focusAdd(); },
+  stop: () => { adding = null; render(); },
+  idea: b => add("section", b.dataset.name),
+  edit: b => { const { c, id } = b.dataset; dialog = { c, id, days: c === "items" ? [...(S.items[id].days || [0, 1, 2, 3, 4, 5, 6])] : null }; $("dlg").replaceChildren(); drawDialog(); $("dlg").showModal(); },
+  wk: b => { const i = +b.dataset.i, d = dialog.days; dialog.days = d.includes(i) ? d.filter(x => x !== i) : [...d, i]; drawDialog(); },
+  move: b => move(+b.dataset.n),
+  remove: () => { const { c, id } = dialog, n = S[c][id].name; save(c, id, { until: today() }); $("dlg").close(); render(); toast(`Removed ${n}. Past days keep it.`, () => save(c, id, { until: null })); },
+  close: () => $("dlg").close(),
+  undo: () => { undo?.(); $("toast").hidden = true; render(); }
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) act[b.dataset.act](b); });
+document.addEventListener("submit", e => {
+  e.preventDefault(); const k = e.target.dataset.form;
+  if (k === "dialog") return saveDialog();
+  const f = e.target.querySelector("input"), v = f.value; f.value = ""; add(k, v);
+});
+addEventListener("hashchange", route);
+let seen = today();                                   // roll over at midnight, or when the phone wakes up
+const roll = () => { if (seen !== today()) { seen = today(); if (at === seen) at = null; render(); } };
+setInterval(roll, 30000); document.addEventListener("visibilitychange", roll);
+
+// ---------- start ----------
+async function start(kept) {
+  route();
+  if (!hosted) {
+    try { Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch {}
+    ready = true; render();
+    addEventListener("storage", e => { if (e.key === KEY && e.newValue) { Object.assign(S, JSON.parse(e.newValue)); render(); } });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    return;
+  }
+  const slow = setTimeout(() => { if (!ready) paint($("main"), "<p>Still trying to reach the saved list. Check your connection.</p>"); }, 10000);
+  const fail = () => { clearTimeout(slow); problem = "The saved list can't be opened right now. Make sure you're signed in to Claude, then open this page again."; render(); };
+  const got = {};
+  db = await window.claude?.use("db").catch(() => null);
+  if (!db) return fail();
+  for (const c of ["sections", "items", "days"]) db.collection(c).onSnapshot(snap => {
+    take(c, snap); if (!snap.metadata.fromCache) got[c] = 1;
+    if (!ready && got.sections && got.items && got.days) {
+      ready = true; clearTimeout(slow);
+      if (kept?.adding) { adding = kept.adding; render(); const f = $("add-" + adding); if (f) f.value = kept.draft || ""; }
+    }
+    if (ready) render();
+  }, fail);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ adding, draft: (adding && $("add-" + adding)?.value) || "" }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -114,3 +114,9 @@ A copy of the Secret Santa draw, rethemed for the fourth week of Advent around J
 ## White Elephant (`white-elephant/`)
 
 A third pass-the-phone app, published at `/white-elephant/`. Enter everyone's names and tap **Deal the numbers**. Each person taps their own name to get a turn number from 1 to n (each number used once, dealt at random up front). Numbers aren't secret: drawn names show their number on the board, and a **Turn order** list builds as people draw, ready to read out. A **Deal the rest** button gives everyone who hasn't drawn their number at once. Games stay on the phone and can be saved or deleted.
+
+## Grandma's care list (`grandma-care/`)
+
+A self-contained daily care checklist, published at `/grandma-care/`. Add sections for parts of the day (Breakfast, 30 minutes before bed, and so on), then the to-do items under each. The **Day** view is the checklist, and the **Week** and **Month** views show which days were finished and what was missed; tap a day to open its full list. Past days can still be ticked, future days can't. An item can repeat on chosen weekdays only. Removing or rescheduling an item applies from today on, so earlier days keep the list they had.
+
+The same `index.html` runs in two places with separate data. Opened as a Claude artifact, it saves to the artifact's database (collections `sections`, `items`, `days`), so it syncs between devices and with anyone it's shared with. Opened from this site, it saves only in that browser (`grandmaCare.v1` in localStorage) and works offline.
