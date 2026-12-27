@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grandma's care list</title>
-<meta name="claude:search" content="A daily care checklist for looking after Grandma. Add sections for parts of the day, add to-do items under each, and tick them off. Day, week and month views show which days were finished and what was left undone. Styled like a blue weekly pill organizer. Also: caregiver checklist, routine tracker, medication log.">
+<meta name="claude:search" content="A daily care checklist for looking after Grandma. Add sections for parts of the day, add to-do items under each, and tick them off. Day, week and month views show which days were finished and what was left undone, and each check mark shows when it was made and by whom. Styled like a blue weekly pill organizer. Also: caregiver checklist, routine tracker, medication log.">
 <meta name="theme-color" content="#1f4fbf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Care list">
@@ -62,7 +62,8 @@ li.i{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .tick b svg{width:18px;visibility:hidden}
 .tick[aria-checked=true] b{background:var(--pill);border-color:var(--pill);color:var(--on)}.tick[aria-checked=true] b svg{visibility:visible}
 .tick[aria-checked=true] span{color:var(--soft)}
-.tick small{margin-left:auto;color:var(--soft);font-size:14px;white-space:nowrap}
+.tick small{display:block;color:var(--soft);font-size:15px;line-height:1.3}
+.me{color:var(--soft);padding-top:18px}.me button{text-decoration:underline;font-weight:700;padding:0 6px}
 .tick:disabled{cursor:default;opacity:.75}.missed .tick[aria-checked=false] b{border-color:var(--miss)}
 .quiet{color:var(--soft);padding-block:10px}
 form.add{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
@@ -117,9 +118,10 @@ const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
 // ---------- data ----------
 // sections/{id}: name, order, from, until
 // items/{id}:    section, name, order, from, until, days (weekday numbers, or null for every day)
-// days/{date}:   done: { itemId: time ticked, or 0 }
+// days/{date}:   done: { itemId: time ticked, or 0 }, by: { itemId: person id }
+// people/{id}:   name (what that person chose to be called; otherwise their Claude name is used)
 // Removing something sets `until`, so earlier days keep the list they really had.
-const S = { sections: {}, items: {}, days: {} };
+const S = { sections: {}, items: {}, days: {}, people: {} };
 const KEY = "grandmaCare.v1";
 const hosted = !!window.claude || /claude/.test(location.hostname);
 let db = null, ready = false, problem = "";
@@ -127,7 +129,7 @@ const queue = {};
 
 function save(coll, id, data) {                       // merges into the saved record
   const old = S[coll][id];
-  S[coll] = { ...S[coll], [id]: { ...old, ...data, ...(data.done && { done: { ...old?.done, ...data.done } }) } };
+  S[coll] = { ...S[coll], [id]: { ...old, ...data, ...(data.done && { done: { ...old?.done, ...data.done }, by: { ...old?.by, ...data.by } }) } };
   if (!db) {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast("This browser couldn't save that."); }
     return;
@@ -153,15 +155,40 @@ const live = (x, date) => x.from <= date && (!x.until || date < x.until);
 const byOrder = (a, b) => a.order - b.order || (a.id < b.id ? -1 : 1);
 const rows = coll => Object.entries(S[coll]).map(([id, x]) => ({ ...x, id }));
 function listFor(date) {
-  const dow = parse(date).getDay(), done = S.days[date]?.done || {};
+  const dow = parse(date).getDay(), done = S.days[date]?.done || {}, by = S.days[date]?.by || {};
   return rows("sections").filter(s => live(s, date)).sort(byOrder).map(s => ({
     ...s, all: rows("items").filter(i => i.section === s.id && live(i, date)).sort(byOrder)
-  })).map(s => ({ ...s, items: s.all.filter(i => !i.days || i.days.includes(dow)).map(i => ({ ...i, at: done[i.id] || 0 })) }));
+  })).map(s => ({ ...s, items: s.all.filter(i => !i.days || i.days.includes(dow)).map(i => ({ ...i, at: done[i.id] || 0, by: by[i.id] })) }));
 }
 function status(date) {
   const list = listFor(date), items = list.flatMap(s => s.items), left = items.filter(i => !i.at).length, t = today();
   return { list, total: items.length, left,
     kind: date > t ? "future" : !items.length ? "none" : !left ? "done" : date === t ? "now" : "missed" };
+}
+
+// ---------- who ticked it ----------
+let user = null, me = null;                           // me: this person's id, only when the list is shared online
+const names = {};                                     // id -> first name from Claude, looked up on every render
+async function whoAmI() {
+  user = await window.claude?.use("user").catch(() => null);
+  me = await user?.id() || null;
+  if (me) return;
+  try { me = localStorage.getItem("grandmaCare.device"); } catch {}
+  me ||= "device-" + newId();                         // no Claude identity here: tell people apart by device
+  try { localStorage.setItem("grandmaCare.device", me); } catch {}
+}
+const nameOf = id => S.people[id]?.name || names[id] || "";
+function lookUp(ids) {
+  ids = [...new Set(ids)].filter(id => id && !id.startsWith("device-"));
+  if (user && ids.length) user.profiles(ids).then(ps => {
+    let fresh = false;
+    for (const id of ids) { const n = (ps[id]?.name || "").trim().split(/\s+/)[0]; if (n && n !== names[id]) { names[id] = n; fresh = true; } }
+    if (fresh) render();
+  });
+}
+function stamp(i, d) {
+  const t = new Date(i.at), when = iso(t) === d ? t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Ticked later";
+  return when + (i.by ? ", " + esc(nameOf(i.by) || "Someone") : "");
 }
 
 // ---------- view state ----------
@@ -228,11 +255,12 @@ function dayMain(d) {
     list.map(x => `<section data-k="${x.id}" class="${s.kind}"><div class="h"><h3>${esc(x.name)}</h3>
       ${x.items.length && d <= t ? `<span>${x.items.filter(i => i.at).length} of ${x.items.length}</span>` : ""}
       ${edit ? `<button class="more" data-act="edit" data-c="sections" data-id="${x.id}" aria-label="Change section ${esc(x.name)}">⋯</button>` : ""}</div>
-      <ul>${x.items.map(i => `<li class="i" data-k="${i.id}"><button class="tick" role="checkbox" aria-checked="${!!i.at}" data-act="tick" data-id="${i.id}"${d > t ? " disabled" : ""}><b>${CHECK}</b><span>${esc(i.name)}</span>${i.at ? `<small>${iso(new Date(i.at)) === d ? new Date(i.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Ticked later"}</small>` : ""}</button>
+      <ul>${x.items.map(i => `<li class="i" data-k="${i.id}"><button class="tick" role="checkbox" aria-checked="${!!i.at}" data-act="tick" data-id="${i.id}"${d > t ? " disabled" : ""}><b>${CHECK}</b><span>${esc(i.name)}${i.at ? `<small>${stamp(i, d)}</small>` : ""}</span></button>
         ${edit ? `<button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button>` : ""}</li>`).join("")}
       ${edit ? x.all.filter(i => !x.items.some(j => j.id === i.id)).map(i => `<li class="i" data-k="${i.id}"><p class="quiet" style="flex:1;padding-left:4px">${esc(i.name)} (${i.days.map(n => DAYS[n].slice(0, 3)).join(", ")}, not today)</p><button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button></li>`).join("") : ""}</ul>
       ${!edit ? "" : adding === x.id ? addForm(x.id, x.all.length ? "What else?" : "What needs doing at this time?", "For example, take pills") : `<button class="plus" data-k="p" data-act="add" data-id="${x.id}">+ Add to ${esc(x.name)}</button>`}</section>`).join("") +
-    (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>');
+    (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>') +
+    (me && d <= t ? `<p class="me" data-k="me">${nameOf(me) ? `Your check marks show as <b>${esc(nameOf(me))}</b>.` : "Add your name so others can see what you checked off."}<button data-act="name">${nameOf(me) ? "Change" : "Add your name"}</button></p>` : "");
 }
 function render() {
   const t = today(), d = at || t, month = d.slice(0, 7);
@@ -256,6 +284,7 @@ function render() {
     body = () => miss.length ? `<h3>Days with something missed</h3>${miss.map(dayRow).join("")}` : `<p class="quiet">${ds.some(x => status(x).kind === "done") ? "No finished day has anything missed this month." : "Days will fill in here as you tick things off."}</p>`;
     back = month !== t.slice(0, 7);
   }
+  if (view === "day") lookUp([me, ...Object.values(S.days[d]?.by || {})]);
   const ok = ready && !problem;
   paint($("head"), `<div class="top"><h1>Grandma's care list</h1><nav class="tabs" aria-label="View">${["day", "week", "month"].map(v => `<button data-act="view" data-v="${v}"${v === view ? ' aria-current="page"' : ""}>${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</nav></div>
     <div class="nav"><button data-act="step" data-n="-1" aria-label="Previous ${view}">‹</button><h2>${title}</h2><button data-act="step" data-n="1" aria-label="Next ${view}">›</button></div>
@@ -312,7 +341,7 @@ function saveDialog() {
     if (x.from < t) {                                 // new schedule starts today; past days keep the old one
       const nid = newId(), ticked = S.days[t]?.done?.[id];
       save("items", nid, { ...x, name, days: next, from: t, until: null });
-      if (ticked) save("days", t, { done: { [nid]: ticked } });
+      if (ticked) save("days", t, { done: { [nid]: ticked }, by: { [nid]: S.days[t].by?.[id] || null } });
       save("items", id, { until: t });
     } else save(c, id, { name, days: next });
   } else if (name !== x.name) save(c, id, { name });
@@ -330,11 +359,17 @@ const act = {
   step: b => step(+b.dataset.n),
   now: () => go(view),
   open: b => go("day", b.dataset.d),
-  tick: b => { const d = at || today(), id = b.dataset.id; if (d > today()) return; save("days", d, { done: { [id]: S.days[d]?.done?.[id] ? 0 : Date.now() } }); render(); },
+  tick: b => { const d = at || today(), id = b.dataset.id; if (d > today()) return; const on = !S.days[d]?.done?.[id]; save("days", d, { done: { [id]: on ? Date.now() : 0 }, by: { [id]: on ? me : null } }); render(); },
   add: b => { adding = b.dataset.id; render(); focusAdd(); },
   stop: () => { adding = null; render(); },
   idea: b => add("section", b.dataset.name),
   edit: b => { const { c, id } = b.dataset; dialog = { c, id, days: c === "items" ? [...(S.items[id].days || [0, 1, 2, 3, 4, 5, 6])] : null }; $("dlg").replaceChildren(); drawDialog(); $("dlg").showModal(); },
+  name: () => {
+    $("dlg").replaceChildren();
+    paint($("dlg"), `<form data-form="name"><h3 id="dlg-t">Your name on check marks</h3><label class="f" for="dlg-name">Everyone on this list will see it</label>
+      <input type="text" id="dlg-name" maxlength="30" autocomplete="off" value="${esc(nameOf(me))}"><div class="acts"><button type="button" data-act="close">Cancel</button><button class="go">Save</button></div></form>`);
+    $("dlg").showModal();
+  },
   wk: b => { const i = +b.dataset.i, d = dialog.days; dialog.days = d.includes(i) ? d.filter(x => x !== i) : [...d, i]; drawDialog(); },
   move: b => move(+b.dataset.n),
   remove: () => { const { c, id } = dialog, n = S[c][id].name; save(c, id, { until: today() }); $("dlg").close(); render(); toast(`Removed ${n}. Past days keep it.`, () => save(c, id, { until: null })); },
@@ -345,6 +380,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-act]
 document.addEventListener("submit", e => {
   e.preventDefault(); const k = e.target.dataset.form;
   if (k === "dialog") return saveDialog();
+  if (k === "name") { const n = $("dlg-name").value.trim(); if (n) { save("people", me, { name: n }); $("dlg").close(); render(); } return; }
   const f = e.target.querySelector("input"), v = f.value; f.value = ""; add(k, v);
 });
 addEventListener("hashchange", route);
@@ -367,6 +403,8 @@ async function start(kept) {
   const got = {};
   db = await window.claude?.use("db").catch(() => null);
   if (!db) return fail();
+  await Promise.race([whoAmI(), new Promise(r => setTimeout(r, 8000))]);
+  db.collection("people").onSnapshot(snap => { take("people", snap); if (ready) render(); }, () => {});
   for (const c of ["sections", "items", "days"]) db.collection(c).onSnapshot(snap => {
     take(c, snap); if (!snap.metadata.fromCache) got[c] = 1;
     if (!ready && got.sections && got.items && got.days) {
