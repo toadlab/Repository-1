@@ -1775,38 +1775,6 @@
   "exclusion": "did not clear the international bar",
   "persistent": false
  },
- "91b895205ebc": {
-  "story_key": "many-winters-must-palestinians-gaza",
-  "durability": 2,
-  "circle": "international",
-  "domain": 0,
-  "flourishing": 0,
-  "emergency": false,
-  "new_development": true,
-  "reason": "Keyword estimate (no Claude API key configured).",
-  "scored_by": "heuristic",
-  "composite": 2.0,
-  "bar": 9.0,
-  "decision": "exclude",
-  "exclusion": "low durability",
-  "persistent": false
- },
- "ebf916d667ef": {
-  "story_key": "house-passes-bill-reform-403",
-  "durability": 7,
-  "circle": "national",
-  "domain": 10,
-  "flourishing": 0,
-  "emergency": false,
-  "new_development": true,
-  "reason": "Keyword estimate (no Claude API key configured).",
-  "scored_by": "heuristic",
-  "composite": 10.5,
-  "bar": 8.0,
-  "decision": "include",
-  "exclusion": null,
-  "persistent": false
- },
  "79bed9046316": {
   "story_key": "two-men-found-guilty-helping",
   "durability": 4,
@@ -174189,6 +174157,38 @@
   "bar": 9.0,
   "decision": "exclude",
   "exclusion": "did not clear the international bar",
+  "persistent": false
+ },
+ "eb0486088e42": {
+  "story_key": "oregon-police-confirm-there-video",
+  "durability": 2,
+  "circle": "international",
+  "domain": 0,
+  "flourishing": 0,
+  "emergency": false,
+  "new_development": true,
+  "reason": "Keyword estimate (no Claude API key configured).",
+  "scored_by": "heuristic",
+  "composite": 2.0,
+  "bar": 9.0,
+  "decision": "exclude",
+  "exclusion": "low durability",
+  "persistent": false
+ },
+ "07a3c4f0124e": {
+  "story_key": "10-tax-friendly-states-retirees",
+  "durability": 4,
+  "circle": "national",
+  "domain": 10,
+  "flourishing": 0,
+  "emergency": false,
+  "new_development": true,
+  "reason": "Keyword estimate (no Claude API key configured).",
+  "scored_by": "heuristic",
+  "composite": 7.5,
+  "bar": 8.0,
+  "decision": "borderline",
+  "exclusion": "did not clear the national bar",
   "persistent": false
  }
 }
