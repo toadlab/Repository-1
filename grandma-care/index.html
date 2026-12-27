@@ -21,7 +21,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:12px;padding:0 12px}
 :focus-visible{outline:3px solid var(--pill);outline-offset:2px}
 main :focus-visible,dialog :focus-visible{outline-color:light-dark(#1f4fbf,#ffd12e)}
@@ -65,6 +65,9 @@ li.i{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .log{padding-top:22px}.log li{border-bottom:1px solid var(--line);padding:10px 4px}.log small{display:block;color:var(--soft);font-size:15px}.tick .off{color:var(--miss)}
 .me{color:var(--soft);padding-top:18px}.me button{text-decoration:underline;font-weight:700;padding:0 6px}
 .tick:disabled{cursor:default;opacity:.75}.missed .tick[aria-checked=false] b{border-color:var(--miss)}
+textarea{width:100%;min-height:104px;max-height:60vh;field-sizing:content;resize:vertical;border:2px solid var(--soft);border-radius:12px;background:var(--field);padding:12px 14px;font-size:18px;display:block}
+.notes{padding-top:26px}.notes li{display:flex;align-items:flex-start;border-bottom:1px solid var(--line)}.notes li p{flex:1;padding:12px 4px;font-size:19px;white-space:pre-wrap}.notes li small{display:block;color:var(--soft);font-size:15px}
+.notes form .go{margin-left:auto}.d .nt{color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .quiet{color:var(--soft);padding-block:10px}
 form.add{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
 form.add label{flex:1 0 100%;font-weight:700}
@@ -128,10 +131,11 @@ const S = { sections: {}, items: {}, days: {}, people: {} };
 // Runs as a Claude artifact and saves to the artifact's database.
 let db = null, ready = false, problem = "";
 const queue = {};
+let saving = 0, edits = 0;                           // changes on their way, and how many were ever made
 
 function save(coll, id, data) {                       // merges into the saved record
   const old = S[coll][id];
-  S[coll] = { ...S[coll], [id]: { ...old, ...data, ...(data.done && { done: { ...old?.done, ...data.done }, by: { ...old?.by, ...data.by }, log: { ...old?.log, ...data.log } }) } };
+  S[coll] = { ...S[coll], [id]: { ...old, ...data, ...(data.notes && { notes: { ...old?.notes, ...data.notes } }), ...(data.done && { done: { ...old?.done, ...data.done }, by: { ...old?.by, ...data.by }, log: { ...old?.log, ...data.log } }) } };
   const ref = db.doc(coll + "/" + id), full = S[coll][id];
   const write = () => ref.update(data).catch(e => {
     if (e?.code !== "invalid_argument") throw e;
@@ -141,7 +145,8 @@ function save(coll, id, data) {                       // merges into the saved r
     if (e?.code !== "unavailable") throw e;
     return new Promise(r => setTimeout(r, 800 + Math.random() * 800)).then(write);
   });
-  queue[ref.path] = (queue[ref.path] || Promise.resolve()).then(again).catch(() => notSaved(coll));
+  saving++; edits++;
+  return queue[ref.path] = (queue[ref.path] || Promise.resolve()).then(again).then(() => true, () => { notSaved(coll); return false; }).finally(() => { saving--; });
 }
 function notSaved(coll) {
   toast("That change wasn't saved. Check your connection and try again.");
@@ -206,6 +211,22 @@ function historyList(d) {
   return `<div class="log" data-k="log"><button class="plus" data-act="history" aria-expanded="${showLog}">${showLog ? "Hide" : "Show"} check mark history (${log.length})</button>
     ${showLog ? `<ul>${log.map(e => `<li>${esc(S.items[e.item]?.name || "Removed item")}<small>${e.on ? "Checked off" : '<b class="bad">Unchecked</b>'} ${clock(e.t, d)}${who(e.by)}</small></li>`).join("")}</ul>` : ""}</div>`;
 }
+// Free-form notes on a day. days/{date}.notes: { id: { text, by, t, edited, gone } }
+let drafts = {};                                      // date -> a note being written, kept while looking at other days
+const notesFor = d => Object.entries(S.days[d]?.notes || {}).map(([id, x]) => ({ ...x, id })).filter(x => !x.gone).sort((a, b) => a.t - b.t);
+function noteList(d) {
+  return `<section class="notes" data-k="notes-${d}"><div class="h"><h3>Notes for the day</h3></div>
+    <ul>${notesFor(d).map(n => `<li data-k="${n.id}"><p>${esc(n.text)}<small>${clock(n.t, d)}${who(n.by)}${n.edited ? ", edited" : ""}</small></p><button class="more" data-act="note" data-id="${n.id}" aria-label="Change this note">⋯</button></li>`).join("")}</ul>
+    <form class="add" data-form="note"><label for="note">Add a note</label><textarea id="note" rows="3" maxlength="4000" placeholder="Anything you noticed, or that others should know">${esc(drafts[d] || "")}</textarea><button class="go">Save note</button></form></section>`;
+}
+const notePeek = d => { const n = notesFor(d); return n.length ? `<em class="nt"><b>${n.length > 1 ? n.length + " notes" : "Note"}:</b> ${n.map(x => esc(x.text)).join(" / ")}</em>` : ""; };
+function saveNote(d, id, note) {
+  save("days", d, { notes: { [id]: note } }).then(ok => {
+    if (ok || note.gone || drafts[d]) return;         // not saved: give the words back
+    drafts[d] = note.text; if ((at || today()) === d && $("note") && !$("note").value) $("note").value = note.text;
+  });
+  render();
+}
 function stamp(i, d) {
   const t = new Date(i.at), when = iso(t) === d ? t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Ticked later";
   return when + (i.by ? ", " + esc(nameOf(i.by) || "Someone") : "");
@@ -247,7 +268,7 @@ function dayRow(d) {
   const s = status(d), t = d === today();
   const text = { done: "Everything done", none: "Nothing on the list", future: "Coming up" }[s.kind] || undone(s);
   return `<button class="d" data-k="${d}" data-act="open" data-d="${d}"><strong>${t ? "Today" : fmt(d, { weekday: "long" })}<small>${fmt(d, { month: "short", day: "numeric" })}</small></strong>
-    <span class="${s.kind === "none" || s.kind === "future" ? "quiet" : ""}">${text}</span>${s.kind === "done" ? PILL : s.kind === "missed" ? `<span class="bad">${s.left} missed</span>` : s.kind === "now" ? `<b>${s.left} left</b>` : "<span></span>"}</button>`;
+    <span class="${s.kind === "none" || s.kind === "future" ? "quiet" : ""}">${text}${notePeek(d)}</span>${s.kind === "done" ? PILL : s.kind === "missed" ? `<span class="bad">${s.left} missed</span>` : s.kind === "now" ? `<b>${s.left} left</b>` : "<span></span>"}</button>`;
 }
 function tally(dates) {
   const k = dates.map(d => status(d).kind), done = k.filter(x => x === "done").length, miss = k.filter(x => x === "missed").length;
@@ -268,9 +289,9 @@ function newSection(first) {
 }
 function dayMain(d) {
   const s = status(d), t = today(), edit = d === t;
-  if (edit && !s.list.length) return newSection(true);
+  if (edit && !s.list.length) return newSection(true) + (notesFor(d).length ? noteList(d) : "");
   const list = edit ? s.list : s.list.filter(x => x.items.length);
-  if (!list.length) return `<p class="quiet">${d < t ? "There was nothing on the list this day." : "Nothing is planned for this day."}</p>`;
+  if (!list.length) return `<p class="quiet">${d < t ? "There was nothing on the list this day." : "Nothing is planned for this day."}</p>` + noteList(d);
   return (d > t ? '<p class="quiet">This is what\'s coming up. You can tick things off once the day arrives.</p>' : "") +
     list.map(x => `<section data-k="${x.id}" class="${s.kind}"><div class="h"><div><h3>${esc(x.name)}${x.time ? `<small>${clockTime(x.time)}</small>` : ""}</h3>${edit && !x.time ? `<button class="set" data-act="edit" data-c="sections" data-id="${x.id}">Set a time</button>` : ""}</div>
       ${x.items.length && d <= t ? `<span>${x.items.filter(i => i.at).length} of ${x.items.length}</span>` : ""}
@@ -279,7 +300,7 @@ function dayMain(d) {
         ${edit ? `<button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button>` : ""}</li>`).join("")}
       ${edit ? x.all.filter(i => !x.items.some(j => j.id === i.id)).map(i => `<li class="i" data-k="${i.id}"><p class="quiet" style="flex:1;padding-left:4px">${esc(i.name)} (${i.days.map(n => DAYS[n].slice(0, 3)).join(", ")}, not today)</p><button class="more" data-act="edit" data-c="items" data-id="${i.id}" aria-label="Change ${esc(i.name)}">⋯</button></li>`).join("") : ""}</ul>
       ${!edit ? "" : adding === x.id ? addForm(x.id, x.all.length ? "What else?" : "What needs doing at this time?", "For example, take pills") : `<button class="plus" data-k="p" data-act="add" data-id="${x.id}">+ Add to ${esc(x.name)}</button>`}</section>`).join("") +
-    (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>') + historyList(d) +
+    (!edit ? "" : adding === "section" ? newSection() : '<button class="big" data-k="big" data-act="add" data-id="section">+ Add a section</button>') + noteList(d) + historyList(d) +
     (me && d <= t ? `<p class="me" data-k="me">${nameOf(me) ? `Your check marks show as <b>${esc(nameOf(me))}</b>.` : "Add your name so others can see what you checked off."}<button data-act="name">${nameOf(me) ? "Change" : "Add your name"}</button></p>` : "");
 }
 function render() {
@@ -298,13 +319,13 @@ function render() {
     body = () => w.map(dayRow).join(""); back = !w.includes(t);
   } else {
     const p = parse(d), n = new Date(p.getFullYear(), p.getMonth() + 1, 0).getDate(), first = month + "-01";
-    const ds = Array.from({ length: n }, (_, i) => shift(first, i)), miss = ds.filter(x => status(x).kind === "missed").reverse();
+    const ds = Array.from({ length: n }, (_, i) => shift(first, i)), miss = ds.filter(x => status(x).kind === "missed").reverse(), noted = ds.filter(x => notesFor(x).length && !miss.includes(x)).reverse();
     title = fmt(first, { month: "long", year: "numeric" }); say = tally(ds);
     box = `<div class="box month">${DAYS.map(x => `<span class="dow">${x.slice(0, 3)}</span>`).join("")}${"<span></span>".repeat(parse(first).getDay())}${ds.map(x => cell(x, true)).join("")}</div>`;
-    body = () => miss.length ? `<h3>Days with something missed</h3>${miss.map(dayRow).join("")}` : `<p class="quiet">${ds.some(x => status(x).kind === "done") ? "No finished day has anything missed this month." : "Days will fill in here as you tick things off."}</p>`;
+    body = () => (miss.length ? `<h3>Days with something missed</h3>${miss.map(dayRow).join("")}` : `<p class="quiet">${ds.some(x => status(x).kind === "done") ? "No finished day has anything missed this month." : "Days will fill in here as you tick things off."}</p>`) + (noted.length ? `<h3 style="padding-top:26px">${miss.length ? "Other days" : "Days"} with notes</h3>${noted.map(dayRow).join("")}` : "");
     back = month !== t.slice(0, 7);
   }
-  if (view === "day") lookUp([me, ...Object.values(S.days[d]?.by || {}), ...logFor(d).map(e => e.by)]);
+  if (view === "day") lookUp([me, ...Object.values(S.days[d]?.by || {}), ...logFor(d).map(e => e.by), ...notesFor(d).map(n => n.by)]);
   const ok = ready && !problem;
   paint($("head"), `<div class="top"><h1>Grandma's care list</h1><nav class="tabs" aria-label="View">${["day", "week", "month"].map(v => `<button data-act="view" data-v="${v}"${v === view ? ' aria-current="page"' : ""}>${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</nav></div>
     <div class="nav"><button data-act="step" data-n="-1" aria-label="Previous ${view}">‹</button><h2>${title}</h2><button data-act="step" data-n="1" aria-label="Next ${view}">›</button></div>
@@ -397,6 +418,14 @@ const act = {
   stop: () => { adding = null; render(); },
   idea: b => { $("add-section").value = b.dataset.name; const t = $("add-time"); t.focus(); try { t.showPicker(); } catch {} },
   edit: b => { const { c, id } = b.dataset; dialog = { c, id, days: c === "items" ? [...(S.items[id].days || [0, 1, 2, 3, 4, 5, 6])] : null }; $("dlg").replaceChildren(); drawDialog(); $("dlg").showModal(); },
+  note: b => {
+    const d = at || today(), id = b.dataset.id; dialog = { note: id, d };
+    $("dlg").replaceChildren();
+    paint($("dlg"), `<form data-form="note-edit"><h3 id="dlg-t">Change this note</h3><textarea id="dlg-note" rows="5" maxlength="4000" aria-labelledby="dlg-t">${esc(S.days[d].notes[id].text)}</textarea>
+      <div class="acts"><button type="button" class="bad" data-act="unnote">Remove</button><button type="button" data-act="close">Cancel</button><button class="go">Save</button></div></form>`);
+    $("dlg").showModal();
+  },
+  unnote: () => { const { note, d } = dialog, x = S.days[d].notes[note]; $("dlg").close(); saveNote(d, note, { ...x, gone: Date.now() }); toast("Note removed.", () => saveNote(d, note, { ...x, gone: null })); },
   history: () => { showLog = !showLog; render(); },
   name: () => {
     $("dlg").replaceChildren();
@@ -414,16 +443,53 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-act]
 document.addEventListener("submit", e => {
   e.preventDefault(); const k = e.target.dataset.form;
   if (k === "dialog") return saveDialog();
+  if (k === "note") {
+    const d = at || today(), f = $("note"), text = f.value.trim(); if (!text) return f.focus();
+    f.value = ""; delete drafts[d]; return saveNote(d, newId(), { text, by: me, t: Date.now() });
+  }
+  if (k === "note-edit") {
+    const { note, d } = dialog, x = S.days[d].notes[note], text = $("dlg-note").value.trim(); if (!text) return $("dlg-note").focus();
+    $("dlg").close(); if (text !== x.text) saveNote(d, note, { ...x, text, edited: Date.now() }); return;
+  }
   if (k === "name") { const n = $("dlg-name").value.trim(); if (n) { save("people", me, { name: n }); $("dlg").close(); render(); } return; }
   const f = e.target.querySelector("input"), v = f.value, t = $("add-time"), time = k === "section" ? t.value : ""; if (!v.trim()) return f.focus(); f.value = ""; if (t) t.value = ""; add(k, v, time);
 });
+document.addEventListener("input", e => { if (e.target.id === "note") drafts[at || today()] = e.target.value; });
 addEventListener("hashchange", route);
 let seen = today();                                   // roll over at midnight, or when the phone wakes up
 const roll = () => { if (seen !== today()) { seen = today(); if (at === seen) at = null; render(); } };
 setInterval(roll, 30000); document.addEventListener("visibilitychange", roll);
 
+// ---------- keep up with other phones ----------
+// Live updates can fall back to a slow refresh, so also look for changes: the day on screen every
+// few seconds, and everything when the page comes back into view.
+const EVERY = 5000;
+let looking = false, looked = 0;
+async function look(all) {
+  if (!ready || looking || saving || document.hidden) return;
+  looking = true; looked = Date.now();
+  const mine = edits, d = at || today();
+  try {
+    const got = all ? await Promise.all(["people", "sections", "items", "days"].map(async c => [c, await db.collection(c).get()])) : [["days", await db.doc("days/" + d).get()]];
+    if (mine !== edits) return;                       // something was ticked here meanwhile: this answer is old
+    let fresh = false;
+    for (const [c, snap] of got) {
+      if (snap.metadata.fromCache || (!all && !snap.exists)) continue;
+      const old = same(S[c]);
+      if (all) take(c, snap); else S[c] = { ...S[c], [snap.id]: snap.data() };
+      if (same(S[c]) !== old) fresh = true;
+    }
+    if (fresh) render();
+  } catch { looked = Date.now() + 25000; }            // offline or busy: wait longer before the next look
+  finally { looking = false; }
+}
+const same = x => JSON.stringify(x, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
+setInterval(() => { if (Date.now() - looked >= EVERY) look(); }, 1000);
+for (const e of ["visibilitychange", "focus", "pageshow", "online"]) (e === "visibilitychange" ? document : window).addEventListener(e, () => look(true));
+
 // ---------- start ----------
 async function start(kept) {
+  if (kept?.drafts) drafts = kept.drafts;
   route();
   const slow = setTimeout(() => { if (!ready) paint($("main"), "<p>Still trying to reach the saved list. Check your connection.</p>"); }, 10000);
   const fail = () => { clearTimeout(slow); problem = "The saved list can't be opened right now. Make sure you're signed in to Claude, then open this page again."; render(); };
@@ -441,7 +507,7 @@ async function start(kept) {
   }, fail);
 }
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ adding, draft: (adding && $("add-" + adding)?.value) || "", time: $("add-time")?.value || "" }));
+hot?.snapshot?.(() => ({ adding, drafts, draft: (adding && $("add-" + adding)?.value) || "", time: $("add-time")?.value || "" }));
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>
