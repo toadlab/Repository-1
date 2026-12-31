@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T14:14:46.319932+00:00",
+ "generated": "2026-12-31T14:18:01.085321+00:00",
  "feeds": [
   {
    "name": "Indiana Capital Chronicle",
@@ -88,8 +88,8 @@
   },
   {
    "name": "Federal Reserve",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 404: Not Found"
+   "ok": true,
+   "count": 20
   },
   {
    "name": "Federal Register: IRS",
@@ -133,6 +133,30 @@
   }
  ],
  "items": [
+  {
+   "id": "ccd40552a2b4",
+   "title": "Learn how to moneymaxx in the new year",
+   "link": "https://www.marketwatch.com/story/moneymaxxing-in-the-new-year-a148260e?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "circle_hint": "national",
+   "domain_feed": true,
+   "flourishing_feed": false,
+   "category_hint": null,
+   "summary": "Join the MarketWatch Money Challenge to set yourself up for financial success in 2027.",
+   "published": "2026-12-31T14:16:00+00:00"
+  },
+  {
+   "id": "9c639e95d2e9",
+   "title": "Sound smart this holiday season with these conversation starters around AI, wealth and more",
+   "link": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "circle_hint": "national",
+   "domain_feed": true,
+   "flourishing_feed": false,
+   "category_hint": null,
+   "summary": "Worried about awkward silence? Make small talk with the best of MarketWatch.",
+   "published": "2026-12-31T14:14:00+00:00"
+  },
   {
    "id": "c959419db0fd",
    "title": "Here are the amounts you need to save — by income level — in 2027 if you want to be wealthy",
@@ -180,6 +204,18 @@
    "category_hint": null,
    "summary": "There's comfort in knowing an inheritance will help loved ones and chosen causes after you're gone, but seeing it make a difference now could be priceless.",
    "published": "2026-12-31T14:00:00+00:00"
+  },
+  {
+   "id": "9355f5b98a1c",
+   "title": "New report on Epstein abuses at his Zorro Ranch: Key takeaways",
+   "link": "https://www.aljazeera.com/features/2026/12/31/new-report-on-epstein-abuses-at-his-zorro-ranch-key-takeaways?traffic_source=rss",
+   "source": "Al Jazeera",
+   "circle_hint": "international",
+   "domain_feed": false,
+   "flourishing_feed": false,
+   "category_hint": null,
+   "summary": "Revelations include that Epstein exploited sex offender registry loopholes.",
+   "published": "2026-12-31T13:55:28+00:00"
   },
   {
    "id": "2a2686a3cfe5",
@@ -8112,18 +8148,6 @@
    "category_hint": null,
    "summary": "Welcome back to the latest edition of the Deseret News NBA power rankings. Entering the final week of 2026, the NBA is giving fans plenty to think about heading into the new year. The Boston Celtics are putting together one of the league’s hottest stretches, the San Antonio…",
    "published": "2026-12-29T00:54:19+00:00"
-  },
-  {
-   "id": "9c639e95d2e9",
-   "title": "Sound smart this holiday season with these conversation starters around AI, wealth and more",
-   "link": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
-   "source": "MarketWatch",
-   "circle_hint": "national",
-   "domain_feed": true,
-   "flourishing_feed": false,
-   "category_hint": null,
-   "summary": "Worried about awkward silence? Make small talk with the best of MarketWatch.",
-   "published": "2026-12-29T00:50:00+00:00"
   },
   {
    "id": "351fff8460b7",

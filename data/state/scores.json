@@ -173550,5 +173550,37 @@
   "decision": "include",
   "exclusion": null,
   "persistent": false
+ },
+ "ccd40552a2b4": {
+  "story_key": "learn-moneymaxx-year",
+  "durability": 4,
+  "circle": "national",
+  "domain": 9,
+  "flourishing": 0,
+  "emergency": false,
+  "new_development": true,
+  "reason": "Keyword estimate (no Claude API key configured).",
+  "scored_by": "heuristic",
+  "composite": 7.15,
+  "bar": 8.0,
+  "decision": "borderline",
+  "exclusion": "did not clear the national bar",
+  "persistent": false
+ },
+ "9355f5b98a1c": {
+  "story_key": "report-epstein-abuses-his-zorro",
+  "durability": 4,
+  "circle": "international",
+  "domain": 0,
+  "flourishing": 0,
+  "emergency": false,
+  "new_development": true,
+  "reason": "Keyword estimate (no Claude API key configured).",
+  "scored_by": "heuristic",
+  "composite": 4.0,
+  "bar": 9.0,
+  "decision": "exclude",
+  "exclusion": "did not clear the international bar",
+  "persistent": false
  }
 }
