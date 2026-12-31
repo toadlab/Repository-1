@@ -175,14 +175,14 @@
     <div class="card stack">
       <div class="seal">✦</div>
       <h2>Who comes forward to be sorted?</h2>
-      <div id="people"></div>
       <form id="addForm" class="row" autocomplete="off">
         <input type="text" id="newName" placeholder="Sign your name here…" maxlength="40" aria-label="Name">
         <button class="btn small" type="submit" style="flex:none">Begin</button>
       </form>
       <p class="muted">40 questions, about 8 minutes. Answer as you <em>usually</em> are, not as you'd like to be. There are no wrong houses.</p>
+      <div id="resume"></div>
     </div>
-    <div class="card stack" id="familyCard"></div>
+    <div class="card" id="familyCard"></div>
     <div class="card">
       <h2>How it works</h2>
       <p class="muted" style="margin:0">Each house is measured as two personality facets drawn from mainstream trait research (Big Five / HEXACO). You'll see 32 agree–disagree statements, half of them reverse-worded to cancel out "yes-saying", plus 8 forced-choice scenarios where every option sounds reasonable, which keeps people from just picking the flattering answer. Results are saved for each person on this device, and anyone can retake the quiz as often as they like.</p>
@@ -212,8 +212,6 @@
   <!-- RESULTS -->
   <section id="results" class="hidden"></section>
 
-  <!-- FAMILY LIST -->
-  <section id="family" class="hidden"></section>
 
   <footer>Unofficial fan-made questionnaire. Not affiliated with or endorsed by the Wizarding World, Warner Bros. or J.K. Rowling. Results are kept in this browser, and shared only with your family list if you join one.</footer>
 </main>
@@ -363,7 +361,7 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const fmtDate = ts => new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function show(id) {
-  for (const s of ['home', 'quiz', 'results', 'family']) $('#' + s).classList.toggle('hidden', s !== id);
+  for (const s of ['home', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id);
   if (id !== 'results') document.body.classList.remove('tinted');
   window.scrollTo(0, 0);
 }
@@ -383,23 +381,21 @@ function crest(h, cls = 'crest') {
    HOME
 ------------------------------------------------------------------ */
 function renderHome() {
-  const list = Object.values(db.people).sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  $('#people').innerHTML = list.length ? list.map(p => {
-    const last = p.attempts[p.attempts.length - 1];
-    const meta = p.inProgress ? `In progress · ${Object.keys(p.inProgress.answers).length} of ${p.inProgress.order.length + 1} answered`
-      : last ? `${HOUSES[last.house].name} · ${p.attempts.length} attempt${p.attempts.length > 1 ? 's' : ''} · last ${fmtDate(last.date)}` : 'Not yet sorted';
-    return `<button class="person" data-id="${p.id}">${crest(last && last.house, 'badge')}<div class="grow"><div class="name">${esc(p.name)}</div><div class="meta">${meta}</div></div><span aria-hidden="true">›</span></button>`;
-  }).join('') : '<p class="muted" style="margin:0">No one has been sorted on this device yet.</p>';
+  // Anyone part-way through the questionnaire on this phone gets a "continue" shortcut.
+  const going = Object.values(db.people).filter(p => p.inProgress);
+  $('#resume').innerHTML = going.map(p => `<button class="person" data-id="${p.id}">${crest(null, 'badge')}<div class="grow">
+      <div class="name">Continue ${esc(p.name)}'s questionnaire</div><div class="meta">${Object.keys(p.inProgress.answers).length} of ${p.inProgress.order.length + 1} answered</div></div><span aria-hidden="true">›</span></button>`).join('');
   renderFamilyCard();
   show('home');
+  refreshFamily();
 }
-$('#people').addEventListener('click', e => {
-  const b = e.target.closest('.person'); if (!b) return;
-  const p = db.people[b.dataset.id];
+function openPerson(id) {
+  const p = db.people[id]; if (!p) return;
   if (p.inProgress) startQuiz(p, true);
   else if (p.attempts.length) renderResults(p, p.attempts.length - 1);
   else startQuiz(p);
-});
+}
+$('#resume').addEventListener('click', e => { const b = e.target.closest('.person'); if (b) openPerson(b.dataset.id); });
 $('#addForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('#newName').value.trim(); if (!name) return $('#newName').focus();
@@ -737,7 +733,9 @@ function syncUp() {
 }
 function syncDelete(ids) {
   if (!familyCode() || !ids.length) return;
-  db.pendingDeletes = [...new Set([...(db.pendingDeletes || []), ...ids])]; save();
+  db.pendingDeletes = [...new Set([...(db.pendingDeletes || []), ...ids])];
+  if (db.familyCache) db.familyCache.rows = db.familyCache.rows.filter(r => !ids.includes(r.id));
+  save();
   syncUp();
 }
 addEventListener('online', () => syncUp());
@@ -749,7 +747,7 @@ function newCode() {
 function setFamily(code) {
   db.family = { code, joined: Date.now() };
   for (const p of Object.values(db.people)) for (const a of p.attempts) delete a.synced;
-  db.pendingDeletes = []; save(); syncUp();
+  db.pendingDeletes = []; delete db.familyCache; famStatus = ''; save(); syncUp();
 }
 const inviteLink = () => location.origin + location.pathname + '#family=' + familyCode();
 async function invite() {
@@ -759,86 +757,96 @@ async function invite() {
   catch (e) { prompt('Copy this invite link and send it to the family:', url); }
 }
 
+/* Everyone to show on the home screen: the shared family list (cached so it shows instantly,
+   refreshed in the background), merged with the people sorted on this phone. */
+function familyEntries() {
+  const byId = {};
+  for (const r of (db.familyCache && familyCode() && db.familyCache.code === familyCode() ? db.familyCache.rows : [])) {
+    const e = byId[r.personId] || (byId[r.personId] = { n: 0 });
+    e.n++; if (!e.latest || r.date > e.latest.date) e.latest = r;
+  }
+  for (const p of Object.values(db.people)) {
+    if (!p.attempts.length) continue;
+    const a = p.attempts[p.attempts.length - 1], e = byId[p.id] || (byId[p.id] = { n: 0 });
+    e.latest = { personId: p.id, name: p.name, house: a.house, comp: a.comp, date: a.date };
+    e.n = Math.max(e.n, p.attempts.length); e.local = true;
+  }
+  return Object.values(byId).map(e => ({ ...e.latest, n: e.n, local: !!e.local }));
+}
+
+let famStatus = '';
 function renderFamilyCard() {
-  const el = $('#familyCard');
-  el.innerHTML = familyCode()
-    ? `<h2>The family list</h2>
-       <p class="muted" style="margin:0">Results from this device are shared with everyone who has your family's link.</p>
-       <button class="btn" id="famOpen">See the family list</button>
-       <button class="btn ghost" id="famInvite">Invite family</button>`
-    : `<h2>The family list</h2>
-       <p class="muted" style="margin:0">See everyone's houses together, across all your family's phones. One person starts the list, then sends everyone the invite link.</p>
-       <button class="btn" id="famStart">Start a family list</button>
-       <button class="btn ghost" id="famJoin">I have an invite link</button>`;
-  if (familyCode()) { $('#famOpen').onclick = renderFamily; $('#famInvite').onclick = invite; }
-  else {
+  const el = $('#familyCard'), joined = !!familyCode(), list = familyEntries();
+  const tally = Object.fromEntries(ORDER.map(h => [h, list.filter(r => r.house === h).sort((a, b) => a.name.localeCompare(b.name))]));
+  const row = r => {
+    const meta = `Sorted ${fmtDate(r.date)}${r.n > 1 ? ` · ${r.n} attempts` : ''}`;
+    if (r.local) return `<button class="person" data-id="${r.personId}">${crest(r.house, 'badge')}<div class="grow"><div class="name">${esc(r.name)}</div>
+      <div class="meta">${meta}${joined ? ' · on this phone' : ''}</div></div><span aria-hidden="true">›</span></button>`;
+    return `<details class="person" style="display:block">
+      <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px">${crest(r.house, 'badge')}<div class="grow"><div class="name">${esc(r.name)}</div>
+      <div class="meta">${meta}</div></div><span aria-hidden="true">▾</span></summary>
+      ${ORDER.slice().sort((a, b) => r.comp[b] - r.comp[a]).map(x => `<div class="bar"><div class="lbl"><span>${HOUSES[x].name}</span><span>${r.comp[x]}</span></div>
+        <div class="track"><div class="fill" style="width:${r.comp[x]}%;background:${HOUSES[x].hex}"></div></div></div>`).join('')}</details>`;
+  };
+  el.innerHTML = `
+    <h2>${joined ? 'The family' : 'Sorted on this phone'}</h2>
+    ${list.length ? `
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:6px">${ORDER.map(h => `
+        <div>${crest(h, 'badge')}<div style="font-family:var(--caps);font-weight:700;font-size:22px;color:${HOUSES[h].hex}">${tally[h].length}</div>
+        <div class="muted" style="font-size:12px">${HOUSES[h].name}</div></div>`).join('')}</div>
+      ${ORDER.filter(h => tally[h].length).map(h => `
+        <h2 style="color:${HOUSES[h].hex}">${HOUSES[h].name}</h2>${tally[h].map(row).join('')}`).join('')}`
+    : `<p class="muted" style="margin:0">${joined ? 'No one in the family has been sorted yet. Be the first!' : 'No one has been sorted on this phone yet.'}</p>`}
+    ${joined ? `
+      <p class="muted" style="margin:12px 0 0;text-align:center" id="famStatus">${famStatus}</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="famInvite">Invite family</button><button class="btn ghost" id="famRefresh" style="flex:0 0 auto;width:auto;padding:14px 18px">Refresh</button></div>
+      <p style="text-align:center;margin:12px 0 0"><button class="linkish danger" id="famLeave">Leave this family list</button></p>`
+    : `
+      <h2>Share with the family</h2>
+      <p class="muted" style="margin:0">Put everyone's houses in one list across all your family's phones. One person starts the list, then sends everyone the invite link.</p>
+      <div class="stack" style="margin-top:12px"><button class="btn" id="famStart">Start a family list</button><button class="btn ghost" id="famJoin">I have an invite link</button></div>`}`;
+
+  el.onclick = e => { const b = e.target.closest('button.person'); if (b) openPerson(b.dataset.id); };
+  if (joined) {
+    $('#famInvite').onclick = invite;
+    $('#famRefresh').onclick = () => refreshFamily(true);
+    $('#famLeave').onclick = () => {
+      if (!confirm('Stop sharing with this family list on this phone? Results already shared stay on the list, and you can rejoin with the invite link.')) return;
+      delete db.family; delete db.familyCache; save(); renderHome();
+    };
+  } else {
     $('#famStart').onclick = async () => {
-      if (!confirm('Start a new family list? Everyone sorted on this device will be added to it.')) return;
-      setFamily(newCode()); renderFamilyCard(); await invite();
+      if (!confirm('Start a new family list? Everyone sorted on this phone will be added to it.')) return;
+      setFamily(newCode()); renderHome(); await invite();
     };
     $('#famJoin').onclick = () => {
       const v = (prompt('Paste the invite link (or the family code):') || '').trim();
       if (!v) return;
       const code = (v.match(/family=([A-Za-z0-9]+)/) || [, v])[1];
       if (!CODE_RE.test(code)) return alert('That doesn\'t look like a family invite link.');
-      setFamily(code); renderFamily();
+      setFamily(code); renderHome();
     };
   }
 }
 
-async function renderFamily() {
-  const sec = $('#family');
-  sec.innerHTML = `<div class="card"><h2>The family list</h2><p class="muted" style="margin:0">Consulting the ledger…</p></div>`;
-  show('family');
-  let rows;
-  try { await syncUp(); rows = await (await getRemote()).all(familyCode()); }
-  catch (e) {
-    console.warn(e);
-    sec.innerHTML = `<div class="card stack"><h2>The family list</h2><p style="margin:0">Couldn't reach the family list. Check your connection and try again. Results from this device will be shared automatically once it's back.</p>
-      <button class="btn" id="famRetry">Try again</button><button class="btn ghost" id="famBack">Back</button></div>`;
-    $('#famRetry').onclick = renderFamily; $('#famBack').onclick = renderHome; return;
-  }
-  // Latest attempt per person, plus attempt counts.
-  const people = {};
-  for (const r of rows) {
-    const p = people[r.personId] || (people[r.personId] = { n: 0 });
-    p.n++; if (!p.latest || r.date > p.latest.date) p.latest = r;
-  }
-  const list = Object.values(people).map(p => ({ ...p.latest, n: p.n }));
-  const tally = Object.fromEntries(ORDER.map(h => [h, list.filter(r => r.house === h)]));
-  const total = list.length;
-
-  sec.innerHTML = `
-    <div class="card">
-      <h2>The family by house</h2>
-      ${total ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">${ORDER.map(h => `
-        <div>${crest(h, 'badge')}<div style="font-family:var(--caps);font-weight:700;font-size:22px;color:${HOUSES[h].hex}">${tally[h].length}</div>
-        <div class="muted" style="font-size:12px">${HOUSES[h].name}</div></div>`).join('')}</div>`
-      : '<p class="muted" style="margin:0">No one has been sorted yet. Be the first!</p>'}
-    </div>
-    ${ORDER.filter(h => tally[h].length).map(h => `
-    <div class="card">
-      <h2 style="color:${HOUSES[h].hex}">${HOUSES[h].name}</h2>
-      ${tally[h].sort((a, b) => a.name.localeCompare(b.name)).map(r => `
-        <details style="border-bottom:1px dashed var(--line);padding:6px 0">
-          <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px">
-            ${crest(h, 'badge')}<div style="flex:1"><div style="font-family:var(--fell);font-size:21px">${esc(r.name)}</div>
-            <div class="muted" style="font-size:13px">Sorted ${fmtDate(r.date)}${r.n > 1 ? ` · ${r.n} attempts` : ''}</div></div><span class="muted">▾</span>
-          </summary>
-          ${ORDER.slice().sort((a, b) => r.comp[b] - r.comp[a]).map(x => `<div class="bar"><div class="lbl"><span>${HOUSES[x].name}</span><span>${r.comp[x]}</span></div>
-            <div class="track"><div class="fill" style="width:${r.comp[x]}%;background:${HOUSES[x].hex}"></div></div></div>`).join('')}
-        </details>`).join('')}
-    </div>`).join('')}
-    <div class="card stack">
-      <button class="btn" id="famInvite2">Invite family</button>
-      <div class="row"><button class="btn ghost" id="famRefresh">Refresh</button><button class="btn ghost" id="famHome">Back</button></div>
-      <p class="muted" style="text-align:center;margin:8px 0 0">Results added from any family phone appear here. <button class="linkish danger" id="famLeave">Leave this family list</button></p>
-    </div>`;
-  $('#famInvite2').onclick = invite; $('#famRefresh').onclick = renderFamily; $('#famHome').onclick = renderHome;
-  $('#famLeave').onclick = () => {
-    if (!confirm('Stop sharing with this family list on this device? Results already shared stay on the list, and you can rejoin with the invite link.')) return;
-    delete db.family; save(); renderHome();
-  };
+let refreshing = null;
+function refreshFamily(manual) {
+  if (!familyCode() || refreshing) return refreshing;
+  const code = familyCode(), setStatus = t => { famStatus = t; const s = $('#famStatus'); if (s) s.textContent = t; };
+  if (manual || !db.familyCache) setStatus('Consulting the ledger…');
+  return refreshing = (async () => {
+    try {
+      await syncUp();
+      const rows = await (await getRemote()).all(code);
+      if (familyCode() !== code) return;
+      db.familyCache = { code, rows, at: Date.now() }; save();
+      famStatus = 'Up to date';
+      if (!$('#home').classList.contains('hidden')) renderFamilyCard();
+    } catch (e) {
+      console.warn(e);
+      setStatus(db.familyCache ? `Offline. Showing the list as of ${fmtDate(db.familyCache.at)}.` : 'Couldn\'t reach the family list. Check your connection and tap Refresh.');
+    } finally { refreshing = null; }
+  })();
 }
 
 // Opening an invite link (…/sorting/#family=CODE) joins this device to that family list.
@@ -849,10 +857,9 @@ async function renderFamily() {
   if (!CODE_RE.test(m[1]) || m[1] === familyCode()) return;
   if (familyCode() && !confirm('This device is already in a family list. Switch to the one in this link?')) return;
   setFamily(m[1]);
-  window.__openFamily = true;
 })();
 
-if (window.__openFamily) renderFamily(); else renderHome();
+renderHome();
 syncUp();
 </script>
 </body>
