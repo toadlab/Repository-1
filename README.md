@@ -115,3 +115,7 @@ A copy of the Secret Santa draw, rethemed for the fourth week of Advent around J
 ## White Elephant (`white-elephant/`)
 
 A third pass-the-phone app, published at `/white-elephant/`. Enter everyone's names and tap **Deal the numbers**. Each person taps their own name to get a turn number from 1 to n (each number used once, dealt at random up front). Numbers aren't secret: drawn names show their number on the board, and a **Turn order** list builds as people draw, ready to read out. A **Deal the rest** button gives everyone who hasn't drawn their number at once. Games stay on the phone and can be saved or deleted.
+
+## Projects list (`projects/`)
+
+A plain list of everything published from this repository, at `/projects/`. Each row links to the live page and has a **Copy** button for sharing that link. To add a project, copy one `<li>` in `projects/index.html`.
