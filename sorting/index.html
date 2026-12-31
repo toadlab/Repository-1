@@ -154,6 +154,18 @@
   ul.tight { margin: 6px 0; padding-left: 20px; }
   ul.tight li { margin: 4px 0; }
   .hist { font-size: 15px; }
+  .verpick { display: block; width: 100%; text-align: left; padding: 16px; background: rgba(255,250,235,.5); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; }
+  .verpick + .verpick { margin-top: 12px; }
+  .verpick:active { border-color: var(--gold); }
+  .verpick .vt { font-family: var(--caps); font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+  .verpick .va { font-family: var(--fell); font-style: italic; font-size: 18px; color: var(--accent); }
+  .verpick .vb { font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .verpick .vd { font-size: 14px; margin-top: 6px; }
+  .vbox { flex: 1; text-align: center; padding: 10px 6px; border-radius: 8px; border: 1.5px solid var(--line); background: rgba(255,250,235,.35); }
+  .vbox.on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,175,55,.35); }
+  .vbox .vl { font-family: var(--caps); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .vbox .vh { font-family: var(--caps); font-weight: 700; font-size: 18px; }
+  .tag { display: inline-block; font-family: var(--caps); font-size: 11px; letter-spacing: .08em; padding: 1px 6px; border-radius: 4px; background: rgba(123,30,34,.12); color: var(--accent); vertical-align: 1px; }
   footer { text-align: center; font-size: 13px; opacity: .5; margin-top: 30px; }
 </style>
 </head>
@@ -179,13 +191,14 @@
         <input type="text" id="newName" placeholder="Sign your name here…" maxlength="40" aria-label="Name">
         <button class="btn small" type="submit" style="flex:none">Begin</button>
       </form>
-      <p class="muted">40 questions, about 8 minutes. Answer as you <em>usually</em> are, not as you'd like to be. There are no wrong houses.</p>
+      <p class="muted">Two questionnaires to choose from: the full one for ages 10 and up (about 8 minutes) and the Young Wizards' one for under-10s (about 5 minutes). Answer as you <em>usually</em> are. There are no wrong houses.</p>
       <div id="resume"></div>
     </div>
     <div class="card" id="familyCard"></div>
     <div class="card">
       <h2>How it works</h2>
       <p class="muted" style="margin:0">Each house is measured as two personality facets drawn from mainstream trait research (Big Five / HEXACO). You'll see 32 agree–disagree statements, half of them reverse-worded to cancel out "yes-saying", plus 8 forced-choice scenarios where every option sounds reasonable, which keeps people from just picking the flattering answer. Results are saved for each person on this device, and anyone can retake the quiz as often as they like.</p>
+      <p class="muted" style="margin:10px 0 0">The <b>Young Wizards'</b> questionnaire for under-10s works differently, because young children tend to agree with almost any statement and get confused by reverse-worded ones. It uses 12 "which is more like you?" pairs, matching every house against every other house twice, plus 8 simple scenarios. It's written to be read aloud together. Anyone can take both, and if the two disagree, they choose which house is really theirs.</p>
       <div class="row" style="margin-top:14px">
         <button class="btn small ghost" id="exportBtn" style="color:var(--ink)">Export results</button>
         <button class="btn small ghost" id="importBtn" style="color:var(--ink)">Import</button>
@@ -193,6 +206,9 @@
       <input type="file" id="importFile" accept="application/json" class="hidden">
     </div>
   </section>
+
+  <!-- CHOOSE A QUESTIONNAIRE -->
+  <section id="choose" class="hidden"></section>
 
   <!-- QUIZ -->
   <section id="quiz" class="hidden">
@@ -204,7 +220,7 @@
       <div id="qAnswers"></div>
       <div class="navrow">
         <button class="linkish" id="backBtn">← Back</button>
-        <button class="linkish" id="quitBtn">Save &amp; exit</button>
+        <span><button class="linkish" id="quitBtn">Save &amp; exit</button> · <button class="linkish danger" id="discardBtn">Discard</button></span>
       </div>
     </div>
   </section>
@@ -230,22 +246,26 @@ const HOUSES = {
        facets: ['Boldness', 'Moral courage'],
        about: 'Your profile leans toward <b>low threat sensitivity, assertiveness and sensation seeking</b> (Big Five Extraversion facets, low Neuroticism–fearfulness), combined with <b>principled dissent</b>, the willingness to speak up when it costs you something. You move toward difficulty while others are still weighing it.',
        strengths: ['Acting decisively under pressure', 'Defending people who can\'t defend themselves', 'Saying the uncomfortable thing a group needs to hear'],
-       growth: ['Impulsivity: the first move isn\'t always the best one', 'Mistaking risk for virtue', 'Listening long enough to understand before you charge in'] },
+       growth: ['Impulsivity: the first move isn\'t always the best one', 'Mistaking risk for virtue', 'Listening long enough to understand before you charge in'],
+       kids: { about: 'You\'re brave! You like adventures, you jump in when someone needs help, and you stand up for what\'s right.', strengths: ['Trying new things', 'Sticking up for others', 'Being brave when it\'s scary'], growth: ['Stop and think before you leap', 'Listen to other people\'s ideas too'] } },
   R: { name: 'Ravenclaw', color: 'var(--R)', color2: 'var(--R2)', hex2: '#b07a45', hex: '#1f4e8c', tagline: 'Curiosity as a way of life',
        facets: ['Intellectual curiosity', 'Independent thinking'],
        about: 'Your profile leans toward <b>Openness to Ideas and high Need for Cognition</b>: you seek out effortful thinking for its own sake. You also score high on <b>actively open-minded thinking</b>: you look for flaws in arguments (even ones you like) and prefer working an answer out to inheriting it.',
        strengths: ['Seeing patterns and problems others miss', 'Learning fast and deeply', 'Changing your mind when evidence demands it'],
-       growth: ['Analysis paralysis: sometimes good enough is good enough', 'Retreating into ideas when people need you present', 'Valuing being right over being kind'] },
+       growth: ['Analysis paralysis: sometimes good enough is good enough', 'Retreating into ideas when people need you present', 'Valuing being right over being kind'],
+       kids: { about: 'You\'ve got a curious mind! You love learning, asking questions and figuring things out your own way.', strengths: ['Solving puzzles and tricky problems', 'Noticing little details', 'Coming up with new ideas'], growth: ['It\'s OK to ask for help when you\'re stuck', 'Remember to play, not just think'] } },
   H: { name: 'Hufflepuff', color: 'var(--H)', color2: 'var(--H2)', hex2: '#2a2a2a', hex: '#c99a12', tagline: 'Loyal, fair and unafraid of real work',
        facets: ['Warmth & loyalty', 'Fairness & diligence'],
        about: 'Your profile leans toward <b>high Agreeableness</b> (altruism, forgiveness, inclusion) and <b>high Honesty–Humility</b> (fairness when no one is watching), backed by <b>Conscientiousness</b>: dutifulness and steady effort. You are the person a group is quietly built around.',
        strengths: ['Trustworthiness people can feel', 'Persistence on unglamorous work', 'Making others feel they belong'],
-       growth: ['Over-extending: your needs count too', 'Avoiding conflict that actually needs to happen', 'Underselling your own contributions'] },
+       growth: ['Over-extending: your needs count too', 'Avoiding conflict that actually needs to happen', 'Underselling your own contributions'],
+       kids: { about: 'You\'ve got a kind heart! You\'re a loyal friend, you play fair, and you keep going even when things are hard.', strengths: ['Being a really good friend', 'Playing fair', 'Working hard and not giving up'], growth: ['It\'s OK to say what YOU want too', 'Be proud of yourself!'] } },
   S: { name: 'Slytherin', color: 'var(--S)', color2: 'var(--S2)', hex2: '#a9b3b8', hex: '#1f6b45', tagline: 'Ambition with a plan',
        facets: ['Ambition', 'Strategic thinking'],
        about: 'Your profile leans toward <b>achievement striving and status motivation</b>, a clear sense of where you\'re headed and a desire to be excellent. It pairs this with <b>strategic social intelligence</b> (high self-monitoring): reading people, thinking several moves ahead, and adapting the route to reach the goal.',
        strengths: ['Long-range planning and follow-through', 'Reading rooms and motives accurately', 'Turning setbacks into leverage'],
-       growth: ['Treating relationships as instruments', 'Never letting yourself feel "enough"', 'Trusting people before they\'ve proven themselves'] },
+       growth: ['Treating relationships as instruments', 'Never letting yourself feel "enough"', 'Trusting people before they\'ve proven themselves'],
+       kids: { about: 'You\'re a big dreamer with a plan! You know what you want, you\'re clever, and you work hard to reach your goals.', strengths: ['Making plans', 'Being a leader', 'Never giving up on a goal'], growth: ['Share the win with your team', 'Being kind matters as much as winning'] } },
 };
 const ORDER = ['G', 'R', 'H', 'S'];
 
@@ -338,6 +358,62 @@ const SCENARIOS = [
 const PREF = { id: 'pref', t: 'Last one, and it isn\'t scored. If the result were a close call, which house would you ask for?', o: {
   G: 'Gryffindor', R: 'Ravenclaw', H: 'Hufflepuff', S: 'Slytherin', N: 'No preference. Let the answers decide.' } };
 
+/* ------------------------------------------------------------------
+   THE YOUNG WIZARDS' QUESTIONNAIRE (under 10)
+   Young children show strong acquiescence ("yes-saying") and struggle with negatively
+   worded items, so this version uses no agree/disagree scale at all. 12 forced-choice
+   pairs match every house against every other house exactly twice (each house appears
+   6 times), plus 8 four-way scenarios. Plain words, meant to be read aloud.
+------------------------------------------------------------------ */
+const KID_PAIRS = [
+  { id: 'kp1',  o: { G: 'I like to be the first to try something new.', R: 'I like to find out how things work.' } },
+  { id: 'kp2',  o: { G: 'I stick up for kids who are being picked on.', R: 'I ask lots and lots of questions.' } },
+  { id: 'kp3',  o: { G: 'I like adventures, even a little bit scary ones.', H: 'I like helping my friends and family.' } },
+  { id: 'kp4',  o: { G: 'I say what I think, even if others don\'t agree.', H: 'I always try to be fair and take turns.' } },
+  { id: 'kp5',  o: { G: 'I am brave when something is scary.', S: 'I like to make a plan before I start.' } },
+  { id: 'kp6',  o: { G: 'I jump right in when someone needs help.', S: 'I really, really like to win.' } },
+  { id: 'kp7',  o: { R: 'I love puzzles, books or learning new facts.', H: 'I make sure nobody gets left out.' } },
+  { id: 'kp8',  o: { R: 'I like coming up with my own ideas.', H: 'I keep going even when a job is hard or boring.' } },
+  { id: 'kp9',  o: { R: 'I like to figure out tricky problems.', S: 'I like to be the leader.' } },
+  { id: 'kp10', o: { R: 'I notice little things other people miss.', S: 'I want to be the best at something when I grow up.' } },
+  { id: 'kp11', o: { H: 'I am a friend you can always count on.', S: 'I am good at getting people to do things my way.' } },
+  { id: 'kp12', o: { H: 'I share my things, even my favorite ones.', S: 'I am clever at finding a way to get what I want.' } },
+].map(i => ({ ...i, kind: 'pair', t: 'Which is more like you?' }));
+const KID_SCENARIOS = [
+  { id: 'kx1', t: 'You find a secret door in your house! What do you do?', o: {
+    G: 'Open it right away and go in!', R: 'Look closely for clues about where it goes.',
+    H: 'Go get your family or friends so you can explore together.', S: 'Keep it a secret and make a plan for it.' } },
+  { id: 'kx2', t: 'Which pet would you pick?', o: {
+    G: 'A big, brave dog', R: 'A clever owl', H: 'A cuddly bunny', S: 'A smart, sneaky cat' } },
+  { id: 'kx3', t: 'It\'s a rainy day and you\'re stuck inside. What sounds most fun?', o: {
+    G: 'Building a giant fort and pretending it\'s a castle.', R: 'Doing a puzzle, reading, or building something new.',
+    H: 'Baking cookies with someone and sharing them.', S: 'Playing a game you\'re really good at, and winning.' } },
+  { id: 'kx4', t: 'A new kid is sitting all alone at lunch. You…', o: {
+    G: 'Walk right over and say hi.', R: 'Wonder what they like, then ask them about it.',
+    H: 'Invite them to sit with you and your friends.', S: 'Find out what they\'re good at. Maybe they\'d be great on your team!' } },
+  { id: 'kx5', t: 'Which would you most like people to say about you?', o: {
+    G: '"You\'re so brave!"', R: '"You\'re so smart!"', H: '"You\'re so kind!"', S: '"You\'re going to do big things!"' } },
+  { id: 'kx6', t: 'Your team is losing the game. You…', o: {
+    G: 'Try a bold move. Go for it!', R: 'Watch the other team and figure out a better way.',
+    H: 'Cheer everyone up and keep trying together.', S: 'Make a new plan to win.' } },
+  { id: 'kx7', t: 'If you could have one magic power, which would you pick?', o: {
+    G: 'Being super strong and never scared.', R: 'Knowing the answer to any question.',
+    H: 'Making anyone who is sad feel happy again.', S: 'Making any plan you make come true.' } },
+  { id: 'kx8', t: 'What would you like to be when you grow up?', o: {
+    G: 'An explorer or a firefighter', R: 'A scientist or an inventor',
+    H: 'A doctor, teacher or vet who helps others', S: 'The boss, or someone famous' } },
+];
+const KID_PREF = { id: 'kpref', t: 'Last one! If it\'s a close call, which house would you like to be in?', o: {
+  G: 'Gryffindor', R: 'Ravenclaw', H: 'Hufflepuff', S: 'Slytherin', N: 'I don\'t mind!' } };
+const KIDS_CLOSE_CALL = 8;
+
+const VERSIONS = {
+  adult: { name: 'The Full Questionnaire', short: 'Full', ages: 'Ages 10 and up', blurb: '40 questions · about 8 minutes' },
+  kids: { name: 'The Young Wizards\' Questionnaire', short: 'Young Wizards', ages: 'Under 10', blurb: '20 questions · about 5 minutes · great to read together' },
+};
+const ver = a => (a && a.version) || 'adult';
+const closeCallFor = v => v === 'kids' ? KIDS_CLOSE_CALL : CLOSE_CALL;
+
 const LIKERT_LABELS = ['Strongly disagree', 'Disagree', 'Slightly disagree', 'Neutral', 'Slightly agree', 'Agree', 'Strongly agree'];
 const LIKERT_W = 0.75, SCEN_W = 0.25, CLOSE_CALL = 3;
 
@@ -361,7 +437,7 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const fmtDate = ts => new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function show(id) {
-  for (const s of ['home', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id);
+  for (const s of ['home', 'choose', 'quiz', 'results']) $('#' + s).classList.toggle('hidden', s !== id);
   if (id !== 'results') document.body.classList.remove('tinted');
   window.scrollTo(0, 0);
 }
@@ -384,7 +460,7 @@ function renderHome() {
   // Anyone part-way through the questionnaire on this phone gets a "continue" shortcut.
   const going = Object.values(db.people).filter(p => p.inProgress);
   $('#resume').innerHTML = going.map(p => `<button class="person" data-id="${p.id}">${crest(null, 'badge')}<div class="grow">
-      <div class="name">Continue ${esc(p.name)}'s questionnaire</div><div class="meta">${Object.keys(p.inProgress.answers).length} of ${p.inProgress.order.length + 1} answered</div></div><span aria-hidden="true">›</span></button>`).join('');
+      <div class="name">Continue ${esc(p.name)}'s questionnaire</div><div class="meta">${VERSIONS[ver(p.inProgress)].short} · ${Object.keys(p.inProgress.answers).length} of ${allIds(p.inProgress).length} answered</div></div><span aria-hidden="true">›</span></button>`).join('');
   renderFamilyCard();
   show('home');
   refreshFamily();
@@ -392,8 +468,30 @@ function renderHome() {
 function openPerson(id) {
   const p = db.people[id]; if (!p) return;
   if (p.inProgress) startQuiz(p, true);
-  else if (p.attempts.length) renderResults(p, p.attempts.length - 1);
-  else startQuiz(p);
+  else if (p.attempts.length) renderResults(p, officialIdx(p));
+  else chooseVersion(p);
+}
+function latestOf(p, v) { for (let i = p.attempts.length - 1; i >= 0; i--) if (ver(p.attempts[i]) === v) return i; return -1; }
+// The result that counts: the latest from the questionnaire they picked, else their latest overall.
+function officialIdx(p) { if (p.pick) { const i = latestOf(p, p.pick); if (i >= 0) return i; } return p.attempts.length - 1; }
+
+function chooseVersion(p) {
+  const taken = v => { const i = latestOf(p, v); if (i < 0) return '';
+    const a = p.attempts[i]; return `<div class="vd">Taken: <b style="color:${HOUSES[a.house].hex}">${HOUSES[a.house].name}</b> · ${fmtDate(a.date)}</div>`; };
+  $('#choose').innerHTML = `<div class="card">
+      <div class="seal">✦</div>
+      <h2>Which questionnaire, ${esc(p.name)}?</h2>
+      ${['adult', 'kids'].map(v => `<button class="verpick" data-v="${v}">
+        <div class="vt">${VERSIONS[v].name}</div><div class="va">${VERSIONS[v].ages}</div>
+        <div class="vb">${VERSIONS[v].blurb}</div>${taken(v)}</button>`).join('')}
+      <p style="text-align:center;margin:16px 0 0"><button class="linkish" id="chooseCancel">Cancel</button></p>
+    </div>`;
+  show('choose');
+  $('#choose').onclick = e => { const b = e.target.closest('.verpick'); if (b) startQuiz(p, false, b.dataset.v); };
+  $('#chooseCancel').onclick = () => {
+    if (!p.attempts.length && !p.inProgress) { delete db.people[p.id]; save(); return renderHome(); }
+    p.attempts.length ? renderResults(p, officialIdx(p)) : renderHome();
+  };
 }
 $('#resume').addEventListener('click', e => { const b = e.target.closest('.person'); if (b) openPerson(b.dataset.id); });
 $('#addForm').addEventListener('submit', e => {
@@ -403,11 +501,11 @@ $('#addForm').addEventListener('submit', e => {
   if (existing) {
     if (!confirm(`${existing.name} already has a profile here. Open it?`)) return;
     $('#newName').value = '';
-    return existing.inProgress ? startQuiz(existing, true) : existing.attempts.length ? renderResults(existing, existing.attempts.length - 1) : startQuiz(existing);
+    return openPerson(existing.id);
   }
   const p = { id: uid(), name, attempts: [], created: Date.now(), updated: Date.now() };
   db.people[p.id] = p; save(); $('#newName').value = '';
-  startQuiz(p);
+  chooseVersion(p);
 });
 
 /* ------------------------------------------------------------------
@@ -415,6 +513,14 @@ $('#addForm').addEventListener('submit', e => {
 ------------------------------------------------------------------ */
 let cur = null; // { person, pos }
 
+function buildKidsOrder() {
+  // A pair, a pair, a pair, then two scenarios; repeated four times.
+  const pr = shuffle(KID_PAIRS), sc = shuffle(KID_SCENARIOS), out = [];
+  pr.forEach((it, i) => { out.push(it.id); if (i % 3 === 2) out.push(sc[(i - 2) / 3 * 2].id, sc[(i - 2) / 3 * 2 + 1].id); });
+  return [...out, 'kpref'];
+}
+// Every question id for an attempt. (The full version keeps its preference question outside the stored order.)
+const allIds = ip => ver(ip) === 'kids' ? ip.order : [...ip.order, 'pref'];
 function buildOrder() {
   // Shuffle Likert items so no two adjacent items share a facet, then place a scenario after every 4th item.
   let lk;
@@ -426,21 +532,21 @@ function buildOrder() {
   lk.forEach((it, i) => { out.push(it.id); if (i % 4 === 3) out.push(sc[(i - 3) / 4].id); });
   return out; // 40 ids; preference question is appended at the end
 }
-const ITEM = Object.fromEntries([...LIKERT, ...SCENARIOS, PREF].map(i => [i.id, i]));
+const ITEM = Object.fromEntries([...LIKERT, ...SCENARIOS, PREF, ...KID_PAIRS, ...KID_SCENARIOS, KID_PREF].map(i => [i.id, i]));
 
-function startQuiz(person, resume) {
+function startQuiz(person, resume, version = 'adult') {
   if (!resume || !person.inProgress) {
-    person.inProgress = { order: buildOrder(), answers: {}, optOrder: {}, started: Date.now() };
+    person.inProgress = { version, order: version === 'kids' ? buildKidsOrder() : buildOrder(), answers: {}, optOrder: {}, started: Date.now() };
   }
   person.updated = Date.now(); save();
-  const ip = person.inProgress, all = [...ip.order, 'pref'];
+  const ip = person.inProgress, all = allIds(ip);
   const firstUnanswered = all.findIndex(id => !(id in ip.answers));
   cur = { person, pos: firstUnanswered < 0 ? all.length - 1 : firstUnanswered };
   show('quiz'); renderQ();
 }
 
 function renderQ() {
-  const ip = cur.person.inProgress, all = [...ip.order, 'pref'], id = all[cur.pos], it = ITEM[id], total = all.length;
+  const ip = cur.person.inProgress, all = allIds(ip), id = all[cur.pos], it = ITEM[id], total = all.length;
   $('#qWho').textContent = cur.person.name;
   $('#qCount').textContent = `${cur.pos + 1} / ${total}`;
   $('#qBar').style.width = (Object.keys(ip.answers).length / total * 100) + '%';
@@ -455,16 +561,17 @@ function renderQ() {
       <div class="likert-ends"><span class="d">Disagree</span><span class="a">Agree</span></div>
       <div class="likert-label" id="lkLabel">${a ? LIKERT_LABELS[a - 1] : ''}</div>`;
   } else {
-    $('#qKind').textContent = id === 'pref' ? 'Your choice' : 'Pick the one that fits best';
+    const pref = id === 'pref' || id === 'kpref';
+    $('#qKind').textContent = pref ? 'Your choice' : it.kind === 'pair' ? 'Tap the one that sounds like you' : ver(ip) === 'kids' ? 'Pick one' : 'Pick the one that fits best';
     // Shuffle option order once per item per attempt and remember it.
-    if (!ip.optOrder[id]) { ip.optOrder[id] = id === 'pref' ? ['G', 'R', 'H', 'S', 'N'] : shuffle(ORDER); save(); }
+    if (!ip.optOrder[id]) { ip.optOrder[id] = pref ? ['G', 'R', 'H', 'S', 'N'] : shuffle(Object.keys(it.o)); save(); }
     $('#qAnswers').innerHTML = ip.optOrder[id].map(h => `<button class="choice ${a === h ? 'sel' : ''}" data-v="${h}">${esc(it.o[h])}</button>`).join('');
   }
 }
 
 $('#qAnswers').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
-  const ip = cur.person.inProgress, all = [...ip.order, 'pref'], id = all[cur.pos];
+  const ip = cur.person.inProgress, all = allIds(ip), id = all[cur.pos];
   ip.answers[id] = ITEM[id].k ? +b.dataset.v : b.dataset.v;
   cur.person.updated = Date.now(); save();
   renderQ();
@@ -475,6 +582,13 @@ $('#qAnswers').addEventListener('click', e => {
 });
 $('#backBtn').addEventListener('click', () => { if (cur.pos > 0) { cur.pos--; renderQ(); } });
 $('#quitBtn').addEventListener('click', () => { renderHome(); });
+$('#discardBtn').addEventListener('click', () => {
+  const p = cur.person;
+  if (!confirm(`Discard ${p.name}'s unfinished questionnaire? The answers so far will be lost.`)) return;
+  delete p.inProgress;
+  if (!p.attempts.length) { delete db.people[p.id]; save(); return renderHome(); }
+  save(); renderResults(p, officialIdx(p));
+});
 
 /* ------------------------------------------------------------------
    SCORING
@@ -510,12 +624,25 @@ function score(answers) {
   let house = ranked[0], closeCall = comp[ranked[0]] - comp[ranked[1]] < CLOSE_CALL, chosen = false;
   const pref = answers.pref;
   if (closeCall && pref && pref !== 'N' && comp[ranked[0]] - comp[pref] < CLOSE_CALL) { chosen = pref !== house; house = pref; }
-  return { house, comp, facets, scen, ranked, closeCall, chosen, quality, incons, straight };
+  return { version: 'adult', house, comp, facets, scen, ranked, closeCall, chosen, quality, incons, straight };
+}
+
+function scoreKids(answers) {
+  const pairs = { G: 0, R: 0, H: 0, S: 0 }, scen = { G: 0, R: 0, H: 0, S: 0 };
+  for (const i of KID_PAIRS) pairs[answers[i.id]]++;
+  for (const i of KID_SCENARIOS) scen[answers[i.id]]++;
+  const comp = {};
+  for (const h of ORDER) comp[h] = Math.round(50 * pairs[h] / 6 + 50 * scen[h] / KID_SCENARIOS.length);
+  const ranked = ORDER.slice().sort((a, b) => comp[b] - comp[a]);
+  let house = ranked[0], closeCall = comp[ranked[0]] - comp[ranked[1]] < KIDS_CLOSE_CALL, chosen = false;
+  const pref = answers.kpref;
+  if (closeCall && pref && pref !== 'N' && comp[ranked[0]] - comp[pref] < KIDS_CLOSE_CALL) { chosen = pref !== house; house = pref; }
+  return { version: 'kids', house, comp, pairs, scen, ranked, closeCall, chosen, quality: 'high', facets: null };
 }
 
 function finish() {
   const p = cur.person, ip = p.inProgress;
-  const r = score(ip.answers);
+  const r = ver(ip) === 'kids' ? scoreKids(ip.answers) : score(ip.answers);
   p.attempts.push({ date: Date.now(), answers: ip.answers, ...r });
   delete p.inProgress; p.updated = Date.now(); save();
   syncUp();
@@ -551,7 +678,7 @@ async function makeCard(p, r) {
     x.fillStyle = '#ffd77a'; x.beginPath(); x.ellipse(cx, cy, 6 * s, 11 * s, 0, 0, 6.29); x.fill();
   }
 
-  text('THE SORTING QUESTIONNAIRE', W / 2, 112, '700 34px Cinzel, Georgia, serif', '#d4af37', 'center', 8);
+  text(ver(r) === 'kids' ? 'THE YOUNG WIZARDS\' QUESTIONNAIRE' : 'THE SORTING QUESTIONNAIRE', W / 2, 112, '700 34px Cinzel, Georgia, serif', '#d4af37', 'center', 8);
 
   // Parchment panel.
   const px = 80, py = 160, pw = W - 160, ph = 1060;
@@ -683,30 +810,54 @@ function sparkle() {
    RESULTS
 ------------------------------------------------------------------ */
 function renderResults(p, idx, fresh) {
-  const r = p.attempts[idx], H = HOUSES[r.house], prev = idx > 0 ? p.attempts[idx - 1] : null;
+  const r = p.attempts[idx], H = HOUSES[r.house], v = ver(r), K = v === 'kids', T = K ? H.kids : H, cc = closeCallFor(v);
+  let prev = null; for (let i = idx - 1; i >= 0; i--) if (ver(p.attempts[i]) === v) { prev = p.attempts[i]; break; }
   const second = r.ranked.find(h => h !== r.house);
   const bars = r.ranked.map(h => `<div class="bar"><div class="lbl"><span>${HOUSES[h].name}</span><span>${r.comp[h]}</span></div>
       <div class="track"><div class="fill" style="width:${r.comp[h]}%;background:${HOUSES[h].hex}"></div></div></div>`).join('');
-  const facets = ORDER.map(h => HOUSES[h].facets.map((f, i) =>
+  const facets = K ? '' : ORDER.map(h => HOUSES[h].facets.map((f, i) =>
       `<div class="facet"><span>${f} <span class="muted">(${HOUSES[h].name})</span></span><b>${r.facets[h][i]}</b></div>`).join('')).join('');
 
   let notes = '';
-  if (r.closeCall) notes += `<div class="note"><b>A close call.</b> ${HOUSES[r.ranked[0]].name} and ${HOUSES[r.ranked[1]].name} finished within ${CLOSE_CALL} points of each other. ${
+  if (r.closeCall) notes += `<div class="note"><b>A close call.</b> ${HOUSES[r.ranked[0]].name} and ${HOUSES[r.ranked[1]].name} finished within ${cc} points of each other. ${
     r.chosen ? `You asked for ${H.name}, so your choice decided it.` : r.ranked[0] === r.house && r.answers.pref === r.house ? 'Your own preference agreed with the result.' : 'With no preference given between the two, the higher score decided it.'}</div>`;
-  if (r.quality !== 'high') notes += `<div class="note"><b>Response consistency: ${r.quality}.</b> ${r.straight
+  if (!K && r.quality !== 'high') notes += `<div class="note"><b>Response consistency: ${r.quality}.</b> ${r.straight
     ? 'Every statement got the same answer, so the scores can\'t separate the houses.'
     : `On ${r.incons} pair${r.incons > 1 ? 's' : ''} of opposite-worded statements you gave the same strong answer. That can mean a hurried reading, or a trait that really does depend on the situation.`} Consider retaking it slowly.</div>`;
   if (prev) {
     const same = prev.house === r.house;
-    notes += `<div class="note"><b>Compared with your previous attempt (${fmtDate(prev.date)}):</b> ${same ? `still ${H.name}. A stable result.` : `${HOUSES[prev.house].name} → ${H.name}.`} ` +
+    notes += `<div class="note"><b>Compared with your previous ${VERSIONS[v].short} attempt (${fmtDate(prev.date)}):</b> ${same ? `still ${H.name}. A stable result.` : `${HOUSES[prev.house].name} → ${H.name}.`} ` +
       ORDER.map(h => { const d = r.comp[h] - prev.comp[h]; return `${HOUSES[h].name} ${d > 0 ? '+' : ''}${d}`; }).join(' · ') + '</div>';
   }
 
-  const hist = p.attempts.map((a, i) => `<tr><td>${fmtDate(a.date)}</td><td>${HOUSES[a.house].name}</td><td>${ORDER.map(h => a.comp[h]).join(' / ')}</td>
+  const hist = p.attempts.map((a, i) => `<tr><td>${fmtDate(a.date)}</td><td>${VERSIONS[ver(a)].short}</td><td>${HOUSES[a.house].name}</td><td>${ORDER.map(h => a.comp[h]).join(' / ')}</td>
       <td>${i === idx ? '<b>viewing</b>' : `<button class="linkish" data-view="${i}">view</button>`}</td></tr>`).reverse().join('');
 
-  $('#results').innerHTML = `
+  // Both questionnaires taken: show them side by side, and let the person choose when they disagree.
+  const ai = latestOf(p, 'adult'), ki = latestOf(p, 'kids'), both = ai >= 0 && ki >= 0;
+  let compare = '';
+  if (both) {
+    const A = p.attempts[ai], Kd = p.attempts[ki], agree = A.house === Kd.house, off = officialIdx(p);
+    const box = (vv, i) => { const a = p.attempts[i];
+      return `<div class="vbox ${i === idx ? 'on' : ''}">${crest(a.house, 'badge')}<div class="vl">${VERSIONS[vv].short}</div>
+        <div class="vh" style="color:${HOUSES[a.house].hex}">${HOUSES[a.house].name}</div><div class="muted" style="font-size:13px">${fmtDate(a.date)}</div>
+        ${!agree && p.pick && i === off ? '<div style="font-size:13px;font-weight:600;color:var(--accent)">★ Your house</div>' : ''}
+        ${i === idx ? '<div class="muted" style="font-size:13px">showing below</div>' : `<button class="linkish" style="font-size:14px" data-view="${i}">View</button>`}</div>`; };
+    compare = `<div class="card" id="compare">
+      <h2>${esc(p.name)}'s two questionnaires</h2>
+      <div class="row">${box('adult', ai)}${box('kids', ki)}</div>
+      ${agree ? `<p style="text-align:center;margin:12px 0 0">Both questionnaires agree: <b style="color:${HOUSES[A.house].hex}">${HOUSES[A.house].name}</b>!</p>`
+        : p.pick ? `<p style="text-align:center;margin:12px 0 0">You chose <b style="color:${HOUSES[p.attempts[off].house].hex}">${HOUSES[p.attempts[off].house].name}</b>. That's the house the family list shows. <button class="linkish" id="unpick">Change</button></p>`
+        : `<p style="text-align:center;margin:12px 0 8px"><b>The two questionnaires disagree!</b> Which house feels most like you?</p>
+           <div class="row"><button class="btn small" data-pick="adult" style="${pickStyle(A.house)}">${HOUSES[A.house].name}</button>
+           <button class="btn small" data-pick="kids" style="${pickStyle(Kd.house)}">${HOUSES[Kd.house].name}</button></div>`}
+      <p style="text-align:center;margin:12px 0 0;font-size:14px"><button class="linkish danger" data-discard="adult">Discard Full results</button> · <button class="linkish danger" data-discard="kids">Discard Young Wizards results</button></p>
+    </div>`;
+  }
+
+  $('#results').innerHTML = compare + `
     <div class="card">
+      <p style="text-align:center;margin:0 0 4px"><span class="tag">${VERSIONS[v].name}</span></p>
       <div class="crest-wrap">${crest(r.house)}</div>
       <p style="text-align:center;margin:6px 0 0;font-family:var(--fell);font-style:italic;font-size:19px;color:var(--muted)">${esc(p.name)}${fresh ? ', you belong in' : `, sorted ${fmtDate(r.date)}`}</p>
       <div class="house-name" style="color:${H.hex}">${H.name}</div>
@@ -715,44 +866,74 @@ function renderResults(p, idx, fresh) {
         <button class="btn" id="copyImg">Copy image</button>
         <button class="btn ghost" id="shareImg">Share…</button>
       </div>
-      <p style="margin:0">${H.about}</p>
-      <h2>Strengths</h2><ul class="tight">${H.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
-      <h2>Growth edges</h2><ul class="tight">${H.growth.map(s => `<li>${s}</li>`).join('')}</ul>
+      <p style="margin:0">${T.about}</p>
+      <h2>${K ? 'Super strengths' : 'Strengths'}</h2><ul class="tight">${T.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+      <h2>${K ? 'Things to practice' : 'Growth edges'}</h2><ul class="tight">${T.growth.map(s => `<li>${s}</li>`).join('')}</ul>
       <h2>Your secondary house</h2>
-      <p style="margin:0"><b style="color:${HOUSES[second].hex}">${HOUSES[second].name}</b> (${r.comp[second]}): ${HOUSES[second].tagline.toLowerCase()}. Most people are a blend; your second house often shows up under stress or in particular roles.</p>
+      <p style="margin:0"><b style="color:${HOUSES[second].hex}">${HOUSES[second].name}</b> (${r.comp[second]}): ${K
+        ? `${HOUSES[second].kids.about.split('!')[0].replace(/^You/, 'you')}, too! Most people have a bit of more than one house in them.`
+        : `${HOUSES[second].tagline.toLowerCase()}. Most people are a blend; your second house often shows up under stress or in particular roles.`}</p>
       ${notes}
     </div>
     <div class="card">
       <h2>House fit (0–100)</h2>${bars}
-      <p class="muted">75% from the 32 trait statements and 25% from the 8 scenarios. Scenario picks: ${ORDER.map(h => `${HOUSES[h].name[0]} ${r.scen[h]}`).join(' · ')}</p>
-      <h2>Facet scores (0–100)</h2>${facets}
+      ${K ? `<p class="muted">Half from the 12 "which is more like you?" pairs (each house appeared 6 times) and half from the 8 scenarios. Pairs won: ${ORDER.map(h => `${HOUSES[h].name[0]} ${r.pairs[h]}/6`).join(' · ')}. Scenario picks: ${ORDER.map(h => `${HOUSES[h].name[0]} ${r.scen[h]}`).join(' · ')}</p>`
+      : `<p class="muted">75% from the 32 trait statements and 25% from the 8 scenarios. Scenario picks: ${ORDER.map(h => `${HOUSES[h].name[0]} ${r.scen[h]}`).join(' · ')}</p>
+      <h2>Facet scores (0–100)</h2>${facets}`}
     </div>
     <div class="card">
       <h2>${esc(p.name)}'s history</h2>
-      <table class="hist"><tr><th>Date</th><th>House</th><th>G / R / H / S</th><th></th></tr>${hist}</table>
+      <table class="hist"><tr><th>Date</th><th>Quiz</th><th>House</th><th>G / R / H / S</th><th></th></tr>${hist}</table>
       <div class="stack" style="margin-top:16px">
-        <button class="btn" id="retakeBtn">Retake the questionnaire</button>
+        <button class="btn" id="retakeBtn">Take a questionnaire again</button>
         <button class="btn ghost" id="homeBtn" style="color:var(--ink)">Back to everyone</button>
       </div>
       <p style="text-align:center;margin:14px 0 0"><button class="linkish danger" id="delAttempt">Delete this attempt</button> · <button class="linkish danger" id="delPerson">Delete ${esc(p.name)}</button></p>
     </div>`;
   show('results');
   document.body.style.setProperty('--tint', H.hex + '88'); document.body.classList.add('tinted');
-  $('#retakeBtn').onclick = () => startQuiz(p);
+  $('#retakeBtn').onclick = () => chooseVersion(p);
+  if (both) {
+    $('#compare').onclick = e => {
+      const view = e.target.closest('[data-view]'), pick = e.target.closest('[data-pick]'), dis = e.target.closest('[data-discard]');
+      if (view) renderResults(p, +view.dataset.view);
+      if (pick) { setPick(p, pick.dataset.pick); renderResults(p, officialIdx(p)); }
+      if (dis) discardVersion(p, dis.dataset.discard);
+    };
+    const un = $('#unpick'); if (un) un.onclick = () => { setPick(p, null); renderResults(p, idx); };
+  }
   $('#copyImg').onclick = e => sendCard(p, r, 'copy', e.currentTarget);
   $('#shareImg').onclick = e => sendCard(p, r, 'share', e.currentTarget);
   $('#homeBtn').onclick = renderHome;
   $('#results .hist').onclick = e => { const b = e.target.closest('[data-view]'); if (b) renderResults(p, +b.dataset.view); };
   $('#delAttempt').onclick = () => {
     if (!confirm(`Delete the attempt from ${fmtDate(r.date)}?${db.family ? ' It will also be removed from the family list.' : ''}`)) return;
-    p.attempts.splice(idx, 1); save(); syncDelete([attemptId(p, r)]);
-    p.attempts.length ? renderResults(p, p.attempts.length - 1) : renderHome();
+    p.attempts.splice(idx, 1);
+    if (p.pick && latestOf(p, p.pick) < 0) setPick(p, null);
+    save(); syncDelete([attemptId(p, r)]);
+    if (p.attempts.length) return renderResults(p, officialIdx(p));
+    delete db.people[p.id]; save(); renderHome();
   };
   $('#delPerson').onclick = () => {
     if (!confirm(`Delete ${p.name} and all of their results?${db.family ? ' They will also be removed from the family list.' : ''}`)) return;
     syncDelete(p.attempts.map(a => attemptId(p, a)));
     delete db.people[p.id]; save(); renderHome();
   };
+}
+
+const pickStyle = h => `background:${HOUSES[h].hex};border-color:${HOUSES[h].hex}` + (h === 'H' ? ';color:#2a2112;text-shadow:none' : '');
+function setPick(p, v) {
+  if (v) p.pick = v; else delete p.pick;
+  for (const a of p.attempts) delete a.synced; // re-share so the family list shows the chosen house
+  p.updated = Date.now(); save(); syncUp();
+}
+function discardVersion(p, v) {
+  const gone = p.attempts.filter(a => ver(a) === v);
+  if (!confirm(`Discard ${p.name}'s ${VERSIONS[v].name} results (${gone.length} attempt${gone.length > 1 ? 's' : ''})?${db.family ? ' They will also be removed from the family list.' : ''}`)) return;
+  p.attempts = p.attempts.filter(a => ver(a) !== v);
+  syncDelete(gone.map(a => attemptId(p, a)));
+  setPick(p, null);
+  p.attempts.length ? renderResults(p, officialIdx(p)) : (delete db.people[p.id], save(), renderHome());
 }
 
 /* ------------------------------------------------------------------
@@ -820,7 +1001,7 @@ function getRemote() {
 const attemptId = (p, a) => `${p.id}_${a.date}`;
 const familyCode = () => db.family && db.family.code;
 
-let syncing = null;
+let syncing = null, oldRules = false;
 function syncUp() {
   if (!familyCode()) return Promise.resolve();
   return syncing || (syncing = (async () => {
@@ -830,7 +1011,17 @@ function syncUp() {
       for (const id of (db.pendingDeletes || []).slice()) { await r.del(code, id); db.pendingDeletes = db.pendingDeletes.filter(x => x !== id); save(); }
       for (const p of Object.values(db.people)) for (const a of p.attempts) {
         if (a.synced === code) continue;
-        await r.put(code, attemptId(p, a), { personId: p.id, name: p.name, house: a.house, comp: a.comp, facets: a.facets, quality: a.quality, date: a.date });
+        const base = { personId: p.id, name: p.name, house: a.house, comp: a.comp, facets: a.facets || null, quality: a.quality, date: a.date };
+        if (oldRules) await r.put(code, attemptId(p, a), base);
+        else {
+          try { await r.put(code, attemptId(p, a), { ...base, version: ver(a), pick: p.pick || null }); }
+          catch (e) {
+            // Security rules from before the Young Wizards' version reject the new fields: share without them.
+            if (e.code !== 'permission-denied') throw e;
+            oldRules = true; console.warn('Firestore rules need updating to share questionnaire version and pick.');
+            await r.put(code, attemptId(p, a), base);
+          }
+        }
         a.synced = code; save();
       }
     } catch (e) { console.warn('Family sync failed; will retry later.', e); }
@@ -867,14 +1058,18 @@ async function invite() {
    refreshed in the background), merged with the people sorted on this phone. */
 function familyEntries() {
   const byId = {};
-  for (const r of (db.familyCache && familyCode() && db.familyCache.code === familyCode() ? db.familyCache.rows : [])) {
-    const e = byId[r.personId] || (byId[r.personId] = { n: 0 });
-    e.n++; if (!e.latest || r.date > e.latest.date) e.latest = r;
+  const groups = {};
+  for (const r of (db.familyCache && familyCode() && db.familyCache.code === familyCode() ? db.familyCache.rows : [])) (groups[r.personId] = groups[r.personId] || []).push(r);
+  for (const [id, rows] of Object.entries(groups)) {
+    // Same rule as officialIdx: the latest result from the questionnaire they picked, else their latest.
+    const newest = rows.reduce((a, b) => b.date > a.date ? b : a), pick = newest.pick;
+    const pool = pick && rows.some(r => ver(r) === pick) ? rows.filter(r => ver(r) === pick) : rows;
+    byId[id] = { n: rows.length, latest: pool.reduce((a, b) => b.date > a.date ? b : a) };
   }
   for (const p of Object.values(db.people)) {
     if (!p.attempts.length) continue;
-    const a = p.attempts[p.attempts.length - 1], e = byId[p.id] || (byId[p.id] = { n: 0 });
-    e.latest = { personId: p.id, name: p.name, house: a.house, comp: a.comp, date: a.date };
+    const a = p.attempts[officialIdx(p)], e = byId[p.id] || (byId[p.id] = { n: 0 });
+    e.latest = { personId: p.id, name: p.name, house: a.house, comp: a.comp, date: a.date, version: ver(a) };
     e.n = Math.max(e.n, p.attempts.length); e.local = true;
   }
   return Object.values(byId).map(e => ({ ...e.latest, n: e.n, local: !!e.local }));
@@ -885,7 +1080,7 @@ function renderFamilyCard() {
   const el = $('#familyCard'), joined = !!familyCode(), list = familyEntries();
   const tally = Object.fromEntries(ORDER.map(h => [h, list.filter(r => r.house === h).sort((a, b) => a.name.localeCompare(b.name))]));
   const row = r => {
-    const meta = `Sorted ${fmtDate(r.date)}${r.n > 1 ? ` · ${r.n} attempts` : ''}`;
+    const meta = `Sorted ${fmtDate(r.date)}${ver(r) === 'kids' ? ' · Young Wizards' : ''}${r.n > 1 ? ` · ${r.n} attempts` : ''}`;
     if (r.local) return `<button class="person" data-id="${r.personId}">${crest(r.house, 'badge')}<div class="grow"><div class="name">${esc(r.name)}</div>
       <div class="meta">${meta}${joined ? ' · on this phone' : ''}</div></div><span aria-hidden="true">›</span></button>`;
     return `<details class="person" style="display:block">
