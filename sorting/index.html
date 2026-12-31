@@ -226,22 +226,22 @@
    for the response-consistency check.
 ------------------------------------------------------------------ */
 const HOUSES = {
-  G: { name: 'Gryffindor', color: 'var(--G)', color2: 'var(--G2)', hex: '#a4262c', tagline: 'Boldness in action, courage in conviction',
+  G: { name: 'Gryffindor', color: 'var(--G)', color2: 'var(--G2)', hex2: '#e3a83b', hex: '#a4262c', tagline: 'Boldness in action, courage in conviction',
        facets: ['Boldness', 'Moral courage'],
        about: 'Your profile leans toward <b>low threat sensitivity, assertiveness and sensation seeking</b> (Big Five Extraversion facets, low Neuroticism–fearfulness), combined with <b>principled dissent</b>, the willingness to speak up when it costs you something. You move toward difficulty while others are still weighing it.',
        strengths: ['Acting decisively under pressure', 'Defending people who can\'t defend themselves', 'Saying the uncomfortable thing a group needs to hear'],
        growth: ['Impulsivity: the first move isn\'t always the best one', 'Mistaking risk for virtue', 'Listening long enough to understand before you charge in'] },
-  R: { name: 'Ravenclaw', color: 'var(--R)', color2: 'var(--R2)', hex: '#1f4e8c', tagline: 'Curiosity as a way of life',
+  R: { name: 'Ravenclaw', color: 'var(--R)', color2: 'var(--R2)', hex2: '#b07a45', hex: '#1f4e8c', tagline: 'Curiosity as a way of life',
        facets: ['Intellectual curiosity', 'Independent thinking'],
        about: 'Your profile leans toward <b>Openness to Ideas and high Need for Cognition</b>: you seek out effortful thinking for its own sake. You also score high on <b>actively open-minded thinking</b>: you look for flaws in arguments (even ones you like) and prefer working an answer out to inheriting it.',
        strengths: ['Seeing patterns and problems others miss', 'Learning fast and deeply', 'Changing your mind when evidence demands it'],
        growth: ['Analysis paralysis: sometimes good enough is good enough', 'Retreating into ideas when people need you present', 'Valuing being right over being kind'] },
-  H: { name: 'Hufflepuff', color: 'var(--H)', color2: 'var(--H2)', hex: '#c99a12', tagline: 'Loyal, fair and unafraid of real work',
+  H: { name: 'Hufflepuff', color: 'var(--H)', color2: 'var(--H2)', hex2: '#2a2a2a', hex: '#c99a12', tagline: 'Loyal, fair and unafraid of real work',
        facets: ['Warmth & loyalty', 'Fairness & diligence'],
        about: 'Your profile leans toward <b>high Agreeableness</b> (altruism, forgiveness, inclusion) and <b>high Honesty–Humility</b> (fairness when no one is watching), backed by <b>Conscientiousness</b>: dutifulness and steady effort. You are the person a group is quietly built around.',
        strengths: ['Trustworthiness people can feel', 'Persistence on unglamorous work', 'Making others feel they belong'],
        growth: ['Over-extending: your needs count too', 'Avoiding conflict that actually needs to happen', 'Underselling your own contributions'] },
-  S: { name: 'Slytherin', color: 'var(--S)', color2: 'var(--S2)', hex: '#1f6b45', tagline: 'Ambition with a plan',
+  S: { name: 'Slytherin', color: 'var(--S)', color2: 'var(--S2)', hex2: '#a9b3b8', hex: '#1f6b45', tagline: 'Ambition with a plan',
        facets: ['Ambition', 'Strategic thinking'],
        about: 'Your profile leans toward <b>achievement striving and status motivation</b>, a clear sense of where you\'re headed and a desire to be excellent. It pairs this with <b>strategic social intelligence</b> (high self-monitoring): reading people, thinking several moves ahead, and adapting the route to reach the goal.',
        strengths: ['Long-range planning and follow-through', 'Reading rooms and motives accurately', 'Turning setbacks into leverage'],
@@ -522,6 +522,106 @@ function finish() {
   reveal(p, r,() => renderResults(p, p.attempts.length - 1, true));
 }
 
+/* ------------------------------------------------------------------
+   SHAREABLE RESULTS CARD (a 1080x1350 PNG, drawn on a canvas)
+------------------------------------------------------------------ */
+const SHIELD = 'M50 4 L94 18 V58 C94 86 72 104 50 112 C28 104 6 86 6 58 V18 Z';
+async function makeCard(p, r) {
+  const W = 1080, Hh = 1350, H = HOUSES[r.house];
+  try { await Promise.all(['700 40px "Cinzel Decorative"', '700 40px Cinzel', '40px "IM Fell English"', 'italic 40px "IM Fell English"']
+    .map(f => document.fonts.load(f))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const x = c.getContext('2d');
+  const spaced = (px) => { if ('letterSpacing' in x) x.letterSpacing = px + 'px'; };
+  const text = (t, X, Y, font, color, align = 'center', ls = 0) => { x.font = font; x.fillStyle = color; x.textAlign = align; spaced(ls); x.fillText(t, X, Y); spaced(0); };
+
+  // Night sky, tinted with the house colour, with stars and a few candle glows.
+  let g = x.createRadialGradient(W / 2, -150, 50, W / 2, -150, 1500);
+  g.addColorStop(0, H.hex); g.addColorStop(.45, '#1d1838'); g.addColorStop(1, '#0d0b1a');
+  x.fillStyle = g; x.fillRect(0, 0, W, Hh);
+  for (let i = 0; i < 160; i++) {
+    x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = '#fff6dc';
+    x.beginPath(); x.arc(Math.random() * W, Math.random() * Hh, Math.random() * 2 + .4, 0, 6.29); x.fill();
+  }
+  x.globalAlpha = 1;
+  for (const [cx, cy, s] of [[70, 90, 1], [1010, 60, .8], [40, 1290, .7], [1040, 1250, .9], [980, 700, .6], [60, 620, .6]]) {
+    g = x.createRadialGradient(cx, cy, 0, cx, cy, 60 * s); g.addColorStop(0, 'rgba(255,200,110,.55)'); g.addColorStop(1, 'rgba(255,170,60,0)');
+    x.fillStyle = g; x.fillRect(cx - 70, cy - 70, 140, 140);
+    x.fillStyle = '#f4ead3'; x.fillRect(cx - 5 * s, cy + 10 * s, 10 * s, 50 * s);
+    x.fillStyle = '#ffd77a'; x.beginPath(); x.ellipse(cx, cy, 6 * s, 11 * s, 0, 0, 6.29); x.fill();
+  }
+
+  text('THE SORTING QUESTIONNAIRE', W / 2, 112, '700 34px Cinzel, Georgia, serif', '#d4af37', 'center', 8);
+
+  // Parchment panel.
+  const px = 80, py = 160, pw = W - 160, ph = 1060;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
+  x.beginPath(); x.roundRect(px, py, pw, ph, 14); x.fillStyle = '#efdfb8'; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 14); x.clip();
+  g = x.createRadialGradient(W / 2, py + ph * .4, 100, W / 2, py + ph * .45, 760);
+  g.addColorStop(0, '#f8eed6'); g.addColorStop(.65, '#efdfb8'); g.addColorStop(1, '#cfb07a');
+  x.fillStyle = g; x.fillRect(px, py, pw, ph);
+  for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(110,75,30,${Math.random() * .06})`; x.fillRect(px + Math.random() * pw, py + Math.random() * ph, 2, 2); }
+  x.restore();
+  x.strokeStyle = 'rgba(160,120,60,.55)'; x.lineWidth = 3; x.beginPath(); x.roundRect(px + 22, py + 22, pw - 44, ph - 44, 8); x.stroke();
+
+  // Crest.
+  const cs = 2.3, cx0 = W / 2 - 50 * cs, cy0 = py + 60, shield = new Path2D(SHIELD);
+  x.save(); x.translate(cx0, cy0); x.scale(cs, cs);
+  x.save(); x.shadowColor = 'rgba(60,30,0,.45)'; x.shadowBlur = 8; x.shadowOffsetY = 4; x.fillStyle = H.hex; x.fill(shield); x.restore();
+  x.save(); x.clip(shield); x.fillStyle = H.hex2; x.globalAlpha = .9; x.fill(new Path2D('M0 0 L100 116 V80 L30 0 Z')); x.restore();
+  x.strokeStyle = H.hex2; x.lineWidth = 5; x.stroke(shield);
+  x.font = '700 46px Cinzel, Georgia, serif'; x.textAlign = 'center'; x.lineWidth = 1.5; x.strokeStyle = 'rgba(0,0,0,.35)';
+  x.strokeText(H.name[0], 50, 74); x.fillStyle = '#fff'; x.fillText(H.name[0], 50, 74);
+  x.restore();
+
+  // Name, house, tagline.
+  let nameSize = 76; x.font = `${nameSize}px "IM Fell English", Georgia, serif`;
+  while (x.measureText(p.name).width > pw - 120 && nameSize > 40) x.font = `${--nameSize}px "IM Fell English", Georgia, serif`;
+  text(p.name, W / 2, 545, x.font, '#3b2a1a');
+  text('belongs in', W / 2, 600, 'italic 40px "IM Fell English", Georgia, serif', '#7a6248');
+  x.save(); x.shadowColor = H.hex + '66'; x.shadowBlur = 24;
+  text(H.name.toUpperCase(), W / 2, 718, '700 104px "Cinzel Decorative", Cinzel, Georgia, serif', H.hex); x.restore();
+  text(H.tagline, W / 2, 782, 'italic 36px "IM Fell English", Georgia, serif', '#7a6248');
+
+  // Divider ornament.
+  x.strokeStyle = 'rgba(160,120,60,.6)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(px + 120, 830); x.lineTo(W / 2 - 24, 830); x.moveTo(W / 2 + 24, 830); x.lineTo(px + pw - 120, 830); x.stroke();
+  x.fillStyle = '#d4af37'; x.beginPath(); x.moveTo(W / 2, 818); x.lineTo(W / 2 + 12, 830); x.lineTo(W / 2, 842); x.lineTo(W / 2 - 12, 830); x.fill();
+
+  // House fit bars.
+  const bx = px + 90, bw = pw - 180;
+  r.ranked.forEach((h, i) => {
+    const y = 884 + i * 68, Hx = HOUSES[h];
+    text(Hx.name.toUpperCase(), bx, y, '700 28px Cinzel, Georgia, serif', '#3b2a1a', 'left', 3);
+    text(String(r.comp[h]), bx + bw, y, '700 30px Cinzel, Georgia, serif', '#3b2a1a', 'right');
+    x.fillStyle = 'rgba(120,90,40,.2)'; x.beginPath(); x.roundRect(bx, y + 14, bw, 16, 8); x.fill();
+    x.fillStyle = Hx.hex; x.beginPath(); x.roundRect(bx, y + 14, Math.max(16, bw * r.comp[h] / 100), 16, 8); x.fill();
+  });
+  text(`Sorted ${fmtDate(r.date)}`, W / 2, py + ph - 44, 'italic 30px "IM Fell English", Georgia, serif', '#7a6248');
+
+  text((location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, ''), W / 2, 1290, '28px Cinzel, Georgia, serif', '#d4af37', 'center', 2);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+
+async function sendCard(p, r, mode, btn) {
+  const label = btn.textContent, flash = t => { btn.textContent = t; setTimeout(() => btn.textContent = label, 2200); };
+  const blobP = makeCard(p, r); // started synchronously so Safari still counts this as the tap
+  const fileName = `${p.name.replace(/[^\w-]+/g, '_')}-${HOUSES[r.house].name}.png`;
+  if (mode === 'copy' && navigator.clipboard && window.ClipboardItem) {
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP })]); return flash('Copied! Paste into a text'); }
+    catch (e) { console.warn('Copy failed, falling back to share', e); }
+  }
+  const blob = await blobP, file = new File([blob], fileName, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: `${p.name} is ${HOUSES[r.house].name}!` }); return; }
+    catch (e) { if (e.name === 'AbortError') return; console.warn(e); }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  flash('Image saved');
+}
+
 /* The dramatic pause. The lines are written from the person's own top two houses. */
 const MUSING = { G: 'nerve, and plenty of it', R: 'a restless, curious mind', H: 'a loyal and steady heart', S: 'ambition, and a plan to go with it' };
 function reveal(p, r, done) {
@@ -611,6 +711,10 @@ function renderResults(p, idx, fresh) {
       <p style="text-align:center;margin:6px 0 0;font-family:var(--fell);font-style:italic;font-size:19px;color:var(--muted)">${esc(p.name)}${fresh ? ', you belong in' : `, sorted ${fmtDate(r.date)}`}</p>
       <div class="house-name" style="color:${H.hex}">${H.name}</div>
       <p class="tagline">${H.tagline}</p>
+      <div class="row" style="margin:4px 0 16px">
+        <button class="btn" id="copyImg">Copy image</button>
+        <button class="btn ghost" id="shareImg">Share…</button>
+      </div>
       <p style="margin:0">${H.about}</p>
       <h2>Strengths</h2><ul class="tight">${H.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
       <h2>Growth edges</h2><ul class="tight">${H.growth.map(s => `<li>${s}</li>`).join('')}</ul>
@@ -635,6 +739,8 @@ function renderResults(p, idx, fresh) {
   show('results');
   document.body.style.setProperty('--tint', H.hex + '88'); document.body.classList.add('tinted');
   $('#retakeBtn').onclick = () => startQuiz(p);
+  $('#copyImg').onclick = e => sendCard(p, r, 'copy', e.currentTarget);
+  $('#shareImg').onclick = e => sendCard(p, r, 'share', e.currentTarget);
   $('#homeBtn').onclick = renderHome;
   $('#results .hist').onclick = e => { const b = e.target.closest('[data-view]'); if (b) renderResults(p, +b.dataset.view); };
   $('#delAttempt').onclick = () => {
